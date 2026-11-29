@@ -267,7 +267,9 @@ function homePage(lang) {
   const L = T[lang];
   const list = articles(lang);
   const sp = startPath(lang);
-  const latest = list.slice(1, 7).map((d) => articleCard(d, lang, { noVideo: d.video === site.latestVideo?.id }));
+  const FEAT = 4;
+  const feat = list.slice(0, FEAT);
+  const latest = list.slice(FEAT, FEAT + 6).map((d) => articleCard(d, lang, { noVideo: d.video === site.latestVideo?.id }));
   const fill = planned.filter((p) => p.section !== 'start' && !findById(p.id, lang)).slice(0, Math.max(0, 3 - latest.length)).map((p) => plannedCard(p, lang));
   const proRows = ['energy', 'diy', 'ai', 'home'].map((k) => { const s = sec(k); return row({ href: secUrl(k, lang), title: s[lang].name, sub: s[lang].desc, color: s.color, iconName: s.icon }); });
   const body = `
@@ -278,7 +280,11 @@ function homePage(lang) {
 <p class="lead">${L.heroText}</p>
 <div class="ctas"><a class="btn" href="${secUrl('start', lang)}">${L.ctaStart}</a><a class="btn soft" href="${secUrl('home', lang)}">${L.ctaTour}</a></div>
 </div>
-${list[0] ? `<aside class="featured" aria-label="${esc(L.latest)}"><h2 class="ghead">${L.latest}</h2>${articleCard(list[0], lang, { noVideo: list[0].video === site.latestVideo?.id })}</aside>` : ''}
+${feat.length ? `<aside class="featured" aria-label="${esc(L.latest)}" data-carousel>
+<div class="fhead"><h2 class="ghead">${L.latest}</h2>${feat.length > 1 ? `<span class="fnav"><span class="fcount" aria-hidden="true"><b data-cur>1</b> / ${feat.length}</span><button type="button" class="farr" data-prev aria-label="${esc(L.prev)}">‹</button><button type="button" class="farr" data-next aria-label="${esc(L.next)}">›</button></span>` : ''}</div>
+<div class="ftrack" data-track tabindex="0">${feat.map((d, i) => `<div class="fslide" role="group" aria-roledescription="slide" aria-label="${esc(L.slide)} ${i + 1} / ${feat.length}">${articleCard(d, lang, { noVideo: d.video === site.latestVideo?.id })}</div>`).join('')}</div>
+${feat.length > 1 ? `<div class="fdots">${feat.map((d, i) => `<button type="button" data-dot="${i}" aria-label="${esc(L.slide)} ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}
+</aside>` : ''}
 </section>
 <section class="wrap">
 <div class="shead"><h2>${L.ytTitle}</h2><p>${L.ytSub}</p></div>
@@ -290,7 +296,7 @@ ${site.latestVideo ? `<figure class="yt"><a class="yt-play" href="https://www.yo
 <div><h2 class="ghead">${L.groupPro}</h2><div class="list">${proRows.join('')}</div></div>
 </section>
 <section class="wrap">
-<div class="shead"><h2>${latest.length ? L.latest : L.planned}</h2></div>
+<div class="shead"><h2>${latest.length ? L.moreArticles : L.planned}</h2></div>
 <div class="posts">${latest.join('')}${fill.join('')}</div>
 </section>
 <section class="wrap">${liveBand(lang, true)}</section>
