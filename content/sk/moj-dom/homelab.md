@@ -34,7 +34,7 @@ Rack v komore je s nami od nasťahovania v roku 2016. Odvtedy som ho prerábal a
 ![Vývoj racku: pri nasťahovaní v 2016, s Fibarom HC2 a v novej skrini so starým mini PC](/img/clanky/homelab-rack-historia.jpg)
 *Zľava: rack pri nasťahovaní (veci položené navrchu), časy Fibara (strieborná krabica je Home Center 2) a väčšia skriňa so starým mini PC.*
 
-Na tretí pokus som Home Assistanta rozbehal na repasovanom **HP EliteDesk 800 G2** s i5 šiestej generácie. Malý, tichý a roky na ňom bežal celý dom. Dnes je tu stále, ale robí niečo dôležitejšie – **stráži ten nový** (k tomu sa dostanem pri zálohách).
+Na tretí pokus som Home Assistanta rozbehal – najprv na tom istom **Raspberry Pi**, ktoré predtým ležalo v šuplíku. Najprv ma trápila SD karta, tak som prešiel na NVMe disk. Lenže pri častých zmenách a úpravách Home Assistanta už bolo Raspberry Pi pomalé a reštarty trvali veľmi dlho. Preto som prešiel na repasovaný **HP EliteDesk 800 G2** s i5 šiestej generácie. Malý, tichý a roky na ňom bežal celý dom. Dnes je tu stále, ale robí niečo dôležitejšie – **stráži ten nový** (k tomu sa dostanem pri zálohách). A Raspberry Pi? To dnes beží v byte, kde má na starosti len pár desiatok zariadení.
 
 ## Z čoho sa skladá dnes
 

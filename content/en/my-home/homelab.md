@@ -34,7 +34,7 @@ The rack in the pantry has been with us since we moved in in 2016. Since then I'
 ![The rack over the years: when we moved in in 2016, with the Fibaro HC2 and in the new cabinet with the old mini PC](/img/clanky/homelab-rack-historia.jpg)
 *From the left: the rack when we moved in (things stacked on top), the Fibaro days (the silver box is the Home Center 2) and the bigger cabinet with the old mini PC.*
 
-On the third attempt I got Home Assistant running on a refurbished **HP EliteDesk 800 G2** with a 6th-gen i5. Small, quiet, and it ran the whole house for years. It's still here today, but it does something more important – **it guards the new one** (more on that under backups).
+On the third attempt I got Home Assistant running – first on the same **Raspberry Pi** that had been sitting in the drawer. First the SD card gave me trouble, so I switched to an NVMe drive. But with frequent changes and tweaks to Home Assistant, the Raspberry Pi got slow and restarts took a very long time. So I moved to a refurbished **HP EliteDesk 800 G2** with a 6th-gen i5. Small, quiet, and it ran the whole house for years. It's still here today, but it does something more important – **it guards the new one** (more on that under backups). And the Raspberry Pi? Today it runs in our flat, where it only has to look after a few dozen devices.
 
 ## What it's made of today
 
