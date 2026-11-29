@@ -72,7 +72,7 @@ Home Assistant dnes drží pokope celý dom, v ktorom žijeme štyria a pes, aj 
 | Auto | Tesla Model Y, nabíja sa, keď je elektrina najlacnejšia |
 | Kúrenie | každá izba vlastný termostat, kotol kúri, len keď treba |
 | Kamery | Frigate s rozpoznávaním osôb, áut a zvierat |
-| Server | HP mini PC s Proxmoxom: Home Assistant, Frigate, NAS a ďalšie kontajnery a virtuálne stroje |
+| Server | HP mini PC s Proxmoxom: Home Assistant, Frigate, NAS a ďalšie kontajnery a virtuálne stroje → [Môj homelab](/moj-dom/homelab/) |
 | Zálohy | druhé mini PC s Proxmox Backup Server |
 | Rádiá | jeden multi-radio adaptér SLZB-MRW10U |
 | Napájanie | servery sú zálohované batériou |

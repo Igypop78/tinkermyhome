@@ -55,7 +55,7 @@ Nekomplikuj si to. Začni so **samostatným zariadením s Home Assistant OS** �
 Na virtuálne stroje a Proxmox príde čas, keď budeš chcieť na jednom počítači rozbehať aj ďalšie veci. Presun je jednoduchý: záloha zo starého zariadenia a obnova na novom.
 
 :::me Ako to mám ja
-Začínal som s Raspberry Pi, ktoré som raz odložil do šuplíka (viac v [mojej ceste](/moj-dom/moja-cesta-smart-domacnostou/)). Dnes mi Home Assistant beží ako virtuálny stroj na HP mini PC s Proxmoxom. Ten istý počítač zvláda aj kamery (Frigate), NAS a ďalšie kontajnery. Zálohy ukladám na druhé mini PC s Proxmox Backup Serverom a oba sú zálohované batériou. Zigbee a Z-Wave mi obsluhuje multi-radio adaptér SLZB-MRW10U.
+Začínal som s Raspberry Pi, ktoré som raz odložil do šuplíka (viac v [mojej ceste](/moj-dom/moja-cesta-smart-domacnostou/)). Dnes mi Home Assistant beží ako virtuálny stroj na HP mini PC s Proxmoxom. Ten istý počítač zvláda aj kamery (Frigate), NAS a ďalšie kontajnery. Zálohy ukladám na druhé mini PC s Proxmox Backup Serverom a oba sú zálohované batériou. Zigbee a Z-Wave mi obsluhuje multi-radio adaptér SLZB-MRW10U. Celú zostavu ukazujem v článku [Môj homelab](/moj-dom/homelab/).
 :::
 
 ## Po inštalácii

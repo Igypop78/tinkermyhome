@@ -72,7 +72,7 @@ Today Home Assistant holds together the whole house where the four of us and a d
 | Car | Tesla Model Y, charges when electricity is cheapest |
 | Heating | every room has its own thermostat, the boiler only runs when needed |
 | Cameras | Frigate detecting people, cars and animals |
-| Server | HP mini PC with Proxmox: Home Assistant, Frigate, NAS and other containers and VMs |
+| Server | HP mini PC with Proxmox: Home Assistant, Frigate, NAS and other containers and VMs → [My homelab](/en/my-home/homelab/) |
 | Backups | a second mini PC with Proxmox Backup Server |
 | Radios | one SLZB-MRW10U multi-radio adapter |
 | Power | the servers are backed up by a battery |

@@ -13,6 +13,8 @@ Na tieto otázky odpovedám najčastejšie. Odpovede sú krátke a z nášho dom
 Ja by som dnes začal **meraním elektriny, vody a plynu**. Ukáže, kam energia ide, prezradí, čo práve beží, postráži dom, keď nikto nie je doma, a nájde aj únik vody. → [Začni meraním spotreby](/energia/zacni-meranim-spotreby/) · celý postup v 6 krokoch: [Čím začať a čomu sa vyhnúť](/zacni-tu/cim-zacat-a-comu-sa-vyhnut/)
 ? Na čom je najlepšie bežať Home Assistant?
 Začiatočníkovi odporúčam **Home Assistant OS** na samostatnom zariadení, ktoré beží stále – Home Assistant Green, mini PC alebo Raspberry Pi. Výkon nie je dôležitý, spotreba áno. Mne beží ako virtuálny stroj na HP mini PC s Proxmoxom, ale to nechaj na neskôr. → [Inštalácia Home Assistanta](/zacni-tu/instalacia-home-assistanta/)
+? Koľko elektriny berie server pre Home Assistant?
+Moje mini PC s Proxmoxom (Home Assistant, kamery, NAS a ďalšie služby) berie **10–20 W**. Celý rack v komore – router, dva počítače, sieť, tri kamery, antény a displej na stene – asi **80 W**, teda zhruba **700 kWh za rok**. → [Môj homelab](/moj-dom/homelab/)
 ? Ktorú značku zariadení odporúčaš?
 Neviažem sa na jednu značku – vyberám podľa typu zariadenia. **Shelly** na moduly za vypínače, **Aqara** na batériové senzory, **Fibaro** na Z-Wave, **ESP32** na kutilské projekty, **Tado X** na hlavice a **UniFi** na WiFi. **IKEA** má najlepšiu cenu, ale s výhradami a **Tuya** mi nesadla. → [Značky smart zariadení](/recenzie/znacky-smart-zariadeni/)
 :::

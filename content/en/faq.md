@@ -13,6 +13,8 @@ These are the questions I get asked most. The answers are short and come from ou
 Today I would start by **metering electricity, water and gas**. It shows where energy goes, tells you what is running right now, keeps an eye on the house when nobody's home and even finds water leaks. → [Start with energy metering](/en/energy/start-with-energy-metering/) · the full plan in 6 steps: [Where to start and what to avoid](/en/start-here/where-to-start-and-what-to-avoid/)
 ? What's the best hardware to run Home Assistant on?
 For beginners I recommend **Home Assistant OS** on a dedicated always-on device – Home Assistant Green, a mini PC or a Raspberry Pi. Performance doesn't matter much, power draw does. Mine runs as a virtual machine on an HP mini PC with Proxmox, but leave that for later. → [Installing Home Assistant](/en/start-here/installing-home-assistant/)
+? How much power does a Home Assistant server use?
+My mini PC with Proxmox (Home Assistant, cameras, NAS and other services) draws **10–20 W**. The whole rack in the pantry – router, two computers, network, three cameras, radios and the wall display – about **80 W**, or roughly **700 kWh a year**. → [My homelab](/en/my-home/homelab/)
 ? Which device brand do you recommend?
 I don't stick to one brand – I pick by device type. **Shelly** for in-wall modules, **Aqara** for battery sensors, **Fibaro** for Z-Wave, **ESP32** for DIY projects, **Tado X** for radiator valves and **UniFi** for WiFi. **IKEA** is the best value, but with caveats, and **Tuya** didn't work for me. → [Smart home brands](/en/reviews/smart-home-brands/)
 :::

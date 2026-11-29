@@ -55,7 +55,7 @@ Keep it simple. Start with a **dedicated device running Home Assistant OS** – 
 Virtual machines and Proxmox can wait until you want to run other things on the same computer. Moving is easy: a backup from the old device and a restore on the new one.
 
 :::me How I do it
-I started with a Raspberry Pi that once ended up in a drawer (more in [my journey](/en/my-home/my-smart-home-journey/)). Today Home Assistant runs as a virtual machine on an HP mini PC with Proxmox. The same computer also handles the cameras (Frigate), a NAS and other containers. Backups go to a second mini PC running Proxmox Backup Server, and both are backed up by a battery. Zigbee and Z-Wave run through an SLZB-MRW10U multi-radio adapter.
+I started with a Raspberry Pi that once ended up in a drawer (more in [my journey](/en/my-home/my-smart-home-journey/)). Today Home Assistant runs as a virtual machine on an HP mini PC with Proxmox. The same computer also handles the cameras (Frigate), a NAS and other containers. Backups go to a second mini PC running Proxmox Backup Server, and both are backed up by a battery. Zigbee and Z-Wave run through an SLZB-MRW10U multi-radio adapter. I show the whole setup in [My homelab](/en/my-home/homelab/).
 :::
 
 ## After installation
