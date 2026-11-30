@@ -61,6 +61,16 @@ const avatar = (size) => PHOTO
   : `<span class="avatar" aria-hidden="true" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px">Ig</span>`;
 const SUB_URL = site.youtube + '?sub_confirmation=1';
 const ytThumb = (id, q = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+// Dátum (YYYY-MM-DD, voliteľne s časom HH:MM) → ISO 8601 s časovou zónou Bratislavy (+01:00 / +02:00 v lete) – Google to chce pri uploadDate/datePublished.
+const isoDateTime = (date, time = '12:00') => {
+  const m = String(date || '').match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::\d{2})?)?/);
+  if (!m) return undefined;
+  const t = m[2] || String(time || '12:00').slice(0, 5);
+  const utc = new Date(`${m[1]}T${t}:00Z`);
+  const tzName = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Bratislava', timeZoneName: 'shortOffset' }).formatToParts(utc).find((x) => x.type === 'timeZoneName')?.value || 'GMT+1';
+  const off = Number((tzName.match(/GMT([+-]\d+)/) || [, '1'])[1]);
+  return `${m[1]}T${t}:00${off >= 0 ? '+' : '-'}${String(Math.abs(off)).padStart(2, '0')}:00`;
+};
 const isoDur = (len) => { const p = String(len || '').split(':').map(Number); if (!p.length || p.some(isNaN)) return undefined; const [s = 0, m = 0, h = 0] = p.reverse(); return `PT${h ? h + 'H' : ''}${m ? m + 'M' : ''}${s}S`; };
 const person = { '@type': 'Person', name: site.author, url: site.url + '/o-mne/', sameAs: [site.youtube, site.github] };
 const levelChip = (lvl, lang) => levels[lvl] ? `<span class="lvl ${levels[lvl].cls}">${levels[lvl][lang]}</span>` : '';
@@ -395,7 +405,7 @@ ${relatedBox}
   const image = d.cover || (d.video ? ytThumb(d.video) : null);
   const imgAbs = image ? (image.startsWith('http') ? image : site.url + image) : site.url + '/img/og-default.jpg';
   const graph = [
-    { '@type': 'Article', headline: d.title, description: d.description, image: imgAbs, datePublished: d.date, dateModified: d.updated || d.date, inLanguage: d.lang, author: person, publisher: person, url: pageUrl, mainEntityOfPage: pageUrl, articleSection: s[d.lang].name },
+    { '@type': 'Article', headline: d.title, description: d.description, image: imgAbs, datePublished: isoDateTime(d.date, d.time), dateModified: d.updated ? isoDateTime(d.updated) : isoDateTime(d.date, d.time), inLanguage: d.lang, author: person, publisher: person, url: pageUrl, mainEntityOfPage: pageUrl, articleSection: s[d.lang].name },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.name, item: site.url + L.home },
       { '@type': 'ListItem', position: 2, name: s[d.lang].name, item: site.url + secUrl(d.section, d.lang) },
@@ -406,7 +416,7 @@ ${relatedBox}
     const caption = (d.html.match(new RegExp(`data-yt="${d.video}"[\\s\\S]*?<figcaption>([\\s\\S]*?)</figcaption>`)) || [])[1];
     graph.push({ '@type': 'VideoObject', name: meta[d.lang] || (site.latestVideo?.id === d.video ? site.latestVideo[d.lang] : d.title),
       description: caption ? caption.replace(/<[^>]+>/g, '').trim() : d.description, thumbnailUrl: [ytThumb(d.video), ytThumb(d.video, 'maxresdefault')],
-      uploadDate: meta.date || d.date, duration: isoDur(meta.len), embedUrl: `https://www.youtube-nocookie.com/embed/${d.video}`, contentUrl: `https://www.youtube.com/watch?v=${d.video}`, author: person });
+      uploadDate: meta.date ? isoDateTime(meta.date) : isoDateTime(d.date, d.time), duration: isoDur(meta.len), embedUrl: `https://www.youtube-nocookie.com/embed/${d.video}`, contentUrl: `https://www.youtube.com/watch?v=${d.video}`, author: person });
   }
   if (d.faqs?.length) graph.push({ '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const jsonld = { '@context': 'https://schema.org', '@graph': graph };
