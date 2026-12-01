@@ -272,17 +272,27 @@ function liveBand(lang, withCta) {
 </div>`;
 }
 
-// Jeden mesiac (nákup/predaj kWh a €, výroba FVE, spotreba) + posúvač 12 mesiacov dozadu – dáta z /api/live (pole months), plní assets/app.js.
+// Jeden mesiac graficky (odkiaľ prišla elektrina / kam išla, peniaze) + posúvač 12 mesiacov dozadu nad stĺpcami výroby FVE.
+// Dáta z /api/live (pole months), kreslí assets/app.js.
 function yearBand(lang) {
   const Y = T[lang].year;
-  const stat = (k, cls) => `<div class="ystat"><span class="ylab"><span class="ykey ${cls}" aria-hidden="true"></span>${esc(Y[k])}</span><b data-ym="${k}">–</b><small data-ym-eur="${k}"></small></div>`;
-  const l = { partial: Y.partial };
+  const l = { partial: Y.partial, buy: Y.buy, sell: Y.sell, pv: Y.pv, home: Y.home, diff: Y.diff, mini: Y.mini };
   return `<div class="year" data-year data-l="${esc(JSON.stringify(l))}" hidden>
-<div class="yhead"><div><h2>${esc(Y.title)}</h2><p>${esc(Y.sub)}</p></div></div>
+<div class="yhead"><h2>${esc(Y.title)}</h2><p>${esc(Y.sub)}</p></div>
 <div class="ynav"><button type="button" class="farr" data-yprev aria-label="${esc(Y.prev)}">‹</button><b class="ymonth" data-ymonth aria-live="polite">–</b><button type="button" class="farr" data-ynext aria-label="${esc(Y.next)}">›</button></div>
-<div class="ystats">${stat('pv', 'k-pv')}${stat('buy', 'k-buy')}${stat('sell', 'k-sell')}${stat('home', 'k-home')}</div>
+<div class="ygrid2">
+<div class="ypanel"><h3>${esc(Y.flow)}</h3>
+<div class="yrow"><span class="yrl">${esc(Y.from)}</span><div class="ybar" data-ybar="in"></div><div class="yleg" data-yleg="in"></div></div>
+<div class="yrow"><span class="yrl">${esc(Y.to)}</span><div class="ybar" data-ybar="out"></div><div class="yleg" data-yleg="out"></div></div>
+</div>
+<div class="ypanel"><h3>${esc(Y.money)}</h3>
+<div class="ymoney" data-ymoney></div>
+<p class="ydiff" data-ydiff></p>
+</div>
+</div>
+<div class="ymini" data-ymini aria-hidden="true"></div>
 <input class="yrange" type="range" min="0" max="12" step="1" value="12" data-yrange aria-label="${esc(Y.slider)}">
-<div class="yends"><span data-yfirst></span><span data-ylast></span></div>
+<div class="yends"><span data-yfirst></span><span class="ymini-l">${esc(Y.mini)}</span><span data-ylast></span></div>
 </div>`;
 }
 

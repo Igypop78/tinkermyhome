@@ -81,7 +81,7 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
     .catch(function () {});
 })();
 
-// Mesiac po mesiaci: jeden mesiac (nákup/predaj kWh a €, výroba FVE, spotreba), posúvač 12 mesiacov dozadu.
+// Mesiac po mesiaci: pruhy odkiaľ prišla / kam išla elektrina, peniaze, posúvač nad stĺpcami výroby FVE.
 (function () {
   var box = document.querySelector('[data-year]');
   if (!box) return;
@@ -92,21 +92,39 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
   var f2 = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var mLong = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' });
   var mS = new Intl.DateTimeFormat(loc, { month: 'short' });
-  var mShort = { format: function (d) { return mS.format(d).replace('.', '') + ' ' + d.getFullYear(); } };
+  var short = function (d) { return mS.format(d).replace('.', ''); };
   var kwh = function (v) { return f0.format(v || 0) + nb + 'kWh'; };
-  var eur = function (v) { return f2.format(v || 0) + nb + '€'; };
+  var eur = function (v) { return f2.format(Math.abs(v || 0)) + nb + '€'; };
   var date = function (m) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15); };
-  var range = box.querySelector('[data-yrange]'), prev = box.querySelector('[data-yprev]'), next = box.querySelector('[data-ynext]');
+  var $ = function (s) { return box.querySelector(s); };
+  var range = $('[data-yrange]'), prev = $('[data-yprev]'), next = $('[data-ynext]'), mini = $('[data-ymini]');
   var rows = [], i = 0;
-  function set(sel, txt) { var e = box.querySelector(sel); if (e) e.textContent = txt; }
+  function bar(el, parts, max) {
+    el.innerHTML = parts.map(function (p) {
+      var w = max > 0 ? (p.v / max) * 100 : 0;
+      return w > 0 ? '<span class="yseg ' + p.c + '" style="width:' + w.toFixed(2) + '%" title="' + p.l + ': ' + kwh(p.v) + '"></span>' : '';
+    }).join('');
+  }
+  function leg(el, parts) {
+    el.innerHTML = parts.map(function (p) { return '<span><i class="ykey ' + p.c + '"></i>' + p.l + ' <b>' + p.t + '</b></span>'; }).join('');
+  }
   function show(n) {
     i = Math.max(0, Math.min(rows.length - 1, n));
     var r = rows[i];
-    set('[data-ymonth]', mLong.format(date(r.m)) + (r.partial ? ' (' + L.partial + ')' : ''));
-    set('[data-ym="pv"]', kwh(r.pv));
-    set('[data-ym="buy"]', kwh(r.buy_kwh)); set('[data-ym-eur="buy"]', eur(r.buy_eur));
-    set('[data-ym="sell"]', kwh(r.sell_kwh)); set('[data-ym-eur="sell"]', eur(r.sell_eur));
-    set('[data-ym="home"]', kwh(r.home));
+    $('[data-ymonth]').textContent = mLong.format(date(r.m)) + (r.partial ? ' (' + L.partial + ')' : '');
+    var pin = [{ v: r.pv, c: 'k-pv', l: L.pv }, { v: r.buy_kwh, c: 'k-buy', l: L.buy }];
+    var pout = [{ v: r.home, c: 'k-home', l: L.home }, { v: r.sell_kwh, c: 'k-sell', l: L.sell }];
+    var max = Math.max((r.pv || 0) + (r.buy_kwh || 0), (r.home || 0) + (r.sell_kwh || 0));
+    bar($('[data-ybar="in"]'), pin, max); bar($('[data-ybar="out"]'), pout, max);
+    pin.concat(pout).forEach(function (p) { p.t = kwh(p.v); });
+    leg($('[data-yleg="in"]'), pin); leg($('[data-yleg="out"]'), pout);
+    var me = Math.max(r.buy_eur || 0, r.sell_eur || 0);
+    $('[data-ymoney]').innerHTML = [[L.buy, r.buy_eur, 'k-buy'], [L.sell, r.sell_eur, 'k-sell']].map(function (x) {
+      return '<div class="ym"><span class="ym-l">' + x[0] + '</span><span class="ym-t"><span class="ym-b ' + x[2] + '" style="width:' + (me > 0 ? (x[1] || 0) / me * 100 : 0).toFixed(2) + '%"></span></span><b>' + eur(x[1]) + '</b></div>';
+    }).join('');
+    var d = (r.sell_eur || 0) - (r.buy_eur || 0);
+    $('[data-ydiff]').innerHTML = L.diff + ' <b class="' + (d > 0 ? 'pos' : d < 0 ? 'neg' : '') + '">' + (d > 0 ? '+' : d < 0 ? '−' : '') + eur(d) + '</b>';
+    mini.querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     range.value = i;
     range.setAttribute('aria-valuetext', mLong.format(date(r.m)));
     prev.disabled = i === 0; next.disabled = i === rows.length - 1;
@@ -118,8 +136,13 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
     if (!d || !Array.isArray(d.months) || !d.months.length) return;
     rows = d.months.slice(-13);
     range.max = rows.length - 1;
-    set('[data-yfirst]', mShort.format(date(rows[0].m)));
-    set('[data-ylast]', mShort.format(date(rows[rows.length - 1].m)));
+    var mx = Math.max.apply(null, rows.map(function (r) { return r.pv || 0; })) || 1;
+    mini.innerHTML = rows.map(function (r, k) {
+      return '<button type="button" tabindex="-1" title="' + mLong.format(date(r.m)) + ': ' + kwh(r.pv) + '"><span class="ymb' + (r.partial ? ' part' : '') + '" style="height:calc((100% - 19px) * ' + Math.max(0.03, (r.pv || 0) / mx).toFixed(3) + ')"></span><small>' + short(date(r.m)).slice(0, 3) + '</small></button>';
+    }).join('');
+    mini.querySelectorAll('button').forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    $('[data-yfirst]').textContent = short(date(rows[0].m)) + ' ' + rows[0].m.slice(0, 4);
+    $('[data-ylast]').textContent = short(date(rows[rows.length - 1].m)) + ' ' + rows[rows.length - 1].m.slice(0, 4);
     box.hidden = false;
     show(rows.length - 1);
   });
