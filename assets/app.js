@@ -81,143 +81,47 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
     .catch(function () {});
 })();
 
-// Posledných 12 mesiacov: nákup/predaj (kWh alebo €), výroba FVE a spotreba domu ako čiary (len kWh).
+// Mesiac po mesiaci: jeden mesiac (nákup/predaj kWh a €, výroba FVE, spotreba), posúvač 12 mesiacov dozadu.
 (function () {
   var box = document.querySelector('[data-year]');
   if (!box) return;
   var L = JSON.parse(box.dataset.l || '{}');
-  var sk = document.documentElement.lang === 'sk';
-  var loc = sk ? 'sk-SK' : 'en-GB';
+  var loc = document.documentElement.lang === 'sk' ? 'sk-SK' : 'en-GB';
   var nb = ' ';
   var f0 = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
   var f2 = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  var mShort = new Intl.DateTimeFormat(loc, { month: 'short' });
   var mLong = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' });
-  var kwh = function (v) { return f0.format(v) + nb + 'kWh'; };
-  var eur = function (v) { return f0.format(v) + nb + '€'; };
-  var eur2 = function (v) { return f2.format(v) + nb + '€'; };
-  var unit = 'kwh', rows = [];
-  var chart = box.querySelector('[data-ychart]');
-  var NS = 'http://www.w3.org/2000/svg';
-  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-  function date(m) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15); }
-  function label(r) { var t = mShort.format(date(r.m)).replace('.', ''); return r.m.slice(5) === '01' ? t + ' ' + r.m.slice(2, 4) : t; }
-  function nice(v) { var p = Math.pow(10, Math.floor(Math.log10(v || 1))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
-
-  function legend() {
-    var items = [['buy', 'k-buy'], ['sell', 'k-sell']];
-    if (unit === 'kwh') items.push(['pv', 'k-pv line'], ['home', 'k-home line dash']);
-    box.querySelector('[data-ylegend]').innerHTML = items.map(function (i) {
-      return '<span><i class="ykey ' + i[1] + '" aria-hidden="true"></i>' + L[i[0]] + '</span>';
-    }).join('');
+  var mS = new Intl.DateTimeFormat(loc, { month: 'short' });
+  var mShort = { format: function (d) { return mS.format(d).replace('.', '') + ' ' + d.getFullYear(); } };
+  var kwh = function (v) { return f0.format(v || 0) + nb + 'kWh'; };
+  var eur = function (v) { return f2.format(v || 0) + nb + '€'; };
+  var date = function (m) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15); };
+  var range = box.querySelector('[data-yrange]'), prev = box.querySelector('[data-yprev]'), next = box.querySelector('[data-ynext]');
+  var rows = [], i = 0;
+  function set(sel, txt) { var e = box.querySelector(sel); if (e) e.textContent = txt; }
+  function show(n) {
+    i = Math.max(0, Math.min(rows.length - 1, n));
+    var r = rows[i];
+    set('[data-ymonth]', mLong.format(date(r.m)) + (r.partial ? ' (' + L.partial + ')' : ''));
+    set('[data-ym="pv"]', kwh(r.pv));
+    set('[data-ym="buy"]', kwh(r.buy_kwh)); set('[data-ym-eur="buy"]', eur(r.buy_eur));
+    set('[data-ym="sell"]', kwh(r.sell_kwh)); set('[data-ym-eur="sell"]', eur(r.sell_eur));
+    set('[data-ym="home"]', kwh(r.home));
+    range.value = i;
+    range.setAttribute('aria-valuetext', mLong.format(date(r.m)));
+    prev.disabled = i === 0; next.disabled = i === rows.length - 1;
   }
-
-  function draw() {
-    chart.textContent = '';
-    if (!rows.length) return;
-    var W = Math.max(300, chart.clientWidth || 600), H = W < 520 ? 240 : 280;
-    var pad = { l: 46, r: 8, t: 12, b: 28 };
-    var iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-    var bk = unit === 'kwh' ? 'buy_kwh' : 'buy_eur', sk2 = unit === 'kwh' ? 'sell_kwh' : 'sell_eur';
-    var max = 0;
-    rows.forEach(function (r) {
-      max = Math.max(max, r[bk] || 0, r[sk2] || 0);
-      if (unit === 'kwh' && !r.partial) max = Math.max(max, r.pv || 0, r.home || 0);
-    });
-    var step = nice(max / 4), top = Math.ceil(max / step) * step || step;
-    var y = function (v) { return pad.t + ih - (v / top) * ih; };
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true' }, chart);
-    var defs = el('defs', {}, svg);
-    ['buy', 'sell'].forEach(function (k) {
-      var pt = el('pattern', { id: 'yh-' + k, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-      el('rect', { width: 6, height: 6, class: 'yb-' + k, opacity: .35 }, pt);
-      el('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'ys-' + k, 'stroke-width': 3 }, pt);
-    });
-    for (var v = 0; v <= top + 1e-9; v += step) {
-      el('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), class: v ? 'ygrid' : 'yaxis' }, svg);
-      el('text', { x: pad.l - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'ytick' }, svg).textContent = unit === 'kwh' ? f0.format(v) : f0.format(v) + nb + '€';
-    }
-    var n = rows.length, cw = iw / n, bw = Math.min(16, Math.max(4, (cw - 10) / 2)), gap = 2;
-    var hov = el('g', {}, svg);
-    rows.forEach(function (r, i) {
-      var cx = pad.l + cw * i + cw / 2;
-      [[bk, 'buy', cx - gap / 2 - bw], [sk2, 'sell', cx + gap / 2]].forEach(function (b) {
-        var val = r[b[0]] || 0, h = Math.max(0, y(0) - y(val));
-        if (h <= 0) return;
-        var rr = Math.min(4, bw / 2, h);
-        var x = b[2], yy = y(val);
-        el('path', { d: 'M' + x + ',' + y(0) + 'V' + (yy + rr) + 'Q' + x + ',' + yy + ' ' + (x + rr) + ',' + yy + 'H' + (x + bw - rr) + 'Q' + (x + bw) + ',' + yy + ' ' + (x + bw) + ',' + (yy + rr) + 'V' + y(0) + 'Z',
-          class: 'yb-' + b[1], fill: r.partial ? 'url(#yh-' + b[1] + ')' : null }, svg);
-      });
-      var tx = el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', class: 'ytick' + (r.partial ? ' ypart' : '') }, svg);
-      tx.textContent = (W < 520 && i % 2 && i !== n - 1) ? '' : label(r) + (r.partial ? '*' : '');
-    });
-    if (unit === 'kwh') {
-      [['pv', 'yl-pv', ''], ['home', 'yl-home', '5 4']].forEach(function (s) {
-        // bežiaci mesiac nie je celý – čiara by klamlivo padla k nule, preto končí pri poslednom celom mesiaci
-        var pts = rows.map(function (r, i) { return { r: r, x: pad.l + cw * i + cw / 2 }; }).filter(function (p) { return !p.r.partial; });
-        el('path', { d: pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x + ',' + y(p.r[s[0]] || 0); }).join(''), class: s[1], fill: 'none', 'stroke-dasharray': s[2] || null }, svg);
-        pts.forEach(function (p) { el('circle', { cx: p.x, cy: y(p.r[s[0]] || 0), r: 4, class: s[1] + 'd' }, svg); });
-      });
-    }
-    // hover: celý stĺpec mesiaca je cieľ, tooltip so všetkými číslami
-    var tip = box.querySelector('.ytip') || box.querySelector('.ychart').appendChild(document.createElement('div'));
-    tip.className = 'ytip'; tip.hidden = true;
-    var hl = el('rect', { y: pad.t, height: ih, width: cw, class: 'yhl', opacity: 0 }, hov);
-    rows.forEach(function (r, i) {
-      var t = el('rect', { x: pad.l + cw * i, y: pad.t, width: cw, height: ih + pad.b, fill: 'transparent' }, svg);
-      function show() {
-        hl.setAttribute('x', pad.l + cw * i); hl.setAttribute('opacity', 1);
-        tip.innerHTML = '<b>' + mLong.format(date(r.m)) + (r.partial ? ' (' + L.partial + ')' : '') + '</b>'
-          + '<span><i class="ykey k-buy"></i>' + L.buy + '<em>' + kwh(r.buy_kwh) + ' · ' + eur2(r.buy_eur) + '</em></span>'
-          + '<span><i class="ykey k-sell"></i>' + L.sell + '<em>' + kwh(r.sell_kwh) + ' · ' + eur2(r.sell_eur) + '</em></span>'
-          + '<span><i class="ykey k-pv line"></i>' + L.pv + '<em>' + kwh(r.pv) + '</em></span>'
-          + '<span><i class="ykey k-home line dash"></i>' + L.home + '<em>' + kwh(r.home) + '</em></span>';
-        tip.hidden = false;
-        var x = pad.l + cw * i + cw / 2, tw = tip.offsetWidth;
-        tip.style.left = Math.max(0, Math.min(W - tw, x - tw / 2)) + 'px';
-      }
-      function hide() { hl.setAttribute('opacity', 0); tip.hidden = true; }
-      t.addEventListener('mouseenter', show); t.addEventListener('mouseleave', hide);
-      t.addEventListener('click', show);
-    });
-  }
-
-  function table() {
-    var h = '<thead><tr><th>' + L.month + '</th><th>' + L.buy + '</th><th>' + L.sell + '</th><th>' + L.pv + '</th><th>' + L.home + '</th></tr></thead><tbody>';
-    rows.slice().reverse().forEach(function (r) {
-      h += '<tr><th>' + mLong.format(date(r.m)) + (r.partial ? ' (' + L.partial + ')' : '') + '</th><td>' + kwh(r.buy_kwh) + '<br><small>' + eur2(r.buy_eur) + '</small></td><td>'
-        + kwh(r.sell_kwh) + '<br><small>' + eur2(r.sell_eur) + '</small></td><td>' + kwh(r.pv) + '</td><td>' + kwh(r.home) + '</td></tr>';
-    });
-    box.querySelector('[data-ytable]').innerHTML = h + '</tbody>';
-  }
-
-  function totals() {
-    var full = rows.filter(function (r) { return !r.partial; }).slice(-12);
-    var sum = function (k) { return full.reduce(function (a, r) { return a + (r[k] || 0); }, 0); };
-    var set = function (sel, txt) { var e = box.querySelector(sel); if (e) e.textContent = txt; };
-    set('[data-ytot="pv"]', kwh(sum('pv')));
-    set('[data-ytot="buy"]', kwh(sum('buy_kwh'))); set('[data-ytot-eur="buy"]', eur(sum('buy_eur')));
-    set('[data-ytot="sell"]', kwh(sum('sell_kwh'))); set('[data-ytot-eur="sell"]', eur(sum('sell_eur')));
-    set('[data-ytot="home"]', kwh(sum('home')));
-  }
-
-  box.querySelectorAll('[data-unit]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      unit = b.dataset.unit;
-      box.querySelectorAll('[data-unit]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      legend(); draw();
-    });
-  });
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  range.addEventListener('input', function () { show(+range.value); });
+  prev.addEventListener('click', function () { show(i - 1); });
+  next.addEventListener('click', function () { show(i + 1); });
   liveData.then(function (d) {
     if (!d || !Array.isArray(d.months) || !d.months.length) return;
     rows = d.months.slice(-13);
+    range.max = rows.length - 1;
+    set('[data-yfirst]', mShort.format(date(rows[0].m)));
+    set('[data-ylast]', mShort.format(date(rows[rows.length - 1].m)));
     box.hidden = false;
-    legend(); totals(); table(); draw();
-    var last = rows[rows.length - 1], note = box.querySelector('[data-ynote]');
-    if (last.partial && note) { note.textContent = '* ' + mLong.format(date(last.m)) + ' – ' + L.partial + (sk ? ' (mesiac ešte beží)' : ' (month still running)'); note.hidden = false; }
+    show(rows.length - 1);
   });
 })();
 

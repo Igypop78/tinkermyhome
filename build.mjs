@@ -272,20 +272,17 @@ function liveBand(lang, withCta) {
 </div>`;
 }
 
-// Posledných 12 mesiacov (nákup/predaj kWh a €, výroba FVE, spotreba) – dáta z /api/live (pole months), kreslí assets/app.js.
+// Jeden mesiac (nákup/predaj kWh a €, výroba FVE, spotreba) + posúvač 12 mesiacov dozadu – dáta z /api/live (pole months), plní assets/app.js.
 function yearBand(lang) {
   const Y = T[lang].year;
-  const stat = (k, cls) => `<div class="ystat"><span class="ykey ${cls}" aria-hidden="true"></span><span class="ylab">${esc(Y[k])}</span><b data-ytot="${k}">–</b><small data-ytot-eur="${k}"></small></div>`;
-  const l = { buy: Y.buy, sell: Y.sell, pv: Y.pv, home: Y.home, partial: Y.partial, month: Y.month };
+  const stat = (k, cls) => `<div class="ystat"><span class="ylab"><span class="ykey ${cls}" aria-hidden="true"></span>${esc(Y[k])}</span><b data-ym="${k}">–</b><small data-ym-eur="${k}"></small></div>`;
+  const l = { partial: Y.partial };
   return `<div class="year" data-year data-l="${esc(JSON.stringify(l))}" hidden>
-<div class="yhead"><div><h2>${esc(Y.title)}</h2><p>${esc(Y.sub)}</p></div>
-<div class="seg" role="group" aria-label="${esc(Y.unitLabel)}"><button type="button" data-unit="kwh" aria-pressed="true">kWh</button><button type="button" data-unit="eur" aria-pressed="false">€</button></div></div>
+<div class="yhead"><div><h2>${esc(Y.title)}</h2><p>${esc(Y.sub)}</p></div></div>
+<div class="ynav"><button type="button" class="farr" data-yprev aria-label="${esc(Y.prev)}">‹</button><b class="ymonth" data-ymonth aria-live="polite">–</b><button type="button" class="farr" data-ynext aria-label="${esc(Y.next)}">›</button></div>
 <div class="ystats">${stat('pv', 'k-pv')}${stat('buy', 'k-buy')}${stat('sell', 'k-sell')}${stat('home', 'k-home')}</div>
-<p class="ytotal">${esc(Y.total)}</p>
-<div class="ylegend" data-ylegend></div>
-<div class="ychart" data-ychart role="img" aria-label="${esc(Y.chart)}"></div>
-<p class="ytotal" data-ynote hidden></p>
-<details class="ytable"><summary>${esc(Y.table)}</summary><div class="ytable-scroll"><table data-ytable></table></div></details>
+<input class="yrange" type="range" min="0" max="12" step="1" value="12" data-yrange aria-label="${esc(Y.slider)}">
+<div class="yends"><span data-yfirst></span><span data-ylast></span></div>
 </div>`;
 }
 
