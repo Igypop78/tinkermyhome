@@ -126,6 +126,7 @@ const plannedFor = (key, lang) => planned.filter((p) => p.section === key && !fi
 const CSS = read(path.join(ROOT, 'assets/style.css'));
 const JS = read(path.join(ROOT, 'assets/app.js'));
 const V = hash(CSS + JS);
+const FAV = hash(read(path.join(ROOT, 'assets/favicon.svg')));
 
 function layout({ lang, title, description, url, alt, active, body, ogType = 'website', jsonld, image }) {
   const img = image ? (image.startsWith('http') ? image : site.url + image) : site.url + '/img/og-default.jpg';
@@ -158,7 +159,9 @@ ${alt ? `<link rel="alternate" hreflang="${other}" href="${site.url}${alt}">` : 
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : ''}
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=${FAV}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;text=tinkermyhome&amp;display=swap">
