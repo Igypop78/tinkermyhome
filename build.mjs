@@ -272,6 +272,23 @@ function liveBand(lang, withCta) {
 </div>`;
 }
 
+// Posledných 12 mesiacov (nákup/predaj kWh a €, výroba FVE, spotreba) – dáta z /api/live (pole months), kreslí assets/app.js.
+function yearBand(lang) {
+  const Y = T[lang].year;
+  const stat = (k, cls) => `<div class="ystat"><span class="ykey ${cls}" aria-hidden="true"></span><span class="ylab">${esc(Y[k])}</span><b data-ytot="${k}">–</b><small data-ytot-eur="${k}"></small></div>`;
+  const l = { buy: Y.buy, sell: Y.sell, pv: Y.pv, home: Y.home, partial: Y.partial, month: Y.month };
+  return `<div class="year" data-year data-l="${esc(JSON.stringify(l))}" hidden>
+<div class="yhead"><div><h2>${esc(Y.title)}</h2><p>${esc(Y.sub)}</p></div>
+<div class="seg" role="group" aria-label="${esc(Y.unitLabel)}"><button type="button" data-unit="kwh" aria-pressed="true">kWh</button><button type="button" data-unit="eur" aria-pressed="false">€</button></div></div>
+<div class="ystats">${stat('pv', 'k-pv')}${stat('buy', 'k-buy')}${stat('sell', 'k-sell')}${stat('home', 'k-home')}</div>
+<p class="ytotal">${esc(Y.total)}</p>
+<div class="ylegend" data-ylegend></div>
+<div class="ychart" data-ychart role="img" aria-label="${esc(Y.chart)}"></div>
+<p class="ytotal" data-ynote hidden></p>
+<details class="ytable"><summary>${esc(Y.table)}</summary><div class="ytable-scroll"><table data-ytable></table></div></details>
+</div>`;
+}
+
 // ---------- stránky ----------
 function homePage(lang) {
   const L = T[lang];
@@ -329,7 +346,7 @@ function sectionPage(s, lang) {
     if (extra.length) content += `<h2 class="ghead">${L.startMore}</h2><div class="posts">${extra.map((d) => articleCard(d, lang)).join('')}</div>`;
   } else {
     const plan = plannedFor(s.key, lang);
-    content = (s.key === 'home' ? `<div class="live-top">${liveBand(lang, false)}</div>` : '') + (list.length ? `<div class="posts">${list.map((d) => articleCard(d, lang)).join('')}</div>` : '') +
+    content = (s.key === 'home' ? `<div class="live-top">${liveBand(lang, false)}${yearBand(lang)}</div>` : '') + (list.length ? `<div class="posts">${list.map((d) => articleCard(d, lang)).join('')}</div>` : '') +
       (s.key === 'projects' ? `<div class="list projects">${projectRows(lang)}</div>` : '') +
       (plan.length ? `<h2 class="ghead">${L.planned}</h2><div class="list">${plan.map((p) => row({ title: p[lang], sub: levels[p.level][lang], color: s.color, iconName: s.icon, badge: L.soon })).join('')}</div>` : '');
   }

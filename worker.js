@@ -10,6 +10,25 @@ const PERIOD = {
   autonomy: [0, 100],
 };
 const NOW = { pv_w: [0, 1000000], battery_soc: [0, 100] };
+// Posledných 12 celých mesiacov + bežiaci (nákup/predaj kWh a €, výroba FVE, spotreba domu).
+const MONTH = {
+  pv: [0, 100000],
+  buy_kwh: [0, 100000],
+  buy_eur: [0, 100000],
+  sell_kwh: [0, 100000],
+  sell_eur: [0, 100000],
+  home: [0, 100000],
+};
+
+function months(list) {
+  if (!Array.isArray(list)) return null;
+  const out = [];
+  for (const r of list.slice(-13)) {
+    if (!r || typeof r.m !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(r.m)) continue;
+    out.push({ m: r.m, ...pick(r, MONTH), ...(r.partial === true ? { partial: true } : {}) });
+  }
+  return out.length ? out : null;
+}
 
 function pick(obj, fields) {
   const out = {};
@@ -106,7 +125,7 @@ export default {
     if (request.method === 'POST') {
       const auth = request.headers.get('authorization') || '';
       if (!env.LIVE_TOKEN || !safeEqual(auth, `Bearer ${env.LIVE_TOKEN}`)) return json({ error: 'unauthorized' }, 401);
-      if (Number(request.headers.get('content-length') || 0) > 8192) return json({ error: 'too-large' }, 413);
+      if (Number(request.headers.get('content-length') || 0) > 16384) return json({ error: 'too-large' }, 413);
       let b;
       try { b = await request.json(); } catch { return json({ error: 'bad-json' }, 400); }
       if (!b || typeof b !== 'object' || !b.today || !b.month) return json({ error: 'bad-data' }, 400);
@@ -117,6 +136,8 @@ export default {
         today: { date, ...pick(b.today, PERIOD) },
         month: { ...pick(b.month, PERIOD), days: Number.isInteger(b.month.days) ? b.month.days : null },
       };
+      const m = months(b.months);
+      if (m) data.months = m;
       await stub.fetch('https://live/', { method: 'PUT', body: JSON.stringify(data) });
       return json({ ok: true, stored: data });
     }

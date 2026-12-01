@@ -307,3 +307,54 @@ a.post:hover { transform: translateY(-2px); }
 .faq details[open] summary { margin-bottom: 8px; }
 .faq details > p { margin: 0; }
 @media print { .share, .subbox, .related, .side-yt { display: none !important; } }
+
+/* posledných 12 mesiacov (sekcia Môj dom) – farby overené na farbosleposť (nákup / predaj / FVE + sivá spotreba) */
+.year { --y-buy: #257DE0; --y-sell: #00B894; --y-pv: #F47230; --y-home: #8E8E93;
+  margin-top: 16px; background: var(--card); border-radius: 22px; padding: 22px 22px 18px; box-shadow: var(--shadow); position: relative; }
+:root[data-theme="dark"] .year { --y-buy: #338CED; --y-sell: #00A888; --y-pv: #E76624; --y-home: #98989F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .year { --y-buy: #338CED; --y-sell: #00A888; --y-pv: #E76624; --y-home: #98989F; } }
+.yhead { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: flex-start; }
+.yhead h2 { margin: 0 0 6px; font-size: 24px; }
+.yhead p { margin: 0; color: var(--muted); font-size: 15px; max-width: 640px; }
+.seg { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; flex: none; }
+.seg button { font: 600 14px var(--font); color: var(--ink); background: none; border: 0; border-radius: 7px; padding: 6px 16px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.ystats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+.ystat { background: var(--bg); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; }
+.ystat .ylab { font-size: 13px; color: var(--muted); }
+.ystat b { grid-column: 1 / -1; font-size: 22px; letter-spacing: -.02em; margin-top: 2px; }
+.ystat small { grid-column: 1 / -1; font-size: 14px; color: var(--muted); min-height: 1em; }
+.ytotal { margin: 6px 2px 0; font-size: 13px; color: var(--muted); }
+.ykey { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ykey.k-buy { background: var(--y-buy); } .ykey.k-sell { background: var(--y-sell); }
+.ykey.k-pv { background: var(--y-pv); } .ykey.k-home { background: var(--y-home); }
+.ykey.line { height: 3px; width: 14px; border-radius: 2px; }
+.ykey.line.dash { background: repeating-linear-gradient(90deg, var(--y-home) 0 5px, transparent 5px 8px); }
+.ylegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 4px; font-size: 13px; color: var(--muted); }
+.ylegend span { display: inline-flex; align-items: center; gap: 6px; }
+.ychart { position: relative; }
+.ychart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ychart .ygrid { stroke: var(--sep); stroke-width: 1; }
+.ychart .yaxis { stroke: var(--chev); stroke-width: 1; }
+.ychart .ytick { fill: var(--muted); font: 11px var(--font); }
+.ychart .ytick.ypart { font-style: italic; }
+.ychart .yb-buy { fill: var(--y-buy); } .ychart .yb-sell { fill: var(--y-sell); }
+.ychart .ys-buy { stroke: var(--y-buy); } .ychart .ys-sell { stroke: var(--y-sell); }
+.ychart .yl-pv { stroke: var(--y-pv); stroke-width: 2; } .ychart .yl-home { stroke: var(--y-home); stroke-width: 2; }
+.ychart .yl-pvd { fill: var(--y-pv); stroke: var(--card); stroke-width: 2; } .ychart .yl-homed { fill: var(--y-home); stroke: var(--card); stroke-width: 2; }
+.ychart .yhl { fill: var(--fill); }
+.ytip { position: absolute; top: 0; z-index: 2; pointer-events: none; background: var(--card); border: 1px solid var(--sep); border-radius: 12px; padding: 10px 12px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 3px; min-width: 230px; }
+.ytip b { font-size: 14px; margin-bottom: 2px; }
+.ytip span { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.ytip em { font-style: normal; margin-left: auto; padding-left: 12px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ytable { margin-top: 10px; font-size: 14px; }
+.ytable summary { cursor: pointer; color: var(--acc); font-weight: 600; padding: 6px 0; }
+.ytable-scroll { overflow-x: auto; }
+.ytable table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.ytable th, .ytable td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--sep); white-space: nowrap; vertical-align: top; }
+.ytable th:first-child, .ytable thead th:first-child { text-align: left; }
+.ytable thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.ytable tbody th { font-weight: 500; }
+.ytable small { color: var(--muted); }
+@media (max-width: 520px) { .year { padding: 18px 14px 14px; } .yhead h2 { font-size: 21px; } }
+.ytip[hidden] { display: none; }
