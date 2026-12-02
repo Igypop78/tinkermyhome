@@ -6,7 +6,7 @@ description: Ako moja batéria nakupuje elektrinu v nízkej tarife a predáva ju
 section: energy
 level: 3
 date: 2026-11-08
-updated: 2026-11-25
+updated: 2026-12-02
 time: '22:30'
 slug: bateria-obchoduje-na-spote
 tldr: Od septembra predávam elektrinu za **spotové ceny** a nakupujem stále za **pevnú dvojtarifu**. Batériu v nízkej tarife nabijem za 0,12 €/kWh a predám ju v drahých 15-minútových úsekoch – ráno aj večer. Plánuje to moja integrácia **AI Energy**, menič Deye prepína automatizácia v Home Assistante. Elektrina mi za september a október zarobila **352 €**, v júli a auguste s virtuálnou batériou a o 65 % väčšou výrobou FVE len **95 €**.
@@ -291,9 +291,20 @@ Ako to mám ja, neplatí automaticky pre každého. Kým prejdeš na spot alebo 
 - **Dotáciu.** Ak si na FVE dostal podporu, napríklad zo Zelenej domácnostiam, prečítaj si jej podmienky. Počas udržateľnosti môžu obmedzovať predaj elektriny a porušenie môže znamenať vrátenie dotácie.
 - **Zmluvu o pripojení zdroja** s distribučnou spoločnosťou – povolený výkon dodávky a či je v nej batéria.
 - **Podmienky sadzby** u dodávateľa, od ktorého nakupuješ.
-- **Dane a odvody** z príjmu za predaj elektriny – najlepšie s daňovým poradcom.
+- **Dane a odvody** z príjmu za predaj elektriny – čo mi odpovedala finančná správa, je hneď nižšie. Svoj prípad si over s daňovým poradcom.
 
 Nie som právnik ani daňový poradca. Článok ukazuje, ako to funguje technicky, nie čo je dovolené práve v tvojom prípade.
+:::
+
+:::info Dane: čo mi odpovedala finančná správa
+Opýtal som sa finančnej správy, ako sa zdaňuje predaj elektriny z domácej FVE. Odpoveď prišla v decembri 2026:
+
+- **Bez povolenia a oznámenia ÚRSO je to ostatný príjem.** Domácnosť, ktorá predáva prebytky bez povolenia alebo oznámenia podľa zákona o energetike (pri zariadeniach do 11 kW ich netreba), má podľa finančnej správy „iný“ ostatný príjem podľa § 8 zákona o dani z príjmov. Podnikanie podľa § 6 by to bolo len pri predaji na základe povolenia alebo oznámenia.
+- **Oslobodenie 500 € sa naň nevzťahuje.** To oslobodenie platí pre príležitostné príjmy (§ 8 ods. 1 písm. a), napr. predaj medu susedom).
+- **Zdaňuje sa príjem znížený o preukázateľné výdavky** na jeho dosiahnutie (§ 8 ods. 2).
+- **K nabíjaniu batérie zo siete a jej predaju** sa finančná správa nevyjadrila. Podľa nej to závisí od výkladu zákona o energetike a konkrétnych zmlúv a odporúča posúdenie u daňového poradcu.
+
+Odpoveď má podľa finančnej správy informatívny charakter a vychádza z informácií v mojej žiadosti. Ber ju ako orientáciu, nie ako záväzné stanovisko pre tvoj prípad.
 :::
 
 :::warn Hlavný istič

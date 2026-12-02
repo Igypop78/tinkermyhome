@@ -6,7 +6,7 @@ description: How my home battery buys electricity at the low tariff and sells it
 section: energy
 level: 3
 date: 2026-11-08
-updated: 2026-11-25
+updated: 2026-12-02
 time: '22:30'
 slug: battery-trading-on-spot
 tldr: Since September I sell electricity at **spot prices** and still buy at a **fixed two-rate tariff**. I charge the battery at the low tariff for €0.12/kWh and sell it in the most expensive 15-minute slots – morning and evening. My integration **AI Energy** plans it and a Home Assistant automation switches the Deye inverter. In September and October electricity earned me **€352**; in July and August, on a virtual battery with 65 % more solar, only **€95**.
@@ -291,9 +291,20 @@ What works for me doesn't automatically apply to everyone. Before you switch to 
 - **Subsidies.** If you got support for your solar system (in Slovakia e.g. Zelená domácnostiam), read its conditions. During the sustainability period they may restrict selling electricity, and a breach can mean paying the subsidy back.
 - **Your grid connection contract** with the distribution company – the allowed export power and whether the battery is included.
 - **The tariff conditions** of the supplier you buy from.
-- **Taxes and contributions** on income from selling electricity – ideally with a tax advisor.
+- **Taxes and contributions** on income from selling electricity – see what the Slovak tax authority told me just below. Check your own case with a tax advisor.
 
 I'm not a lawyer or a tax advisor. This article shows how it works technically, not what is allowed in your particular case.
+:::
+
+:::info Taxes: what the Slovak tax authority told me
+I asked the Slovak Financial Administration how selling electricity from a home solar system is taxed. The answer came in December 2026:
+
+- **Without a licence or notification to the regulator it is "other income".** A household selling surplus electricity without a licence or notification under the Energy Act (not needed for installations up to 11 kW) has, according to the tax authority, "other" income under § 8 of the Income Tax Act. It would only be business income under § 6 if sold on the basis of a licence or notification.
+- **The €500 exemption does not apply to it.** That exemption is for occasional income (§ 8(1)(a), e.g. selling honey to neighbours).
+- **The taxable amount is income minus provable expenses** incurred to earn it (§ 8(2)).
+- **Charging the battery from the grid and selling it later** – the tax authority did not take a position. It says this depends on the interpretation of the Energy Act and the specific contracts, and recommends a tax advisor.
+
+According to the tax authority, the answer is for information only and is based on the details in my request. Treat it as guidance, not a binding ruling for your case. It applies to Slovakia only.
 :::
 
 :::warn Main breaker
