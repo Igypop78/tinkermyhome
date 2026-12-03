@@ -49,6 +49,7 @@ const ICONS = {
   wifi: 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01',
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
   play: 'M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9l5 3-5 3z',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
   rss: 'M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8M6 18h.01',
   github: 'M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.1 4.9 1.4 4.9 1.4a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.4 8.6c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.3V21',
 };
@@ -181,10 +182,13 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </button>
 <a class="wordmark" href="${L.home}">tinker<span>my</span>home</a>
 </div>
+<div class="tools">
+<button class="sbtn" type="button" data-search-open aria-label="${esc(L.search.open)}" title="${esc(L.search.open)} (/)" hidden>${icon('search', 20, 2.2)}</button>
 <div class="seg" role="group" aria-label="${esc(L.language)}">
 ${site.langs.map((l) => l === lang
     ? `<span aria-current="true">${l.toUpperCase()}</span>`
     : `<a href="${altUrl}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join('')}
+</div>
 </div>
 </div>
 <nav class="pills" aria-label="${esc(L.menu)}">${nav}</nav>
@@ -202,6 +206,11 @@ ${body}
 <a href="${prefix(lang)}/feed.xml">${L.rss}</a>
 </span>
 </footer>
+<dialog class="search" data-search data-index="${prefix(lang)}/search.json" data-l="${esc(JSON.stringify(L.search))}" aria-label="${esc(L.search.open)}">
+<div class="s-box"><div class="s-field">${icon('search', 18, 2.2)}<input type="search" data-search-input placeholder="${esc(L.search.ph)}" aria-label="${esc(L.search.open)}" autocomplete="off" enterkeyhint="search" spellcheck="false"><button type="button" class="s-close" data-search-close>${esc(L.search.close)}</button></div>
+<p class="s-status" data-search-status aria-live="polite">${esc(L.search.hint)}</p>
+<ol class="s-list" data-search-list></ol></div>
+</dialog>
 <script src="/assets/app.js?v=${V}" defer></script>
 ${site.cfAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.cfAnalyticsToken })}'></script>` : ''}
 </body>
@@ -494,6 +503,25 @@ ${urls.map((u) => { const d = docs.find((x) => x.url === u); const lm = d && (d.
 </urlset>
 `);
 pages.set('/polls.json', JSON.stringify(POLLS));
+
+// Index pre vyhľadávanie (assets/app.js ho načíta až pri otvorení hľadania).
+// Text článku rozdelený po nadpisoch ##/### – výsledok vedie rovno na časť, kde sa slovo spomína. Kód a ankety sa neindexujú.
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
+const plain = (h) => h.replace(/<\/(a|b|strong|em|i|code|span|mark)>/g, '').replace(/<(a|b|strong|em|i|code|span|mark)( [^>]*)?>/g, '').replace(/<[^>]+>/g, ' ').replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ENT[e]).replace(/\s+/g, ' ').trim();
+function searchIndex(lang) {
+  const list = [...articles(lang), ...docs.filter((d) => d.type === 'page' && d.lang === lang)];
+  return list.map((d) => {
+    const html = d.html.replace(/<figure class="code[\s\S]*?<\/figure>/g, ' ').replace(/<form class="poll"[\s\S]*?<\/form>/g, ' ')
+      .replace(/<a class="anchor"[^>]*>#<\/a>/g, '');
+    const parts = html.split(/(?=<h[23] id=")/);
+    const p = parts.map((part) => {
+      const m = part.match(/^<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/);
+      return m ? [m[1], plain(m[2]), plain(part.slice(m[0].length))] : ['', '', plain(part)];
+    }).filter((x) => x[1] || x[2]);
+    return { u: d.url, t: d.title, d: d.description || '', s: d.type === 'article' ? sec(d.section)[lang].name : '', x: d.tldr ? plain(inline(d.tldr)) : '', p };
+  });
+}
+for (const lang of site.langs) pages.set(`${prefix(lang)}/search.json`, JSON.stringify(searchIndex(lang)));
 pages.set('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 
 // kontrola interných odkazov

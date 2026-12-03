@@ -142,6 +142,7 @@ export const levels = {
 export const t = {
   sk: {
     htmlLang: 'sk', locale: 'sk_SK', home: '/', menu: 'Hlavné menu', theme: 'Prepnúť svetlý a tmavý režim', language: 'Jazyk',
+    search: { open: 'Hľadať', ph: 'Hľadaj v článkoch, napr. kúrenie', close: 'Zavrieť', loading: 'Načítavam…', none: 'Nič som nenašiel. Skús iné slovo.', hint: 'Diakritiku písať nemusíš.', count: ['výsledok', 'výsledky', 'výsledkov'], error: 'Vyhľadávanie sa nepodarilo načítať.' },
     tagline: 'Smart dom bežnej rodiny',
     siteDesc: 'Fotovoltika, batéria, elektromobil a Home Assistant v dome bežnej rodiny. Reálne čísla, skúsenosti aj chyby – pre nováčikov aj pokročilých.',
     hello: 'Ahoj, som Igy', helloSub: 'kutím na dome, v ktorom žijeme štyria a pes',
@@ -171,6 +172,7 @@ export const t = {
   },
   en: {
     htmlLang: 'en', locale: 'en_US', home: '/en/', menu: 'Main menu', theme: 'Switch light and dark theme', language: 'Language',
+    search: { open: 'Search', ph: 'Search articles, e.g. heating', close: 'Close', loading: 'Loading…', none: 'Nothing found. Try another word.', hint: 'Search covers all articles on the site.', count: ['result', 'results', 'results'], error: 'Search could not be loaded.' },
     tagline: 'The smart home of an ordinary family',
     siteDesc: 'Solar, a home battery, an EV and Home Assistant in an ordinary family home. Real numbers, lessons and mistakes – for beginners and tinkerers alike.',
     hello: "Hi, I'm Igy", helloSub: 'tinkering with the house we share – four of us and a dog',

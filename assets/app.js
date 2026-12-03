@@ -254,3 +254,146 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
   box.addEventListener('mouseleave', function () { hover = false; });
   if (!still) timer = setInterval(function () { if (!stopped && !hover && !document.hidden) go(i + 1); }, 7000);
 })();
+
+// Vyhľadávanie (lupa v hlavičke, klávesy / alebo Ctrl+K). Index /search.json sa načíta až pri prvom otvorení.
+// Ignoruje diakritiku a veľké písmená, odreže bežné koncovky (kúrenie → kúreni-a, -ím …), všetky slová musia byť v článku.
+(function () {
+  var dlg = document.querySelector('[data-search]');
+  var btn = document.querySelector('[data-search-open]');
+  if (!dlg || !btn || typeof dlg.showModal !== 'function' || !window.fetch) return;
+  btn.hidden = false;
+  var L = JSON.parse(dlg.dataset.l || '{}');
+  var input = dlg.querySelector('[data-search-input]');
+  var status = dlg.querySelector('[data-search-status]');
+  var list = dlg.querySelector('[data-search-list]');
+  var sk = document.documentElement.lang === 'sk';
+  var docs = null, loading = null, timer = null;
+
+  // Malé písmená bez diakritiky, znak po znaku – pozície ostanú rovnaké ako v pôvodnom texte (kvôli zvýrazneniu).
+  function norm(s) {
+    var o = '';
+    for (var i = 0; i < s.length; i++) { var c = s.charAt(i); o += c.charCodeAt(0) < 128 ? c.toLowerCase() : (c.normalize('NFD').charAt(0).toLowerCase().charAt(0) || c); }
+    return o;
+  }
+  var END_SK = ['ovaniami', 'ovania', 'ovanie', 'eniami', 'iach', 'iami', 'ami', 'ach', 'ovi', 'och', 'ych', 'ymi', 'eho', 'emu', 'ich', 'imi', 'om', 'ou', 'ej', 'ho', 'mu', 'ie', 'ia', 'iu', 'im', 'ov', 'y', 'a', 'e', 'i', 'o', 'u'];
+  var END_EN = ['ings', 'ing', 'ies', 'es', 'ed', 's'];
+  function stem(w) {
+    var ends = sk ? END_SK : END_EN;
+    for (var i = 0; i < ends.length; i++) {
+      var e = ends[i];
+      if (w.length - e.length >= 4 && w.slice(-e.length) === e) return w.slice(0, -e.length);
+    }
+    return w;
+  }
+  function terms(q) {
+    var seen = {};
+    return norm(q).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2 && !seen[w] && (seen[w] = 1); }).map(stem);
+  }
+  // Hľadá len od začiatku slova (soc nenájde v „asociácia“).
+  function find(hay, t, from) { var i = hay.indexOf(t, from || 0); while (i > 0 && /[a-z0-9]/.test(hay.charAt(i - 1))) i = hay.indexOf(t, i + 1); return i; }
+  function has(hay, t) { return find(hay, t) >= 0; }
+  function count(hay, t) { var n = 0, i = find(hay, t); while (i >= 0 && n < 20) { n++; i = find(hay, t, i + t.length); } return n; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Zvýrazní výskyty hľadaných slov (porovnáva sa normalizovaný text, vypisuje pôvodný).
+  function mark(orig, t) {
+    var n = norm(orig), marks = [];
+    t.forEach(function (w) { var i = find(n, w); while (i >= 0) { marks.push([i, i + w.length]); i = find(n, w, i + w.length); } });
+    if (!marks.length) return esc(orig);
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var out = '', pos = 0;
+    marks.forEach(function (m) {
+      if (m[0] < pos) return;
+      // dokonči slovo do konca (kúren → kúrenie)
+      var e = m[1]; while (e < orig.length && /[a-z0-9]/.test(n.charAt(e))) e++;
+      out += esc(orig.slice(pos, m[0])) + '<mark>' + esc(orig.slice(m[0], e)) + '</mark>'; pos = e;
+    });
+    return out + esc(orig.slice(pos));
+  }
+  function snippet(text, t) {
+    var n = norm(text), at = -1;
+    t.forEach(function (w) { var i = find(n, w); if (i >= 0 && (at < 0 || i < at)) at = i; });
+    if (at < 0) return text.length > 170 ? text.slice(0, 170).replace(/\s+\S*$/, '') + ' …' : text;
+    var a = Math.max(0, at - 60), b = Math.min(text.length, at + 130);
+    if (a > 0) { var sp = text.indexOf(' ', a); a = sp > 0 && sp < at ? sp + 1 : a; }
+    if (b < text.length) { var sp2 = text.lastIndexOf(' ', b); b = sp2 > at ? sp2 : b; }
+    return (a > 0 ? '… ' : '') + text.slice(a, b) + (b < text.length ? ' …' : '');
+  }
+  function prep(raw) {
+    return raw.map(function (d) {
+      return { u: d.u, t: d.t, s: d.s, d: d.d, x: d.x, nt: norm(d.t), nd: norm(d.d + ' ' + d.x), ns: norm(d.s),
+        p: d.p.map(function (p) { return { id: p[0], h: p[1], b: p[2], nh: norm(p[1]), nb: norm(p[2]) }; }) };
+    });
+  }
+  function search(q) {
+    var t = terms(q);
+    if (!t.length) return null;
+    var res = [];
+    docs.forEach(function (d) {
+      var score = 0, ok = true, best = null, bestScore = 0;
+      t.forEach(function (w) {
+        var hit = 0;
+        if (has(d.nt, w)) { score += 30; hit = 1; }
+        if (has(d.nd, w)) { score += 8; hit = 1; }
+        if (has(d.ns, w)) { score += 3; hit = 1; }
+        d.p.forEach(function (p) { var c = count(p.nb, w) + (has(p.nh, w) ? 5 : 0); if (c) { score += Math.min(c, 8); hit = 1; } });
+        if (!hit) ok = false;
+      });
+      if (!ok) return;
+      d.p.forEach(function (p) {
+        var c = 0; t.forEach(function (w) { c += count(p.nb, w) + (has(p.nh, w) ? 5 : 0); });
+        if (c > bestScore) { bestScore = c; best = p; }
+      });
+      res.push({ d: d, score: score, best: best });
+    });
+    res.sort(function (a, b) { return b.score - a.score; });
+    return { t: t, res: res };
+  }
+  function plural(n) { var c = L.count || []; return sk ? (n === 1 ? c[0] : n >= 2 && n <= 4 ? c[1] : c[2]) : (n === 1 ? c[0] : c[1]); }
+  function render() {
+    var q = input.value.trim();
+    if (!docs) return;
+    var r = search(q);
+    if (!r) { list.innerHTML = ''; status.textContent = L.hint; return; }
+    status.textContent = r.res.length ? r.res.length + ' ' + plural(r.res.length) : L.none;
+    list.innerHTML = r.res.slice(0, 30).map(function (x) {
+      var d = x.d, p = x.best;
+      var href = d.u + (p && p.id ? '#' + p.id : '');
+      var text = p ? p.b : (d.x || d.d);
+      if (p && !p.b) text = d.x || d.d;
+      return '<li><a href="' + href + '">' + (d.s ? '<span class="s-sec">' + esc(d.s) + '</span>' : '') +
+        '<b class="s-t">' + mark(d.t, r.t) + '</b>' + (p && p.h ? '<span class="s-h">' + mark(p.h, r.t) + '</span>' : '') +
+        '<span class="s-p">' + mark(snippet(text, r.t), r.t) + '</span></a></li>';
+    }).join('');
+  }
+  function load() {
+    if (loading) return loading;
+    status.textContent = L.loading;
+    loading = fetch(dlg.dataset.index).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { docs = prep(j); render(); })
+      .catch(function () { status.textContent = L.error; loading = null; });
+    return loading;
+  }
+  function open() {
+    if (dlg.open) return;
+    dlg.showModal();
+    input.focus(); input.select();
+    load();
+  }
+  btn.addEventListener('click', open);
+  dlg.querySelector('[data-search-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { btn.focus(); });
+  list.addEventListener('click', function (e) { if (e.target.closest('a')) dlg.close(); });
+  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 90); });
+  dlg.addEventListener('keydown', function (e) {
+    var links = list.querySelectorAll('a'), i = Array.prototype.indexOf.call(links, document.activeElement);
+    if (e.key === 'ArrowDown' && links.length) { e.preventDefault(); links[Math.min(links.length - 1, i + 1)].focus(); }
+    else if (e.key === 'ArrowUp' && links.length) { e.preventDefault(); if (i <= 0) input.focus(); else links[i - 1].focus(); }
+    else if (e.key === 'Enter' && document.activeElement === input && links.length) { e.preventDefault(); links[0].click(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
+    if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) { e.preventDefault(); open(); }
+  });
+})();
