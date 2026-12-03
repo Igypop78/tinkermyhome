@@ -6,7 +6,7 @@ description: Ako moja batéria nakupuje elektrinu v nízkej tarife a predáva ju
 section: energy
 level: 3
 date: 2026-11-08
-updated: 2026-12-02
+updated: 2026-12-03
 time: '22:30'
 slug: bateria-obchoduje-na-spote
 tldr: Od septembra predávam elektrinu za **spotové ceny** a nakupujem stále za **pevnú dvojtarifu**. Batériu v nízkej tarife nabijem za 0,12 €/kWh a predám ju v drahých 15-minútových úsekoch – ráno aj večer. Plánuje to moja integrácia **AI Energy**, menič Deye prepína automatizácia v Home Assistante. Elektrina mi za september a október zarobila **352 €**, v júli a auguste s virtuálnou batériou a o 65 % väčšou výrobou FVE len **95 €**.
@@ -308,7 +308,7 @@ Odpoveď má podľa finančnej správy informatívny charakter a vychádza z inf
 :::
 
 :::warn Hlavný istič
-Raz sa naraz spustilo nabíjanie auta aj nabíjanie batérie zo siete. Bol som na hranici hlavného ističa (3 × 25 A). Našťastie som si to hneď všimol. Menič a wallbox mám navyše na jednom kábli, takže odber musí ostať pod 12 kW. AI Energy dnes pozná istič aj spoločný limit a batéria má pri nabíjaní prednosť pred autom.
+Raz sa naraz spustilo nabíjanie auta aj nabíjanie batérie zo siete. Bol som na hranici hlavného ističa (3 × 25 A). Našťastie som si to hneď všimol. Menič a wallbox mám navyše na jednom kábli, takže odber musí ostať pod 12 kW. AI Energy dnes pozná istič aj spoločný limit. Na spoločnom kábli má prednosť auto a batéria zníži nabíjací prúd na to, čo ostane.
 :::
 
 Ďalšie veci, ktoré som musel opraviť, sú v [zozname zmien AI Energy](https://github.com/Igypop78/ai-energy/blob/main/CHANGELOG.md). Dve najpoučnejšie:
@@ -330,6 +330,35 @@ Len elektrina – bez plynu a vody. „Spolu“ je predaj mínus nákup zo siete
 Za kWh predanú do siete som v lete dostal priemerne **5 centov**, v októbri **27 centov**. V októbri som síce zo siete nakúpil viac ako trikrát toľko ako v septembri, ale priemerne za 0,13 €/kWh – teda takmer všetko v lacnej NT – a predal som to drahšie.
 
 Úprimne aj to, čo v tabuľke nie je: v októbri prešlo batériou ~1,4 MWh, čo pri 45 €/MWh znamená **asi 64 € opotrebenia**. Aj po jeho odpočítaní mi október zarobil viac ako júl a august spolu. A porovnávam leto s jeseňou – v zime bude slnka ešte menej, čísla budem priebežne zverejňovať.
+
+## Prepočet za celý rok: fix, spot alebo virtuálna batéria
+
+Dva mesiace sú málo, tak som si to prepočítal na celý rok. Vzal som **moje reálne dáta** – výrobu FVE a spotrebu domu vrátane auta – a **reálne spotové ceny za posledných 12 mesiacov** (11/2025 – 10/2026). Pre každý scenár som batériu naplánoval čo najvýhodnejšie a porovnal ročný výsledok.
+
+Zaujímalo ma aj to, čo ak raz bude platiť pravidlo *„kto predáva na spote, musí aj nakupovať na spote“*. To sú scenáre spot:spot.
+
+![Čistý výsledok za 12 mesiacov: fix, spot a virtuálna batéria](/img/clanky/spot-fix-vb-rok-sk.svg)
+
+| Scenár | Nákup | Predaj | Nabíjanie batérie zo siete | Výsledok za rok |
+|---|---|---|---|---|
+| **A** | fix (NT 0,12 / VT 0,21 €/kWh) | spot | áno | **+778 €** |
+| **B** | fix | spot | nie | **+465 €** |
+| **C** | spot (+3 €/MWh marža dodávateľa) | spot | áno | **+417 €** |
+| **D** | spot | spot | nie | **+299 €** |
+| **E** | fix | virtuálna batéria ZSE | nie | **−264 €** |
+
+Výsledok je predaj mínus nákup elektriny za celý rok, po odpočítaní opotrebenia batérie. Pri E je v ňom aj poplatok za virtuálnu batériu.
+
+Čo z toho vyplýva:
+
+- **Nabíjanie zo siete pri fixe zarobí ~310 € ročne navyše** (A oproti B). Na spote len ~120 € (C oproti D) – lacná noc na spote nie je až taká lacná ako NT a k cene sa ešte pripočítajú regulované poplatky a DPH.
+- **Aj spot:spot je výrazne lepší ako virtuálna batéria** – o ~680 € ročne. Virtuálna batéria vykupuje priemerne za ~4,5 centa, spot cez batériu za ~19 centov za kWh.
+- **Najväčší rozdiel medzi fixom a spotom je v zime a na jeseň.** Na jar je spot pre nákup lepší – vďaka záporným cenám.
+- **Energopomoc pri spote nerátaj.** Od roku 2027 sa zníženie ceny z energopomoci na dynamickú sadzbu DD8 (nákup za spot) nevzťahuje.
+
+:::warn Je to simulácia
+Model pozná ceny aj výrobu dopredu, takže plánuje ideálne. Realita vychádza nižšie – pri porovnaní so skutočným októbrom 2026 bol model asi o 40 % optimistickejší. Ber čísla ako porovnanie scenárov medzi sebou, nie ako sľub.
+:::
 
 ## Oplatí sa batéria?
 

@@ -6,7 +6,7 @@ description: How my home battery buys electricity at the low tariff and sells it
 section: energy
 level: 3
 date: 2026-11-08
-updated: 2026-12-02
+updated: 2026-12-03
 time: '22:30'
 slug: battery-trading-on-spot
 tldr: Since September I sell electricity at **spot prices** and still buy at a **fixed two-rate tariff**. I charge the battery at the low tariff for €0.12/kWh and sell it in the most expensive 15-minute slots – morning and evening. My integration **AI Energy** plans it and a Home Assistant automation switches the Deye inverter. In September and October electricity earned me **€352**; in July and August, on a virtual battery with 65 % more solar, only **€95**.
@@ -308,7 +308,7 @@ According to the tax authority, the answer is for information only and is based 
 :::
 
 :::warn Main breaker
-Once, car charging and battery charging from the grid started at the same time. I was at the limit of my main breaker (3 × 25 A). Luckily I noticed straight away. On top of that, my inverter and wallbox share one cable, so the draw must stay below 12 kW. AI Energy now knows the breaker and the shared limit, and the battery takes priority over the car when charging.
+Once, car charging and battery charging from the grid started at the same time. I was at the limit of my main breaker (3 × 25 A). Luckily I noticed straight away. On top of that, my inverter and wallbox share one cable, so the draw must stay below 12 kW. AI Energy now knows the breaker and the shared limit. On the shared cable the car has priority and the battery lowers its charging current to what's left.
 :::
 
 Other things I had to fix are in the [AI Energy changelog](https://github.com/Igypop78/ai-energy/blob/main/CHANGELOG.md). The two most instructive:
@@ -330,6 +330,35 @@ Electricity only – no gas or water. "Total" is sales minus grid purchases. Hou
 In summer I got on average **5 cents** per kWh exported, in October **27 cents**. In October I bought more than three times as much from the grid as in September, but at an average of €0.13/kWh – almost all at the low tariff – and sold it for more.
 
 Honestly, also what isn't in the table: about 1.4 MWh went through the battery in October, which at €45/MWh means **around €64 of wear**. Even after subtracting it, October earned more than July and August together. And I'm comparing summer with autumn – in winter there will be even less sun; I'll keep publishing the numbers.
+
+## A full-year calculation: fixed, spot or virtual battery
+
+Two months isn't much, so I ran the numbers for a whole year. I took **my real data** – solar production and house consumption including the car – and **real spot prices for the last 12 months** (11/2025 – 10/2026). For each scenario the battery was planned as profitably as possible and I compared the yearly result.
+
+I also wanted to know what happens if a rule ever says *"if you sell on spot, you must buy on spot too"*. Those are the spot:spot scenarios.
+
+![Net result over 12 months: fixed, spot and virtual battery](/img/clanky/spot-fix-vb-year-en.svg)
+
+| Scenario | Buying | Selling | Charging the battery from the grid | Result per year |
+|---|---|---|---|---|
+| **A** | fixed (LT 0.12 / HT 0.21 €/kWh) | spot | yes | **+€778** |
+| **B** | fixed | spot | no | **+€465** |
+| **C** | spot (+3 €/MWh supplier margin) | spot | yes | **+€417** |
+| **D** | spot | spot | no | **+€299** |
+| **E** | fixed | ZSE virtual battery | no | **−€264** |
+
+The result is electricity sales minus purchases over the whole year, after battery wear. For E it includes the virtual battery fee.
+
+What it shows:
+
+- **Grid charging on a fixed tariff earns ~€310 a year extra** (A vs B). On spot only ~€120 (C vs D) – a cheap night on spot isn't as cheap as the low tariff, and regulated fees and VAT come on top of the price.
+- **Even spot:spot is far better than the virtual battery** – by ~€680 a year. The virtual battery pays ~4.5 cents on average, spot via the battery ~19 cents per kWh.
+- **The biggest gap between fixed and spot is in winter and autumn.** In spring spot buying is better – thanks to negative prices.
+- **Don't count on the Slovak energy aid ("energopomoc") with spot.** From 2027 its price reduction doesn't apply to the dynamic DD8 tariff (buying on spot).
+
+:::warn It's a simulation
+The model knows prices and production in advance, so it plans perfectly. Reality comes out lower – compared with the real October 2026 the model was about 40 % more optimistic. Treat the numbers as a comparison between scenarios, not a promise.
+:::
 
 ## Does a battery pay off?
 
