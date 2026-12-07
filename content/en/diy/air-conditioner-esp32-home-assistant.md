@@ -1,5 +1,6 @@
 ---
 id: ac-esp
+cover: /img/clanky/titulky/klima-esp.jpg
 title: An air conditioner without WiFi in Home Assistant – how I revived an old Samsung with an ESP32
 description: Your air conditioner has no WiFi, or the manufacturer dropped support? Your options, and a guide to how I connected a 2015 Samsung unit to Home Assistant locally with an ESP32 for under €30.
 section: diy
@@ -29,7 +30,7 @@ This guide involves **taking the indoor unit apart**. The communication terminal
 :::me How I have it
 **Air conditioner:** Samsung AR7000 split, model AR18HSSDBWKNEU. When it cools, I leave the doors open and it cools the whole house (120 m²). I don’t use it for heating.
 
-**ESP:** M5Stack Atom Lite with the Atomic RS485 Base and a 5 V supply that takes 230 V directly from the air conditioner. Under €30 in total, running for about 3 years.
+**ESP:** M5Stack Atom Lite with the Atomic RS485 Base. I first wanted to use my own power supply, but then found that the unit provides **12 V**, so I power it from there. Under €30 in total, running for about 3 years.
 :::
 
 ## Your options when the air conditioner has no WiFi
@@ -68,38 +69,55 @@ Check that your unit has **F1/F2** terminals. Without them this solution won’t
 
 - **M5Stack Atom Lite** – a small ESP32 in a case.
 - **M5Stack Atomic RS485 Base** – a board that slides onto it and speaks RS485.
-- **A 230 V → 5 V power supply**, enclosed and insulated, CE marked, with enough current for the ESP (1 A is plenty).
-- Two thin wires for the bus, insulated mains-rated wires for 230 V, a screwdriver and a voltage tester.
+- **Thin wires**, a screwdriver, a voltage tester and a multimeter.
+- **A 230 V → 5 V power supply**, only if your unit has no 12 V available.
+
+![M5Stack Atom Lite with the RS485 board – the label shows terminals B, A, DC 12V and G](/img/clanky/klima-m5stack.jpg)
+
+*M5Stack Atom Lite with the RS485 board. The label shows terminals B, A, DC 12V and G, plus the pins used in the code (RX 22, TX 19). Photo: M5Stack*
 
 It cost me **under €30** in total.
 
 ## Wiring
 
-![Wiring diagram: air conditioner terminal F1 to A and F2 to B on the RS485 board, a 5 V supply on terminals L and N (230 V) in the indoor unit powers the M5Stack Atom Lite, connected to Home Assistant over WiFi](/img/clanky/klima-esp-zapojenie-en.svg)
+The bus is always wired the same way: **F1 → A, F2 → B**. The only difference is where the M5Stack gets its power. Pick **one** option, never both at once.
 
-*The order of the terminals is illustrative. Follow the markings on your unit.*
+### Option A: 12 V straight from the unit (how I have it)
 
-| Air conditioner | Where to |
+If your unit provides 12 V, use it. You need no power supply and no work on 230 V, and the RS485 board is designed for 12 V.
+
+![Diagram A: F1 to A, F2 to B, +12 V from the unit to DC and GND to G on the RS485 board, connected to Home Assistant over WiFi](/img/clanky/klima-esp-zapojenie-12v-en.svg)
+
+| Air conditioner | RS485 board |
 |---|---|
-| **F1** | **A** on the RS485 board |
-| **F2** | **B** on the RS485 board |
-| **L and N (230 V)** | input of the **5 V supply**, whose output powers the M5Stack |
+| **F1** | **A** |
+| **F2** | **B** |
+| **+12 V** (often terminal V1) | **DC** |
+| **GND** (often terminal V2) | **G** |
 
-1. **Flash the ESP on your desk first** over USB (code below). Later changes go over WiFi.
-2. **Switch off the breaker** and check that the terminals are dead.
-3. **Open the indoor unit** and find terminals F1 and F2.
-4. **Add the new wires to the existing ones.** Leave the originals connected, or the units will stop talking to each other.
-5. Connect the other ends to **A and B**. Keep them away from mains wires and moving parts.
-6. With the breaker still off, connect the **supply input to L and N** and its 5 V output to the M5Stack.
-7. Check that there is no bare wire anywhere, **close the unit** and only then switch the breaker on.
+:::warn First confirm it really is 12 V
+On some Samsungs these are the **V1/V2** terminals, on others a connector on the board. Find the pins in the service manual for your model and confirm **with a multimeter that there is 12 V DC and which side is positive**. The unit is live while you measure and 230 V is right next to it, so leave this to someone who knows how. Reversed polarity or a different voltage can destroy both the M5Stack and the unit’s board.
+:::
+
+### Option B: a separate 5 V supply
+
+If you can’t find 12 V, power the M5Stack from an **enclosed 230 V → 5 V supply** connected to terminals L and N.
+
+![Diagram B: F1 to A, F2 to B, a 5 V supply on terminals L and N (230 V) powers the M5Stack, connected to Home Assistant over WiFi](/img/clanky/klima-esp-zapojenie-en.svg)
 
 :::warn Better leave the 230 V supply to an electrician
-F1/F2 are signal wires, but here you are connecting **mains voltage**. Use a ready-made enclosed supply, not a bare board, and place it where water from the evaporator can’t drip on it. Connect it where 230 V is **always** present: on some units the outdoor unit’s supply is switched and the ESP would go off with it. And while the supply is live, don’t connect the ESP to a computer over USB.
+Here you are connecting **mains voltage**. Use a ready-made enclosed, CE-marked supply (1 A is plenty), not a bare board, and place it where water from the evaporator can’t drip on it. Connect it where 230 V is **always** present: on some units the outdoor unit’s supply is switched and the ESP would go off with it.
 :::
 
-:::info Does your unit have V1/V2 terminals?
-Some Samsungs have **V1/V2 terminals with 12 V** that can power the RS485 board. Then you don’t need a 230 V supply at all, which is safer. Always use **only one** power source, never both at once.
-:::
+### Steps
+
+1. **Flash the ESP on your desk first** over USB (code below). Later changes go over WiFi; once it is in the unit, don’t connect USB to a computer.
+2. **Switch off the breaker** and check that the terminals are dead.
+3. **Open the indoor unit** and find terminals F1 and F2. The order in the diagrams is illustrative, follow the markings on your unit.
+4. **Add the new wires to the existing ones** and connect them to **A and B**. Leave the originals in place, or the units will stop talking to each other.
+5. Connect the **power** following option A or B.
+6. Keep the wires away from mains wires and moving parts, and check that there is no bare wire anywhere.
+7. **Close the unit** and only then switch the breaker on.
 
 ## ESPHome code
 
@@ -237,7 +255,7 @@ It only applies when you use this button. If you switch off with the remote, the
 
 ## The result
 
-For **under €30** I have an air conditioner the manufacturer wrote off running in Home Assistant. Locally, without the cloud, and the remote still works. If the ESP ever dies, the unit carries on as before.
+For **about €30** I have an air conditioner the manufacturer wrote off running in Home Assistant. Locally, without the cloud, and the remote still works. If the ESP ever dies, the unit carries on as before.
 
 It is also a good reason why I [avoid the cloud where I can](/en/my-home/smart-home-rules/#5-avoid-the-cloud-where-you-can), and why it pays to check for local control when [buying a new appliance](/en/start-here/smart-appliances/).
 

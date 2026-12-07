@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" role="img" aria-label="Možnosť A: napájanie 12 V priamo z klímy">
+<text x="40" y="44" font-size="21" fill="#8E8E93" font-weight="700" text-anchor="start">Možnosť A: napájanie 12 V priamo z klímy</text>
+<rect x="40" y="100" width="170" height="370" rx="18" fill="#8E8E93" fill-opacity="0.08" stroke="#8E8E93" stroke-width="2"/>
+<text x="125" y="280" font-size="17" fill="#8E8E93" font-weight="700" text-anchor="middle">Vonkajšia</text>
+<text x="125" y="304" font-size="17" fill="#8E8E93" font-weight="700" text-anchor="middle">jednotka</text>
+<rect x="420" y="100" width="190" height="370" rx="18" fill="#30B0C7" fill-opacity="0.08" stroke="#30B0C7" stroke-width="2"/>
+<text x="515" y="132" font-size="16" fill="#30B0C7" font-weight="700" text-anchor="middle">Vnútorná jednotka</text>
+<text x="515" y="153" font-size="13" fill="#8E8E93" font-weight="600" text-anchor="middle">svorkovnica / doska</text>
+<path d="M210 215 H420" fill="none" stroke="#0A84FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="420" cy="215" r="6" fill="#0A84FF"/>
+<path d="M420 215 H740" fill="none" stroke="#0A84FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="740" cy="215" r="6" fill="#0A84FF"/>
+<text x="434" y="206" font-size="16" fill="#0A84FF" font-weight="700" text-anchor="start">F1</text>
+<text x="754" y="220" font-size="15" fill="#0A84FF" font-weight="700" text-anchor="start">A</text>
+<path d="M210 260 H420" fill="none" stroke="#34C759" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="420" cy="260" r="6" fill="#34C759"/>
+<path d="M420 260 H740" fill="none" stroke="#34C759" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="740" cy="260" r="6" fill="#34C759"/>
+<text x="434" y="251" font-size="16" fill="#34C759" font-weight="700" text-anchor="start">F2</text>
+<text x="754" y="265" font-size="15" fill="#34C759" font-weight="700" text-anchor="start">B</text>
+<circle cx="520" cy="310" r="6" fill="#FF9500"/>
+<path d="M520 310 H740" fill="none" stroke="#FF9500" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="740" cy="310" r="6" fill="#FF9500"/>
+<text x="506" y="315" font-size="15" fill="#FF9500" font-weight="700" text-anchor="end">+12 V</text>
+<text x="754" y="315" font-size="15" fill="#FF9500" font-weight="700" text-anchor="start">DC</text>
+<circle cx="520" cy="350" r="6" fill="#8E8E93"/>
+<path d="M520 350 H740" fill="none" stroke="#8E8E93" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="740" cy="350" r="6" fill="#8E8E93"/>
+<text x="506" y="355" font-size="15" fill="#8E8E93" font-weight="700" text-anchor="end">GND (−)</text>
+<text x="754" y="355" font-size="15" fill="#8E8E93" font-weight="700" text-anchor="start">G</text>
+<path d="M210 405 H420" fill="none" stroke="#FF3B30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="420" cy="405" r="6" fill="#FF3B30"/>
+<text x="434" y="410" font-size="14" fill="#FF3B30" font-weight="700" text-anchor="start">L · 230 V</text>
+<path d="M210 435 H420" fill="none" stroke="#FF3B30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="420" cy="435" r="6" fill="#FF3B30"/>
+<text x="434" y="440" font-size="14" fill="#FF3B30" font-weight="700" text-anchor="start">N · 230 V</text>
+<text x="515" y="460" font-size="12.5" fill="#FF3B30" font-weight="700" text-anchor="middle">NEDOTÝKAJ SA</text>
+<text x="315" y="199" font-size="13" fill="#8E8E93" font-weight="700" text-anchor="middle">zbernica F1/F2</text>
+<text x="315" y="284" font-size="12.5" fill="#8E8E93" font-weight="600" text-anchor="middle">pôvodné vodiče ostávajú</text>
+<text x="675" y="199" font-size="13" fill="#8E8E93" font-weight="700" text-anchor="middle">nové vodiče</text>
+<text x="315" y="392" font-size="14" fill="#FF3B30" font-weight="700" text-anchor="middle">230 V</text>
+<rect x="740" y="80" width="220" height="56" rx="18" fill="#0A84FF" fill-opacity="0.08" stroke="#0A84FF" stroke-width="2"/>
+<text x="850" y="114" font-size="16" fill="#0A84FF" font-weight="700" text-anchor="middle">Home Assistant</text>
+<path d="M850 136 V185" fill="none" stroke="#0A84FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 8"/>
+<text x="864" y="166" font-size="14" fill="#0A84FF" font-weight="700" text-anchor="start">WiFi</text>
+<rect x="740" y="185" width="220" height="195" rx="18" fill="#FF9500" fill-opacity="0.08" stroke="#FF9500" stroke-width="2"/>
+<text x="872" y="268" font-size="16" fill="#FF9500" font-weight="700" text-anchor="middle">M5Stack</text>
+<text x="872" y="290" font-size="15" fill="#FF9500" font-weight="700" text-anchor="middle">Atom Lite</text>
+<text x="872" y="313" font-size="13" fill="#8E8E93" font-weight="600" text-anchor="middle">+ RS485 Base</text>
+<text x="40" y="525" font-size="16" fill="#FF3B30" font-weight="700" text-anchor="start">Pred otvorením vypni istič klimatizácie a over, že svorky sú bez napätia.</text>
+<text x="40" y="554" font-size="14" fill="#8E8E93" font-weight="600" text-anchor="start">Piny pre 12 V sa na každom modeli líšia. Pred zapojením over, že je to 12 V DC, a správnu polaritu.</text>
+</svg>

@@ -1,5 +1,6 @@
 ---
 id: ac-esp
+cover: /img/clanky/titulky/klima-esp.jpg
 title: Klimatizácia bez WiFi v Home Assistante – ako som oživil starý Samsung cez ESP32
 description: Klimatizácia nemá WiFi alebo ju výrobca prestal podporovať? Aké máš možnosti a návod, ako som klímu Samsung z roku 2015 pripojil do Home Assistanta lokálne cez ESP32 do 30 €.
 section: diy
@@ -29,7 +30,7 @@ Pri tomto návode treba **rozobrať vnútornú jednotku**. Komunikačné svorky 
 :::me Ako to mám ja
 **Klíma:** split Samsung AR7000, model AR18HSSDBWKNEU. Keď chladí, nechám otvorené dvere a vychladí celý dom (120 m²). Na kúrenie ju nepoužívam.
 
-**ESP:** M5Stack Atom Lite s doskou Atomic RS485 Base a zdrojom 5 V, ktorý berie 230 V priamo z klímy. Celé do 30 €, beží to asi 3 roky.
+**ESP:** M5Stack Atom Lite s doskou Atomic RS485 Base. Pôvodne som chcel použiť vlastný zdroj, ale zistil som, že v klíme je vyvedených **12 V**, tak ho napájam z nich. Celé do 30 €, beží to asi 3 roky.
 :::
 
 ## Aké máš možnosti, keď klimatizácia nemá WiFi
@@ -68,38 +69,55 @@ Skontroluj, či má tvoja klíma svorky **F1/F2**. Bez nich toto riešenie nefun
 
 - **M5Stack Atom Lite** – malé ESP32 v krabičke.
 - **M5Stack Atomic RS485 Base** – doska, ktorá sa naň nasunie a vie hovoriť po zbernici RS485.
-- **Zdroj 230 V → 5 V**, uzavretý a izolovaný, s CE a s dostatočným prúdom pre ESP (stačí 1 A).
-- Dva tenké vodiče na zbernicu, izolované vodiče na 230 V, skrutkovač, skúšačku.
+- **Tenké vodiče**, skrutkovač, skúšačku a multimeter.
+- **Zdroj 230 V → 5 V** len vtedy, ak tvoja klíma nemá vyvedených 12 V.
+
+![M5Stack Atom Lite s doskou RS485 – na štítku sú svorky B, A, DC 12V a G](/img/clanky/klima-m5stack.jpg)
+
+*M5Stack Atom Lite s doskou RS485. Na štítku sú svorky B, A, DC 12V a G aj piny, ktoré sú v kóde (RX 22, TX 19). Foto: M5Stack*
 
 Mňa to celé stálo **do 30 €**.
 
 ## Zapojenie
 
-![Schéma zapojenia: svorka F1 klimatizácie na A a svorka F2 na B dosky RS485, zdroj 5 V pripojený na svorky L a N (230 V) vo vnútornej jednotke napája M5Stack Atom Lite, do Home Assistanta cez WiFi](/img/clanky/klima-esp-zapojenie-sk.svg)
+Zbernica sa zapája vždy rovnako: **F1 → A, F2 → B**. Líši sa len to, odkiaľ M5Stack napájaš. Vyber si **jednu** možnosť, nikdy nie obe naraz.
 
-*Poradie svoriek je ilustračné. Riaď sa označením na svojej klíme.*
+### Možnosť A: 12 V priamo z klímy (takto to mám ja)
 
-| Klimatizácia | Kam |
+Ak klíma má vyvedených 12 V, použi ich. Nepotrebuješ zdroj ani žiadny zásah do 230 V a RS485 doska s 12 V priamo počíta.
+
+![Schéma A: F1 na A, F2 na B, +12 V z klímy na DC a GND na G dosky RS485, do Home Assistanta cez WiFi](/img/clanky/klima-esp-zapojenie-12v-sk.svg)
+
+| Klimatizácia | RS485 doska |
 |---|---|
-| **F1** | **A** na RS485 doske |
-| **F2** | **B** na RS485 doske |
-| **L a N (230 V)** | vstup **zdroja 5 V**, jeho výstup napája M5Stack |
+| **F1** | **A** |
+| **F2** | **B** |
+| **+12 V** (často svorka V1) | **DC** |
+| **GND** (často svorka V2) | **G** |
 
-1. **Nahraj kód do ESP ešte na stole** cez USB (kód je nižšie). Ďalšie zmeny už pôjdu cez WiFi.
-2. **Vypni istič** a over, že svorky sú bez napätia.
-3. **Otvor vnútornú jednotku** a nájdi svorky F1 a F2.
-4. **Pridaj nové vodiče k pôvodným.** Tie, čo tam sú, nechaj zapojené, inak sa jednotky prestanú dorozumievať.
-5. Druhé konce zapoj na **A a B**. Ulož ich mimo silových vodičov a pohyblivých častí.
-6. Stále pri vypnutom ističi pripoj **vstup zdroja na L a N** a jeho 5 V výstup do M5Stacku.
-7. Skontroluj, že nikde netrčí holý vodič, jednotku **zatvor** a až potom zapni istič.
+:::warn Najprv over, že je to naozaj 12 V
+Na niektorých Samsungoch sú to svorky **V1/V2**, na iných konektor na doske. Piny si nájdi v servisnom návode k svojmu modelu a potvrď **multimetrom, že je tam 12 V jednosmerných a kde je plus**. Pri meraní je klíma pod napätím a vedľa je 230 V, preto to nechaj na niekoho, kto s tým vie robiť. Prehodená polarita alebo iné napätie môže M5Stack aj dosku klímy zničiť.
+:::
+
+### Možnosť B: samostatný zdroj 5 V
+
+Ak 12 V nenájdeš, M5Stack napája **uzavretý zdroj 230 V → 5 V** pripojený na svorky L a N.
+
+![Schéma B: F1 na A, F2 na B, zdroj 5 V pripojený na svorky L a N (230 V) napája M5Stack, do Home Assistanta cez WiFi](/img/clanky/klima-esp-zapojenie-sk.svg)
 
 :::warn Zdroj na 230 V nechaj radšej na elektrikára
-Kým F1/F2 sú signálové vodiče, tu už pripájaš **sieťové napätie**. Použi hotový uzavretý zdroj, nie holú dosku, a ulož ho tak, aby naň nekvapkala voda z výparníka. Pripoj ho na svorky, kde je 230 V **stále**: pri niektorých klímach sa napätie pre vonkajšiu jednotku spína a ESP by sa vypínalo s ňou. A keď je zdroj pod napätím, nepripájaj ESP cez USB k počítaču.
+Tu už pripájaš **sieťové napätie**. Použi hotový uzavretý zdroj s CE (stačí 1 A), nie holú dosku, a ulož ho tak, aby naň nekvapkala voda z výparníka. Pripoj ho tam, kde je 230 V **stále**: pri niektorých klímach sa napätie pre vonkajšiu jednotku spína a ESP by sa vypínalo s ňou.
 :::
 
-:::info Má tvoja klíma svorky V1/V2?
-Niektoré Samsungy majú svorky **V1/V2 s 12 V**, z ktorých sa dá RS485 doska napájať. Potom zdroj na 230 V vôbec nepotrebuješ a je to bezpečnejšie. Použi vždy **len jedno** napájanie, nikdy nie obe naraz.
-:::
+### Postup
+
+1. **Nahraj kód do ESP ešte na stole** cez USB (kód je nižšie). Ďalšie zmeny pôjdu cez WiFi, v klíme už USB k počítaču nepripájaj.
+2. **Vypni istič** a over, že svorky sú bez napätia.
+3. **Otvor vnútornú jednotku** a nájdi svorky F1 a F2. Poradie svoriek na schémach je ilustračné, riaď sa označením na klíme.
+4. **Pridaj nové vodiče k pôvodným** a zapoj ich na **A a B**. Pôvodné nechaj, inak sa jednotky prestanú dorozumievať.
+5. Pripoj **napájanie** podľa možnosti A alebo B.
+6. Vodiče ulož mimo silových vodičov a pohyblivých častí a skontroluj, že nikde netrčí holý vodič.
+7. Jednotku **zatvor** a až potom zapni istič.
 
 ## Kód pre ESPHome
 
@@ -237,7 +255,7 @@ Platí to len pri vypnutí týmto tlačidlom. Keď klímu vypneš ovládačom, v
 
 ## Výsledok
 
-Za **do 30 €** mám klímu, ktorú výrobca odpísal, v Home Assistante. Lokálne, bez cloudu a bez toho, aby prestal fungovať ovládač. Keby ESP niekedy odišlo, klíma pôjde ďalej ako predtým.
+Za **cca 30 €** mám klímu, ktorú výrobca odpísal, v Home Assistante. Lokálne, bez cloudu a bez toho, aby prestal fungovať ovládač. Keby ESP niekedy odišlo, klíma pôjde ďalej ako predtým.
 
 Je to zároveň dobrý dôvod, prečo sa [vyhýbam cloudu, kde sa dá](/moj-dom/zasady-smart-domu/#5-vyhni-sa-cloudu-kde-sa-da), a prečo sa oplatí pri [kúpe nového spotrebiča](/zacni-tu/smart-spotrebice/) pozrieť, či ide ovládať lokálne.
 
