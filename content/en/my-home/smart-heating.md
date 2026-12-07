@@ -297,7 +297,7 @@ Probably the easiest option. Buy a suitable **smart thermostat** and connect it 
 An electric radiator often draws 2 kW or more. Check that the smart plug or relay can handle that load **continuously** – not just on paper.
 :::
 
-If you heat with **air conditioning**, you first need to get it into HA. Newer units do it through a WiFi integration, older ones can be brought back to life with an ESP – that's how my old Samsung unit is connected (more in [ESP32 – my projects](/en/diy/esp32-my-projects/), a guide is coming soon). Then the same applies as above.
+If you heat with **air conditioning**, you first need to get it into HA. Newer units do it through a WiFi integration, older ones can be brought back to life with an ESP – that's how my old Samsung unit is connected ([guide with wiring and code](/en/diy/air-conditioner-esp32-home-assistant/)). Then the same applies as above.
 
 ## Wrapping up
 

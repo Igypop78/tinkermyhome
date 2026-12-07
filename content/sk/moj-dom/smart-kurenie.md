@@ -296,7 +296,7 @@ Asi najjednoduchšie riešenie. Stačí kúpiť vhodný **smart termostat** a pr
 Elektrický radiátor má často 2 kW a viac. Skontroluj, či smart zásuvka alebo relé zvládne takú záťaž **dlhodobo** – nie len na papieri.
 :::
 
-Ak kúriš **klimatizáciou**, treba ju najprv dostať do HA. Novšie klimy to vedia cez WiFi integráciu, staršie sa dajú oživiť cez ESP – ja mám takto pripojenú starú klimu Samsung (viac v článku [ESP32 – moje projekty](/diy/esp32-moje-projekty/), návod pridám čoskoro). Potom platí to isté ako vyššie.
+Ak kúriš **klimatizáciou**, treba ju najprv dostať do HA. Novšie klimy to vedia cez WiFi integráciu, staršie sa dajú oživiť cez ESP – ja mám takto pripojenú starú klimu Samsung ([návod so schémou a kódom](/diy/klimatizacia-esp32-home-assistant/)). Potom platí to isté ako vyššie.
 
 ## Na záver
 

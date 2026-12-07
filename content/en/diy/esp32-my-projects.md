@@ -2,7 +2,7 @@
 id: esp32
 cover: /img/clanky/titulky/esp32.jpg
 title: ESP32 – the few-euro chip that solved the most in my house
-description: How I discovered ESP32 two years ago, everything it runs in my house today (from the Tesla to the cooker hood) and why it is the first thing I think of for every new project.
+description: How I discovered ESP32 a few years ago, everything it runs in my house today (from the Tesla to the cooker hood) and why it is the first thing I think of for every new project.
 section: diy
 level: 1
 date: 2026-11-15
@@ -13,7 +13,7 @@ tldr: '**ESP32** is a tiny board with WiFi and Bluetooth for a few euros. With *
 
 For a long time I avoided ESP32. I thought it was for people who can code, own an oscilloscope and understand processor registers. I wanted a smart home, not a second job.
 
-Then, about two years ago, I needed to get my **Deye** inverter into Home Assistant. Ironically, that was a pretty hard first project – talking to the inverter directly over **UART**, a serial line. And I found out that with help from the internet (and later AI) it **is not rocket science**.
+Then, a few years ago, I needed to get my **Deye** inverter into Home Assistant. Ironically, that was a pretty hard first project – talking to the inverter directly over **UART**, a serial line. And I found out that with help from the internet (and later AI) it **is not rocket science**.
 
 Since then, whenever I think about a new project, the first question is: **can I use an ESP for this?**
 
@@ -61,7 +61,7 @@ These are the things running right now – every day, without me touching them:
 - **Gas boiler** – controlling the boiler and measuring temperatures in the hot water tank and on the pipes from the boiler.
 - **Room temperatures over LAN cables** – **DS18B20** temperature sensors (1-Wire bus) in the rooms connected to the ESP through network (LAN) cables.
 - **Wall tablet backlight** – an addressable LED strip around the display that shows the state of the house by colour, visible from across the room. The full code is in [A wall dashboard at home](/en/my-home/wall-dashboard/).
-- **Samsung air conditioner** – an older unit the manufacturer stopped supporting. With ESP it works normally in HA.
+- **Samsung air conditioner** – an older unit the manufacturer stopped supporting. With ESP it works normally in HA. [Guide with wiring and code](/en/diy/air-conditioner-esp32-home-assistant/).
 - **3 × JK BMS over Bluetooth** – reading data from all three BMS of my batteries.
 - **Three BMS and a SmartShunt into the Deye inverter** – the ESP presents itself as one battery, feeds the inverter the exact state of charge from the SmartShunt and reads three JK BMS over Bluetooth to smoothly lower the charge current. [Guide with wiring and code](/en/energy/soc-from-smartshunt-to-deye/).
 - **A "dumb" cooker hood controlled from the hob (Hob2Hood)** – the hob sends an infrared signal meant for the hood, the ESP catches it and switches the hood via relays.

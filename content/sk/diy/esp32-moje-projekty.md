@@ -2,7 +2,7 @@
 id: esp32
 cover: /img/clanky/titulky/esp32.jpg
 title: ESP32 – čip za pár eur, ktorý mi v dome vyriešil najviac
-description: Ako som pred dvoma rokmi objavil ESP32, čo všetko mi na ňom dnes doma beží (od Tesly po digestor) a prečo je to prvá vec, na ktorú myslím pri každom novom projekte.
+description: Ako som pred pár rokmi objavil ESP32, čo všetko mi na ňom dnes doma beží (od Tesly po digestor) a prečo je to prvá vec, na ktorú myslím pri každom novom projekte.
 section: diy
 level: 1
 date: 2026-11-15
@@ -13,7 +13,7 @@ tldr: '**ESP32** je malá doska s WiFi a Bluetooth za pár eur. S **ESPHome** ju
 
 Dlho som ESP32 obchádzal. Myslel som si, že je to vec pre ľudí, ktorí vedia programovať, majú doma osciloskop a rozumejú registrom procesora. Ja som chcel smart dom, nie druhú prácu.
 
-Potom som pred zhruba dvoma rokmi potreboval dostať menič **Deye** do Home Assistanta. Paradoxne to bol riadne zložitý prvý projekt – komunikácia cez **UART**, teda sériovú linku priamo s meničom. A zistil som, že s pomocou internetu (a neskôr AI) to **nie je raketová veda**.
+Potom som pred pár rokmi potreboval dostať menič **Deye** do Home Assistanta. Paradoxne to bol riadne zložitý prvý projekt – komunikácia cez **UART**, teda sériovú linku priamo s meničom. A zistil som, že s pomocou internetu (a neskôr AI) to **nie je raketová veda**.
 
 Odvtedy, keď rozmýšľam nad novým projektom, prvá otázka znie: **viem na to použiť ESP?**
 
@@ -61,7 +61,7 @@ Toto je zoznam vecí, ktoré mi bežia teraz – každý deň, bez zásahu:
 - **Kotol** – ovládanie plynového kotla a meranie teplôt v bojleri a na potrubiach z kotla.
 - **Teploty v izbách cez LAN káble** – teplotné senzory **DS18B20** (zbernica 1-Wire) v izbách pripojené k ESP cez sieťové (LAN) káble.
 - **Podsvietenie nástenného tabletu** – adresovateľný LED pás okolo displeja, ktorý farbou ukazuje stavy domu, vidno to aj z druhého konca miestnosti. Celý kód je v článku [Domáci dashboard na stene](/moj-dom/domaci-dashboard/).
-- **Klimatizácia Samsung** – staršia jednotka, ktorú výrobca prestal podporovať. S ESP je normálne v HA.
+- **Klimatizácia Samsung** – staršia jednotka, ktorú výrobca prestal podporovať. S ESP je normálne v HA. [Návod so zapojením a kódom](/diy/klimatizacia-esp32-home-assistant/).
 - **3 × JK BMS cez Bluetooth** – zber dát zo všetkých troch BMS mojich batérií.
 - **Tri BMS a SmartShunt do meniča Deye** – ESP sa meniču tvári ako jedna batéria, posiela mu presný stav nabitia zo SmartShuntu a cez Bluetooth číta tri JK BMS, podľa ktorých plynulo znižuje nabíjací prúd. [Návod so zapojením a kódom](/energia/soc-zo-smartshunt-do-deye/).
 - **„Hlúpy“ digestor ovládaný z varnej dosky (Hob2Hood)** – varná doska vysiela infračervený signál pre digestor, ESP ho zachytí a zapne digestor cez relé.
