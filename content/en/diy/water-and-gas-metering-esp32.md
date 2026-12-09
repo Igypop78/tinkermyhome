@@ -36,7 +36,7 @@ So you just count turns. For gas, **100 turns are 1 m³**, and one number from y
 
 ## What you need
 
-- **ESP32** – I started on a classic **ESP32 DevKit (NodeMCU)** board and the code below is for it. More about ESP32 variants in the [ESP32 article](/en/diy/esp32-my-projects/#which-esp-to-buy).
+- **ESP32** – in the video I use a small **ESP32-C6 Zero** board, and the gas-only code is for it. The water and gas code is for the classic **ESP32 DevKit (NodeMCU)** board I started on. More about ESP32 variants in the [ESP32 article](/en/diy/esp32-my-projects/#which-esp-to-buy).
 - A **reed module** – a magnetic field sensor (for gas).
 - An **inductive proximity sensor** that already works from **5 V** (for water).
 - A **5 V / 3.3 V logic level converter** (for water).
@@ -186,7 +186,7 @@ The reed module has **three wires** (+, −, signal), and powered from 3.3 V it 
 
 ![Reed module with a glass tube, a potentiometer and four pins A0, G, +, D0](/img/clanky/voda-plyn-reed-modul.jpg)
 
-In the video I use an **ESP32-C6** board with the sensor on **GPIO2**:
+In the video I use a small **ESP32-C6 Zero** board with the sensor on **GPIO2**:
 
 | Reed module | ESP32 |
 |---|---|
@@ -305,7 +305,7 @@ In the code, change the `substitutions` section at the top:
 
 ### Gas only
 
-Exactly the code from the video – for an **ESP32-C6** with the sensor on **GPIO2**. After uploading, Home Assistant finds it on its own, you click **Add** and get cubic metres, kWh and power – no helpers, no automation.
+Exactly the code from the video – for an **ESP32-C6 Zero** with the sensor on **GPIO2**. This is how it runs on mine. After uploading, Home Assistant finds it on its own, you click **Add** and get cubic metres, kWh and power – no helpers, no automation.
 
 ```yaml gas-meter.yaml
 substitutions:
@@ -376,8 +376,10 @@ binary_sensor:
       - delayed_on_off: 50ms
     on_press:
       - lambda: |-
-          id(pulses) += 1;
           const uint32_t now_ms = millis();
+          // ignore a pulse less than 2 s after the previous one
+          if (id(last_pulse) > 0 && now_ms - id(last_pulse) < 2000) return;
+          id(pulses) += 1;
           if (id(last_pulse) > 0) {
             const float hours = (now_ms - id(last_pulse)) / 3600000.0f;
             if (hours > 0) id(flow) = ${pulse_m3} / hours;
@@ -429,7 +431,7 @@ esp32:
     type: esp-idf
 ```
 
-Whole pulses (`int`) are kept across ESP restarts (`restore_value`), so counting stays exact even at a high meter reading. Set the **Meter reading** on the device page under Configuration **before adding it to the Energy dashboard**.
+Whole pulses (`int`) are kept across ESP restarts (`restore_value`), so counting stays exact even at a high meter reading. A pulse arriving less than **2 seconds** after the previous one is ignored, so one turn is never counted twice. Real turns aren’t affected: 2 s between pulses would be almost 200 kW, and my 28 kW boiler gives a pulse roughly every 14 s. Set the **Meter reading** on the device page under Configuration **before adding it to the Energy dashboard**.
 
 ### Water and gas (+ Bluetooth proxy)
 

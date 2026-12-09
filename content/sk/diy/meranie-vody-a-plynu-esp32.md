@@ -36,7 +36,7 @@ Stačí teda počítať otáčky. Pri plyne je **100 otáčok 1 m³** a kubíky 
 
 ## Čo potrebuješ
 
-- **ESP32** – ja som začínal na klasickej doske **ESP32 DevKit (NodeMCU)**, kód nižšie je pre ňu. Viac o variantoch ESP32 nájdeš v [článku o ESP32](/diy/esp32-moje-projekty/#ktore-esp-si-kupit).
+- **ESP32** – vo videu mám malú dosku **ESP32-C6 Zero**, kód „len plyn“ je pre ňu. Kód pre vodu aj plyn je pre klasickú dosku **ESP32 DevKit (NodeMCU)**, na ktorej som začínal. Viac o variantoch ESP32 nájdeš v [článku o ESP32](/diy/esp32-moje-projekty/#ktore-esp-si-kupit).
 - **Reed modul** – snímač magnetického poľa (na plyn).
 - **Indukčný snímač polohy**, ktorý pracuje už od **5 V** (na vodu).
 - **Logický konvertor 5 V / 3,3 V** (na vodu).
@@ -186,7 +186,7 @@ Reed modul má **tri vodiče** (+, −, signál) a pri napájaní z 3,3 V dáva 
 
 ![Reed modul so sklenenou trubičkou, potenciometrom a štyrmi vývodmi A0, G, +, D0](/img/clanky/voda-plyn-reed-modul.jpg)
 
-Vo videu mám dosku **ESP32-C6** a senzor na **GPIO2**:
+Vo videu mám malú dosku **ESP32-C6 Zero** a senzor na **GPIO2**:
 
 | Reed modul | ESP32 |
 |---|---|
@@ -305,7 +305,7 @@ V kóde zmeň časť `substitutions` na začiatku:
 
 ### Len plyn
 
-Presne kód z videa – pre **ESP32-C6** so senzorom na **GPIO2**. Home Assistant ho po nahratí nájde sám, klikneš **Pridať** a máš kubíky, kWh aj výkon – bez pomocníkov a bez automatizácie.
+Presne kód z videa – pre **ESP32-C6 Zero** so senzorom na **GPIO2**. Takto mi na nej beží. Home Assistant ho po nahratí nájde sám, klikneš **Pridať** a máš kubíky, kWh aj výkon – bez pomocníkov a bez automatizácie.
 
 ```yaml plynomer.yaml
 substitutions:
@@ -376,8 +376,10 @@ binary_sensor:
       - delayed_on_off: 50ms
     on_press:
       - lambda: |-
-          id(impulzy) += 1;
           const uint32_t teraz = millis();
+          // impulz skôr než 2 s po predchádzajúcom ignoruj
+          if (id(posledny_impulz) > 0 && teraz - id(posledny_impulz) < 2000) return;
+          id(impulzy) += 1;
           if (id(posledny_impulz) > 0) {
             const float hodiny = (teraz - id(posledny_impulz)) / 3600000.0f;
             if (hodiny > 0) id(prietok) = ${impulz_m3} / hodiny;
@@ -429,7 +431,7 @@ esp32:
     type: esp-idf
 ```
 
-Celé impulzy (`int`) sa ukladajú aj po reštarte ESP (`restore_value`), preto sa počíta presne aj pri vysokom stave plynomera. **Stav plynomera** nastav na stránke zariadenia v sekcii Konfigurácia **ešte pred pridaním do Energy panela**.
+Celé impulzy (`int`) sa ukladajú aj po reštarte ESP (`restore_value`), preto sa počíta presne aj pri vysokom stave plynomera. Impulz, ktorý príde skôr než **2 sekundy** po predchádzajúcom, kód ignoruje – jedna otáčka sa tak nezapočíta dvakrát. Skutočné otáčky to neovplyvní: 2 s medzi impulzmi by bolo takmer 200 kW, môj 28 kW kotol dáva impulz zhruba každých 14 s. **Stav plynomera** nastav na stránke zariadenia v sekcii Konfigurácia **ešte pred pridaním do Energy panela**.
 
 ### Voda aj plyn (+ Bluetooth proxy)
 
