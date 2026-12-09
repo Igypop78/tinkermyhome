@@ -27,8 +27,8 @@ Snímam priamo **fakturačný vodomer a plynomer**. Na vodomere mám **indukčn�
 
 Oba merače majú vo vnútri **otáčajúce sa koliesko**. Ty ho nemusíš otvárať ani rozoberať – stačí zvonka zachytiť, **kedy sa otočí**:
 
-- **Vodomer** má (väčšinou) koliesko s **kovovou plôškou**. Indukčný snímač zachytí kov, keď prejde pod ním. U mňa je **1 otáčka = 1 liter**.
 - **Plynomer** má na poslednom koliesku počítadla **magnet**. Reed snímač zachytí jeho pole. Na mojom plynomere je **1 otáčka = 0,01 m³** (výrobca to píše priamo na štítok, napr. „1 imp. = 0,01 m³“).
+- **Vodomer** má (väčšinou) koliesko s **kovovou plôškou**. Indukčný snímač zachytí kov, keď prejde pod ním. U mňa je **1 otáčka = 1 liter**.
 
 Stačí teda počítať otáčky. Pri plyne je **100 otáčok 1 m³** a kubíky prevedieš na **kWh** jedným číslom z faktúry – potom ich vieš porovnať s elektrinou. Z času medzi impulzmi sa dá vypočítať aj prietok vody a **výkon, ktorým práve horí kotol**.
 
@@ -37,83 +37,13 @@ Stačí teda počítať otáčky. Pri plyne je **100 otáčok 1 m³** a kubíky 
 ## Čo potrebuješ
 
 - **ESP32** – ja som začínal na klasickej doske **ESP32 DevKit (NodeMCU)**, kód nižšie je pre ňu. Viac o variantoch ESP32 nájdeš v [článku o ESP32](/diy/esp32-moje-projekty/#ktore-esp-si-kupit).
+- **Reed modul** – snímač magnetického poľa (na plyn).
 - **Indukčný snímač polohy**, ktorý pracuje už od **5 V** (na vodu).
 - **Logický konvertor 5 V / 3,3 V** (na vodu).
-- **Reed modul** – snímač magnetického poľa (na plyn).
 - **USB zdroj 5 V** pre ESP, káble a kábliky, spájkovačka.
 - **Trpezlivosť.** Myslím to vážne – zapojenie je otázka hodiny, nájsť správnu polohu snímača môže trvať dni.
 
 Spolu ma voda aj plyn stáli zhruba **30 €**. Ak chceš merať **len plyn** a pri plynomere máš **Zigbee signál**, stačí ti namiesto ESP aj obyčajný **dverový senzor** – [spôsob 1](#sposob-1-dverovy-zigbee-senzor).
-
-## Meranie vody
-
-### Zisti, aký máš vodomer
-
-Toto sprav ako prvé, ešte pred nákupom. **Štandardné fakturačné vodomery** majú v číselníku malé koliesko, ktoré má časť plochy **kovovú**. Na tvojom vodomere to tak byť nemusí.
-
-![Fakturačný vodomer Sensus s otvoreným vekom – číselník s ručičkami a malými kolieskami](/img/clanky/voda-plyn-vodomer.jpg)
-
-Ak koliesko s kovom máš, zisti, **koľko litrov je jedna otáčka** – 1 l, 10 l…? Ak to nevieš vyčítať z číselníka alebo z dokumentácie vodomeru, natoč napríklad 10 litrov do vedra a spočítaj otáčky. U mňa je to **1 liter**. Toto číslo budeš potrebovať v kóde.
-
-:::tip Vodomer s impulzným výstupom
-Niektoré vodomery majú **pripravený impulzný výstup** (kábel alebo miesto na nasadenie snímača od výrobcu). Je to skôr zriedkavé, ale ak ho máš, ušetríš si celé ladenie polohy – výstup zapojíš rovno ako snímač.
-:::
-
-### Vyskúšaj indukčný snímač
-
-Indukčný snímač má **tri vodiče**: plus, mínus a signál. Funguje jednoducho – keď má **v blízkosti kovový predmet**, zopne (alebo rozopne) a na signálnom vodiči sa objaví (alebo zmizne) napätie. Či zopne, alebo rozopne, záleží na verzii – **NO** (normálne otvorený) alebo **NC** (normálne zatvorený). Typ výstupu býva na štítku snímača.
-
-Každé zopnutie = jedna otáčka kolieska = u mňa **1 liter**.
-
-![Indukčný snímač polohy s káblom – na konci má kontrolku, ktorá svieti pri kove](/img/clanky/voda-plyn-indukcny-snimac.jpg)
-
-Než čokoľvek spájkuješ, vyskúšaj ho: pripoj snímač na **5 V** a prilož k nemu kovový predmet (kľúč, skrutkovač). **Kontrolka na snímači by sa mala rozsvietiť.** Ak áno, snímač je v poriadku.
-
-### Prečo logický konvertor
-
-ESP32 síce môžeš napájať z 5 V, ale jeho **vstupy (GPIO) znesú len 3,3 V**. Signál zo snímača má 5 V, preto medzi ne patrí „redukcia“ – **logický konvertor 5 V / 3,3 V**. Tu si to vyžiada trochu spájkovania, ale dá sa to.
-
-![Logický konvertor 5 V / 3,3 V – strana HV pre 5 V, strana LV pre 3,3 V, dva kanály](/img/clanky/voda-plyn-konvertor.jpg)
-
-Na strane **HV** je 5 V svet (snímač), na strane **LV** 3,3 V svet (ESP). Signál zo snímača zapojíš na vstup kanála na strane HV a z výstupu **toho istého kanála** na strane LV ideš na pin ESP. Na doske z fotky je to smer **RXI → RXO** (zelená a modrá šípka idú z 5 V do 3,3 V).
-
-:::warn Bez konvertora riskuješ ESP
-Chvíľu mi to bežalo aj bez konvertora a fungovalo to. Lenže 5 V na vstupe ESP je mimo špecifikácie a môžeš si ESP **odpáliť**. Konvertor stojí pár centov – nevynechávaj ho.
-:::
-
-### Zapojenie
-
-![Zapojenie: indukčný snímač (hnedý +5 V, modrý GND, čierny signál) cez logický konvertor na GPIO27 ESP32; reed modul (+ 3,3 V, G, D0) priamo na GPIO14](/img/clanky/voda-plyn-zapojenie-sk.svg)
-
-- **Snímač:** plus na 5 V, mínus na GND, signál na **HV** vstup konvertora. Farby vodičov býva hnedý (+), modrý (−), čierny (signál) – over si to na štítku.
-- **Konvertor:** HV na **5 V** (pin 5V alebo VIN na ESP), LV na **3,3 V** (pin 3V3), GND na GND.
-- **Výstup konvertora** (LV strana) na zvolený pin ESP – v mojom kóde **GPIO27**.
-
-:::info Ktorý pin si vybrať
-Na doske ESP32 DevKit sú na vstup s vnútorným pull-up rezistorom bezpečné napríklad **GPIO 13, 14, 16–19, 21–23, 25–27, 32 a 33**. Vyhni sa pinom **0, 2, 5, 12 a 15** (ovplyvňujú štart ESP), **6–11** (pamäť) a **34–39** (nemajú vnútorný pull-up). Pôvodne som mal vodu na GPIO5 a ESPHome ma pri každom nahratí varoval – preto je v kóde nižšie GPIO27.
-:::
-
-### Ako snímač pripevniť k vodomeru
-
-Toto je tá **zradná vec**. A jedno pravidlo na začiatok:
-
-:::warn Do vodomeru fyzicky nezasahuj
-Vodomer je fakturačné meradlo – nevŕtaj doň, nelep nič dovnútra, neodstraňuj plomby. Konštrukcia musí byť **neinvazívna**: snímač len prilieha zvonka na sklíčko a držiak sa uchytí okolo vodomeru alebo potrubia.
-:::
-
-![Umiestnenie snímačov: indukčný snímač kolmo na sklíčku priamo nad kolieskom s kovom, držiak okolo vodomeru; reed trubička v priehlbine pod posledným kolieskom plynomera, u mňa kolmo](/img/clanky/voda-plyn-umiestnenie-sk.svg)
-
-Či použiješ **3D tlač** alebo **kovovú konzolu**, je na tebe. Dôležité je, aby sa snímač **dotýkal priamo sklíčka nad kolieskom** a bol presne nad ním.
-
-1. Snímač nastav do polohy, v ktorej **kontrolka svieti** (kovová plôška je pod ním).
-2. Pusti vodu a sleduj, či kontrolka **bliká** – zhasne a rozsvieti sa pri každej otáčke.
-3. Ak bliká spoľahlivo aj pri slabom aj pri silnom prúde vody, máš to.
-
-Mne toto ladenie chvíľu trvalo, tak tomu daj čas. Posun o milimeter robí rozdiel.
-
-:::tip Snímač nechytá signál?
-Indukčné snímače majú pri 5 V kratší dosah, než pri vyššom napätí. Ak kov cez sklíčko nevieš „chytiť“, môže pomôcť **vyššie napájanie (napr. 12 V)**. Potom však potrebuješ pre snímač **samostatný zdroj** a **logický konvertor, ktorý zvládne 12 V** – bežný 5 V / 3,3 V konvertor nestačí.
-:::
 
 ## Meranie plynu
 
@@ -132,6 +62,8 @@ Plynomer nie je tvoj a je to fakturačné meradlo. **Nevŕtaj doň, nesiahaj na 
 ### Spôsob 1: dverový Zigbee senzor
 
 Netreba k nemu ťahať káble ani napájanie – stačí mať pri plynomere **signál Zigbee** (alebo Z-Wave, ak máš takýto senzor). Mne sa osvedčil **dverový senzor Aqara**: je malý a na jednu batériu vydržal **vyše roka**, hoci môj plynomer spraví za rok **takmer 80 000 otáčok** – to je 80 000 „otvorení a zatvorení dverí“.
+
+![Dverový senzor Aqara (Zigbee) – senzor s reed kontaktom a k nemu magnet](/img/clanky/voda-plyn-dverovy-senzor.jpg)
 
 **Hardvér krok za krokom:**
 
@@ -250,7 +182,7 @@ Impulzy počíta **Home Assistant**. Keď ho reštartuješ alebo je chvíľu ned
 
 Princíp je rovnaký, ale impulzy počíta **samotné ESP** a do Home Assistanta posiela hotové čísla. Reštart Home Assistanta mu nevadí – počíta ďalej. A batériu neriešiš, ESP napája USB nabíjačka. Musíš však dotiahnuť **kábel**: ja mám plynomer vonku a ESP doma, medzi nimi asi **8 metrov** obyčajného **trojžilového kábla** a funguje to bez problémov.
 
-Reed modul má **tri vodiče** (+, −, signál) a pri napájaní z 3,3 V dáva **výstup rovno 3,3 V**. Konvertor tu teda nepotrebuješ.
+Reed modul má **tri vodiče** (+, −, signál) a pri napájaní z 3,3 V dáva **výstup rovno 3,3 V**. Logický konvertor, ktorý potrebuje voda, tu teda nepotrebuješ.
 
 ![Reed modul so sklenenou trubičkou, potenciometrom a štyrmi vývodmi A0, G, +, D0](/img/clanky/voda-plyn-reed-modul.jpg)
 
@@ -263,7 +195,7 @@ Vo videu mám dosku **ESP32-C6** a senzor na **GPIO2**:
 | `D0` | GPIO2 (pin si zvolíš sám, potom ho zmeníš v kóde) |
 | `A0` | nepripája sa |
 
-Na bežnej doske **ESP32 DevKit** je to rovnaké, len D0 ide napríklad na **GPIO14** – tak, ako je na schéme vyššie.
+Na bežnej doske **ESP32 DevKit** je to rovnaké, len D0 ide napríklad na **GPIO14** – tak, ako je na [schéme zapojenia](#zapojenie) pri vode.
 
 **Čo som spravil inak:**
 
@@ -287,6 +219,76 @@ Na faktúre nájdeš aj **cenu za kWh**. Pre Energy panel sčítaj **dodávku, d
 
 :::tip Číslo sa môže zmeniť
 Keď koeficient neskôr zmeníš, šablóna (alebo ESP) prepočíta celý súčet a Energy panel spraví skok. Opravíš ho v **Nástrojoch pre vývojárov na karte Štatistiky** (úprava súčtu pri entite).
+:::
+
+## Meranie vody
+
+### Zisti, aký máš vodomer
+
+Toto sprav ako prvé, ešte pred nákupom. **Štandardné fakturačné vodomery** majú v číselníku malé koliesko, ktoré má časť plochy **kovovú**. Na tvojom vodomere to tak byť nemusí.
+
+![Fakturačný vodomer Sensus s otvoreným vekom – číselník s ručičkami a malými kolieskami](/img/clanky/voda-plyn-vodomer.jpg)
+
+Ak koliesko s kovom máš, zisti, **koľko litrov je jedna otáčka** – 1 l, 10 l…? Ak to nevieš vyčítať z číselníka alebo z dokumentácie vodomeru, natoč napríklad 10 litrov do vedra a spočítaj otáčky. U mňa je to **1 liter**. Toto číslo budeš potrebovať v kóde.
+
+:::tip Vodomer s impulzným výstupom
+Niektoré vodomery majú **pripravený impulzný výstup** (kábel alebo miesto na nasadenie snímača od výrobcu). Je to skôr zriedkavé, ale ak ho máš, ušetríš si celé ladenie polohy – výstup zapojíš rovno ako snímač.
+:::
+
+### Vyskúšaj indukčný snímač
+
+Indukčný snímač má **tri vodiče**: plus, mínus a signál. Funguje jednoducho – keď má **v blízkosti kovový predmet**, zopne (alebo rozopne) a na signálnom vodiči sa objaví (alebo zmizne) napätie. Či zopne, alebo rozopne, záleží na verzii – **NO** (normálne otvorený) alebo **NC** (normálne zatvorený). Typ výstupu býva na štítku snímača.
+
+Každé zopnutie = jedna otáčka kolieska = u mňa **1 liter**.
+
+![Indukčný snímač polohy s káblom – na konci má kontrolku, ktorá svieti pri kove](/img/clanky/voda-plyn-indukcny-snimac.jpg)
+
+Než čokoľvek spájkuješ, vyskúšaj ho: pripoj snímač na **5 V** a prilož k nemu kovový predmet (kľúč, skrutkovač). **Kontrolka na snímači by sa mala rozsvietiť.** Ak áno, snímač je v poriadku.
+
+### Prečo logický konvertor
+
+ESP32 síce môžeš napájať z 5 V, ale jeho **vstupy (GPIO) znesú len 3,3 V**. Signál zo snímača má 5 V, preto medzi ne patrí „redukcia“ – **logický konvertor 5 V / 3,3 V**. Tu si to vyžiada trochu spájkovania, ale dá sa to.
+
+![Logický konvertor 5 V / 3,3 V – strana HV pre 5 V, strana LV pre 3,3 V, dva kanály](/img/clanky/voda-plyn-konvertor.jpg)
+
+Na strane **HV** je 5 V svet (snímač), na strane **LV** 3,3 V svet (ESP). Signál zo snímača zapojíš na vstup kanála na strane HV a z výstupu **toho istého kanála** na strane LV ideš na pin ESP. Na doske z fotky je to smer **RXI → RXO** (zelená a modrá šípka idú z 5 V do 3,3 V).
+
+:::warn Bez konvertora riskuješ ESP
+Chvíľu mi to bežalo aj bez konvertora a fungovalo to. Lenže 5 V na vstupe ESP je mimo špecifikácie a môžeš si ESP **odpáliť**. Konvertor stojí pár centov – nevynechávaj ho.
+:::
+
+### Zapojenie
+
+![Zapojenie: indukčný snímač (hnedý +5 V, modrý GND, čierny signál) cez logický konvertor na GPIO27 ESP32; reed modul (+ 3,3 V, G, D0) priamo na GPIO14](/img/clanky/voda-plyn-zapojenie-sk.svg)
+
+- **Snímač:** plus na 5 V, mínus na GND, signál na **HV** vstup konvertora. Farby vodičov býva hnedý (+), modrý (−), čierny (signál) – over si to na štítku.
+- **Konvertor:** HV na **5 V** (pin 5V alebo VIN na ESP), LV na **3,3 V** (pin 3V3), GND na GND.
+- **Výstup konvertora** (LV strana) na zvolený pin ESP – v mojom kóde **GPIO27**.
+
+:::info Ktorý pin si vybrať
+Na doske ESP32 DevKit sú na vstup s vnútorným pull-up rezistorom bezpečné napríklad **GPIO 13, 14, 16–19, 21–23, 25–27, 32 a 33**. Vyhni sa pinom **0, 2, 5, 12 a 15** (ovplyvňujú štart ESP), **6–11** (pamäť) a **34–39** (nemajú vnútorný pull-up). Pôvodne som mal vodu na GPIO5 a ESPHome ma pri každom nahratí varoval – preto je v kóde nižšie GPIO27.
+:::
+
+### Ako snímač pripevniť k vodomeru
+
+Toto je tá **zradná vec**. A jedno pravidlo na začiatok:
+
+:::warn Do vodomeru fyzicky nezasahuj
+Vodomer je fakturačné meradlo – nevŕtaj doň, nelep nič dovnútra, neodstraňuj plomby. Konštrukcia musí byť **neinvazívna**: snímač len prilieha zvonka na sklíčko a držiak sa uchytí okolo vodomeru alebo potrubia.
+:::
+
+![Umiestnenie snímačov: indukčný snímač kolmo na sklíčku priamo nad kolieskom s kovom, držiak okolo vodomeru; reed trubička v priehlbine pod posledným kolieskom plynomera, u mňa kolmo](/img/clanky/voda-plyn-umiestnenie-sk.svg)
+
+Či použiješ **3D tlač** alebo **kovovú konzolu**, je na tebe. Dôležité je, aby sa snímač **dotýkal priamo sklíčka nad kolieskom** a bol presne nad ním.
+
+1. Snímač nastav do polohy, v ktorej **kontrolka svieti** (kovová plôška je pod ním).
+2. Pusti vodu a sleduj, či kontrolka **bliká** – zhasne a rozsvieti sa pri každej otáčke.
+3. Ak bliká spoľahlivo aj pri slabom aj pri silnom prúde vody, máš to.
+
+Mne toto ladenie chvíľu trvalo, tak tomu daj čas. Posun o milimeter robí rozdiel.
+
+:::tip Snímač nechytá signál?
+Indukčné snímače majú pri 5 V kratší dosah, než pri vyššom napätí. Ak kov cez sklíčko nevieš „chytiť“, môže pomôcť **vyššie napájanie (napr. 12 V)**. Potom však potrebuješ pre snímač **samostatný zdroj** a **logický konvertor, ktorý zvládne 12 V** – bežný 5 V / 3,3 V konvertor nestačí.
 :::
 
 ## Kód pre ESPHome

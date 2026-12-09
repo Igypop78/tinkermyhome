@@ -27,8 +27,8 @@ I read the **utility water and gas meters** directly. The water meter has an **i
 
 Both meters have a **rotating wheel** inside. You don’t need to open or dismantle anything – you just catch from the outside **when it turns**:
 
-- The **water meter** (usually) has a wheel with a **metal plate**. The inductive sensor notices the metal when it passes underneath. For me **1 turn = 1 litre**.
 - The **gas meter** has a **magnet** on the last wheel of the counter. The reed sensor picks up its field. On my gas meter **1 turn = 0.01 m³** (the manufacturer prints it right on the label, e.g. “1 pulse = 0.01 m³”).
+- The **water meter** (usually) has a wheel with a **metal plate**. The inductive sensor notices the metal when it passes underneath. For me **1 turn = 1 litre**.
 
 So you just count turns. For gas, **100 turns are 1 m³**, and one number from your bill converts cubic metres to **kWh** – then you can compare them with electricity. The time between pulses also gives you water flow and the **power your boiler is burning right now**.
 
@@ -37,83 +37,13 @@ So you just count turns. For gas, **100 turns are 1 m³**, and one number from y
 ## What you need
 
 - **ESP32** – I started on a classic **ESP32 DevKit (NodeMCU)** board and the code below is for it. More about ESP32 variants in the [ESP32 article](/en/diy/esp32-my-projects/#which-esp-to-buy).
+- A **reed module** – a magnetic field sensor (for gas).
 - An **inductive proximity sensor** that already works from **5 V** (for water).
 - A **5 V / 3.3 V logic level converter** (for water).
-- A **reed module** – a magnetic field sensor (for gas).
 - A **5 V USB supply** for the ESP, cables and jumper wires, a soldering iron.
 - **Patience.** I mean it – the wiring takes an hour, finding the right sensor position can take days.
 
 Water and gas together cost me about **€30**. If you only want to measure **gas** and have a **Zigbee signal** at the gas meter, an ordinary **door sensor** will do instead of an ESP – [method 1](#method-1-zigbee-door-sensor).
-
-## Water metering
-
-### Find out what water meter you have
-
-Do this first, before buying anything. **Standard utility water meters** have a small wheel in the dial with part of its surface **made of metal**. Yours may not.
-
-![Sensus utility water meter with the lid open – dial with pointers and small wheels](/img/clanky/voda-plyn-vodomer.jpg)
-
-If you do have the metal wheel, find out **how many litres one turn is** – 1 l, 10 l…? If you can’t read it from the dial or the meter’s documentation, run, say, 10 litres into a bucket and count the turns. For me it is **1 litre**. You will need this number in the code.
-
-:::tip Water meter with a pulse output
-Some water meters have a **ready-made pulse output** (a cable or a spot for the manufacturer’s sensor). It is rather rare, but if you have one, you skip all the position tuning – just wire the output in place of the sensor.
-:::
-
-### Test the inductive sensor
-
-The inductive sensor has **three wires**: plus, minus and signal. It works simply – when there is **a metal object nearby**, it switches on (or off) and a voltage appears on (or disappears from) the signal wire. Whether it switches on or off depends on the version – **NO** (normally open) or **NC** (normally closed). The output type is usually on the sensor’s label.
-
-Every switch = one turn of the wheel = **1 litre** for me.
-
-![Inductive proximity sensor with a cable – the LED at the end lights up near metal](/img/clanky/voda-plyn-indukcny-snimac.jpg)
-
-Before you solder anything, test it: connect the sensor to **5 V** and hold a metal object (a key, a screwdriver) to it. **The LED on the sensor should light up.** If it does, the sensor is fine.
-
-### Why a logic level converter
-
-You can power the ESP32 from 5 V, but its **inputs (GPIO) only take 3.3 V**. The signal from the sensor is 5 V, so it needs a “reducer” in between – a **5 V / 3.3 V logic level converter**. This takes a bit of soldering, but it’s doable.
-
-![5 V / 3.3 V logic level converter – HV side for 5 V, LV side for 3.3 V, two channels](/img/clanky/voda-plyn-konvertor.jpg)
-
-The **HV** side is the 5 V world (sensor), the **LV** side the 3.3 V world (ESP). Connect the sensor signal to a channel input on the HV side and go from the output of **the same channel** on the LV side to the ESP pin. On the board in the photo that is the **RXI → RXO** direction (the green and blue arrows go from 5 V to 3.3 V).
-
-:::warn Without a converter you risk the ESP
-For a while it ran without the converter and it worked. But 5 V on an ESP input is out of spec and you can **fry the ESP**. The converter costs a few cents – don’t skip it.
-:::
-
-### Wiring
-
-![Wiring: inductive sensor (brown +5 V, blue GND, black signal) through the logic level converter to GPIO27 of the ESP32; reed module (+ 3.3 V, G, D0) directly to GPIO14](/img/clanky/voda-plyn-zapojenie-en.svg)
-
-- **Sensor:** plus to 5 V, minus to GND, signal to the converter’s **HV** input. Wire colours are usually brown (+), blue (−), black (signal) – check the label.
-- **Converter:** HV to **5 V** (the 5V or VIN pin on the ESP), LV to **3.3 V** (3V3 pin), GND to GND.
-- **Converter output** (LV side) to the ESP pin of your choice – **GPIO27** in my code.
-
-:::info Which pin to choose
-On an ESP32 DevKit board, safe inputs with an internal pull-up resistor include **GPIO 13, 14, 16–19, 21–23, 25–27, 32 and 33**. Avoid pins **0, 2, 5, 12 and 15** (they affect ESP boot), **6–11** (flash) and **34–39** (no internal pull-up). I originally had water on GPIO5 and ESPHome warned me on every upload – that’s why the code below uses GPIO27.
-:::
-
-### How to mount the sensor on the water meter
-
-This is the **tricky part**. And one rule to start with:
-
-:::warn Don’t physically tamper with the water meter
-The water meter is a billing instrument – don’t drill into it, don’t glue anything inside, don’t remove seals. The construction must be **non-invasive**: the sensor only rests on the glass from the outside and the holder grips around the meter or the pipe.
-:::
-
-![Sensor placement: inductive sensor perpendicular on the glass right above the metal wheel, holder around the water meter; reed tube in the recess under the last wheel of the gas meter, perpendicular in my case](/img/clanky/voda-plyn-umiestnenie-en.svg)
-
-Whether you use a **3D print** or a **metal bracket** is up to you. What matters is that the sensor **touches the glass right above the wheel** and sits exactly over it.
-
-1. Move the sensor into a position where **the LED is on** (the metal plate is underneath).
-2. Run water and watch the LED **blink** – it goes off and on with every turn.
-3. If it blinks reliably at both low and high flow, you’ve got it.
-
-This tuning took me a while, so give it time. One millimetre makes a difference.
-
-:::tip Sensor doesn’t pick up the signal?
-Inductive sensors have a shorter range at 5 V than at higher voltage. If you can’t “catch” the metal through the glass, **a higher supply (e.g. 12 V)** may help. But then the sensor needs its **own power supply** and a **logic level converter that can handle 12 V** – an ordinary 5 V / 3.3 V converter won’t do.
-:::
 
 ## Gas metering
 
@@ -132,6 +62,8 @@ The gas meter isn’t yours and it is a billing meter. **Don’t drill into it, 
 ### Method 1: Zigbee door sensor
 
 No cables or power to run – you just need a **Zigbee signal** at the gas meter (or Z-Wave, if your sensor uses it). An **Aqara door sensor** worked well for me: it’s small and lasted **over a year** on one battery, even though my gas meter does **almost 80,000 turns** a year – that’s 80,000 “door openings and closings”.
+
+![Aqara door sensor (Zigbee) – the sensor with a reed contact and its magnet](/img/clanky/voda-plyn-dverovy-senzor.jpg)
 
 **Hardware step by step:**
 
@@ -250,7 +182,7 @@ The pulses are counted by **Home Assistant**. When you restart it or it’s unav
 
 Same principle, but the **ESP itself** counts the pulses and sends finished numbers to Home Assistant. A Home Assistant restart doesn’t bother it – it keeps counting. And there is no battery, a USB charger powers the ESP. You do need a **cable** though: my gas meter is outside and the ESP is indoors, about **8 metres** of ordinary **three-core cable** between them, and it works without problems.
 
-The reed module has **three wires** (+, −, signal), and powered from 3.3 V it **outputs 3.3 V directly**. So no converter needed here.
+The reed module has **three wires** (+, −, signal), and powered from 3.3 V it **outputs 3.3 V directly**. So unlike water, no logic level converter is needed here.
 
 ![Reed module with a glass tube, a potentiometer and four pins A0, G, +, D0](/img/clanky/voda-plyn-reed-modul.jpg)
 
@@ -263,7 +195,7 @@ In the video I use an **ESP32-C6** board with the sensor on **GPIO2**:
 | `D0` | GPIO2 (pick your own pin, then change it in the code) |
 | `A0` | not connected |
 
-On an ordinary **ESP32 DevKit** board it’s the same, only D0 goes to e.g. **GPIO14** – as in the diagram above.
+On an ordinary **ESP32 DevKit** board it’s the same, only D0 goes to e.g. **GPIO14** – as in the [wiring diagram](#wiring) in the water section.
 
 **What I did differently:**
 
@@ -287,6 +219,76 @@ The bill also shows the **price per kWh**. For the Energy dashboard add up **sup
 
 :::tip The number can change
 If you change the factor later, the template (or the ESP) recalculates the whole total and the Energy dashboard shows a jump. You can fix it in **Developer tools on the Statistics tab** (adjust the sum for the entity).
+:::
+
+## Water metering
+
+### Find out what water meter you have
+
+Do this first, before buying anything. **Standard utility water meters** have a small wheel in the dial with part of its surface **made of metal**. Yours may not.
+
+![Sensus utility water meter with the lid open – dial with pointers and small wheels](/img/clanky/voda-plyn-vodomer.jpg)
+
+If you do have the metal wheel, find out **how many litres one turn is** – 1 l, 10 l…? If you can’t read it from the dial or the meter’s documentation, run, say, 10 litres into a bucket and count the turns. For me it is **1 litre**. You will need this number in the code.
+
+:::tip Water meter with a pulse output
+Some water meters have a **ready-made pulse output** (a cable or a spot for the manufacturer’s sensor). It is rather rare, but if you have one, you skip all the position tuning – just wire the output in place of the sensor.
+:::
+
+### Test the inductive sensor
+
+The inductive sensor has **three wires**: plus, minus and signal. It works simply – when there is **a metal object nearby**, it switches on (or off) and a voltage appears on (or disappears from) the signal wire. Whether it switches on or off depends on the version – **NO** (normally open) or **NC** (normally closed). The output type is usually on the sensor’s label.
+
+Every switch = one turn of the wheel = **1 litre** for me.
+
+![Inductive proximity sensor with a cable – the LED at the end lights up near metal](/img/clanky/voda-plyn-indukcny-snimac.jpg)
+
+Before you solder anything, test it: connect the sensor to **5 V** and hold a metal object (a key, a screwdriver) to it. **The LED on the sensor should light up.** If it does, the sensor is fine.
+
+### Why a logic level converter
+
+You can power the ESP32 from 5 V, but its **inputs (GPIO) only take 3.3 V**. The signal from the sensor is 5 V, so it needs a “reducer” in between – a **5 V / 3.3 V logic level converter**. This takes a bit of soldering, but it’s doable.
+
+![5 V / 3.3 V logic level converter – HV side for 5 V, LV side for 3.3 V, two channels](/img/clanky/voda-plyn-konvertor.jpg)
+
+The **HV** side is the 5 V world (sensor), the **LV** side the 3.3 V world (ESP). Connect the sensor signal to a channel input on the HV side and go from the output of **the same channel** on the LV side to the ESP pin. On the board in the photo that is the **RXI → RXO** direction (the green and blue arrows go from 5 V to 3.3 V).
+
+:::warn Without a converter you risk the ESP
+For a while it ran without the converter and it worked. But 5 V on an ESP input is out of spec and you can **fry the ESP**. The converter costs a few cents – don’t skip it.
+:::
+
+### Wiring
+
+![Wiring: inductive sensor (brown +5 V, blue GND, black signal) through the logic level converter to GPIO27 of the ESP32; reed module (+ 3.3 V, G, D0) directly to GPIO14](/img/clanky/voda-plyn-zapojenie-en.svg)
+
+- **Sensor:** plus to 5 V, minus to GND, signal to the converter’s **HV** input. Wire colours are usually brown (+), blue (−), black (signal) – check the label.
+- **Converter:** HV to **5 V** (the 5V or VIN pin on the ESP), LV to **3.3 V** (3V3 pin), GND to GND.
+- **Converter output** (LV side) to the ESP pin of your choice – **GPIO27** in my code.
+
+:::info Which pin to choose
+On an ESP32 DevKit board, safe inputs with an internal pull-up resistor include **GPIO 13, 14, 16–19, 21–23, 25–27, 32 and 33**. Avoid pins **0, 2, 5, 12 and 15** (they affect ESP boot), **6–11** (flash) and **34–39** (no internal pull-up). I originally had water on GPIO5 and ESPHome warned me on every upload – that’s why the code below uses GPIO27.
+:::
+
+### How to mount the sensor on the water meter
+
+This is the **tricky part**. And one rule to start with:
+
+:::warn Don’t physically tamper with the water meter
+The water meter is a billing instrument – don’t drill into it, don’t glue anything inside, don’t remove seals. The construction must be **non-invasive**: the sensor only rests on the glass from the outside and the holder grips around the meter or the pipe.
+:::
+
+![Sensor placement: inductive sensor perpendicular on the glass right above the metal wheel, holder around the water meter; reed tube in the recess under the last wheel of the gas meter, perpendicular in my case](/img/clanky/voda-plyn-umiestnenie-en.svg)
+
+Whether you use a **3D print** or a **metal bracket** is up to you. What matters is that the sensor **touches the glass right above the wheel** and sits exactly over it.
+
+1. Move the sensor into a position where **the LED is on** (the metal plate is underneath).
+2. Run water and watch the LED **blink** – it goes off and on with every turn.
+3. If it blinks reliably at both low and high flow, you’ve got it.
+
+This tuning took me a while, so give it time. One millimetre makes a difference.
+
+:::tip Sensor doesn’t pick up the signal?
+Inductive sensors have a shorter range at 5 V than at higher voltage. If you can’t “catch” the metal through the glass, **a higher supply (e.g. 12 V)** may help. But then the sensor needs its **own power supply** and a **logic level converter that can handle 12 V** – an ordinary 5 V / 3.3 V converter won’t do.
 :::
 
 ## ESPHome code
