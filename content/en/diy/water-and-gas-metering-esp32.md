@@ -8,6 +8,7 @@ also: energy
 level: 2
 date: 2026-11-25
 time: '21:00'
+updated: 2026-12-09
 slug: water-and-gas-metering-esp32
 tldr: 'Water and gas metering with an ESP32 won the poll, so here is the guide. I read the water meter with an **inductive sensor** (every turn of the wheel with a metal plate = 1 litre) and the gas meter with a **reed sensor** (magnet on the last wheel = 0.01 m³). The ESP32 counts the pulses and sends **usage, water flow and gas power in kW** to Home Assistant. You don’t touch the meter, the parts cost **a few euros** – most of the time goes into finding the right sensor position. It has been working like this for me **for several years**.'
 ---
@@ -113,6 +114,9 @@ Inductive sensors have a shorter range at 5 V than at higher voltage. If you can
 :::
 
 ## Gas metering
+
+::youtube qc07NaX_nG4 Gas metering on video (in Slovak) – a Zigbee door sensor and an ESP32 step by step, boiler power in kW and gas in the Energy dashboard.
+
 
 ### Magnet in the last wheel
 

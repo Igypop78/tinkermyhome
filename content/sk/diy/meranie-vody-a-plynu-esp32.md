@@ -8,6 +8,7 @@ also: energy
 level: 2
 date: 2026-11-25
 time: '21:00'
+updated: 2026-12-09
 slug: meranie-vody-a-plynu-esp32
 tldr: 'Meranie vody a plynu cez ESP32 vyhralo anketu, tak tu je návod. Vodomer snímam **indukčným snímačom** (každá otáčka kolieska s kovom = 1 liter), plynomer **reed snímačom** (magnet na poslednom koliesku = 0,01 m³). ESP32 impulzy počíta a do Home Assistanta posiela **spotrebu, prietok vody aj výkon plynu v kW**. Do merača nezasahuješ, súčiastky stoja **pár eur** – najviac času zaberie nájsť pre snímač správnu polohu. Mne to takto funguje **už niekoľko rokov**.'
 ---
@@ -113,6 +114,9 @@ Indukčné snímače majú pri 5 V kratší dosah, než pri vyššom napätí. A
 :::
 
 ## Meranie plynu
+
+::youtube qc07NaX_nG4 Meranie plynu vo videu – dverový Zigbee senzor aj ESP32 krok za krokom, výkon kotla v kW a plyn v Energy paneli.
+
 
 ### Magnet v poslednom koliesku
 

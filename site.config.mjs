@@ -8,13 +8,14 @@ export const site = {
   github: 'https://github.com/Igypop78',
   youtube: 'https://www.youtube.com/@TinkerMyHome',
   // najnovšie video na úvode (sekcia Videá)
-  latestVideo: { id: 'oyJhguYZ1jA', sk: 'Proxmox + Home Assistant: môj homelab po 10 rokoch aj s chybami', en: 'Proxmox + Home Assistant: my homelab after 10 years, mistakes included', len: '10:36' },
+  latestVideo: { id: 'qc07NaX_nG4', sk: 'Plynomer v Home Assistante za pár eur: 2 spôsoby, ako na to', en: 'Gas meter in Home Assistant for a few euros: 2 ways to do it', len: '11:31' },
   // údaje o videách pre Google (VideoObject). date = deň zverejnenia na YouTube; bez neho sa použije dátum článku.
   videos: {
     'BzZWU2o-ohQ': { date: '2026-11-10', len: '8:45' },
     'q4zdemKQTMA': { date: '2026-11-21', len: '5:59' },
     'NszpFk6uB3c': { date: '2026-11-28', len: '6:30' },
     'oyJhguYZ1jA': { date: '2026-12-01', len: '10:36' },
+    'qc07NaX_nG4': { date: '2026-12-09', len: '11:31' },
   },
   // Cloudflare Web Analytics (bez cookies): token z Cloudflare → Analytics & Logs → Web Analytics → Add a site.
   // Prázdne = skript sa nevkladá (dá sa zapnúť aj automaticky v Cloudflare bez zmeny kódu).
