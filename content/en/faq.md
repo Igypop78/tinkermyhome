@@ -59,7 +59,7 @@ It needs power all the time. Best is to keep it powered and turn the switch into
 ? What is an ESP32 and do I need to code?
 A small board with WiFi and Bluetooth for a few euros. With ESPHome you flash it without programming and it shows up in Home Assistant by itself. → [ESP32 – my projects](/en/diy/esp32-my-projects/)
 ? How do I get water and gas usage from the utility meters into Home Assistant?
-With pulses: an inductive sensor on the water meter (wheel with a metal plate, 1 turn = 1 l for me), a reed sensor on the gas meter (magnet in the last wheel, 0.01 m³). An ESP32 counts the pulses and sends usage, flow and gas power to the Energy dashboard. The meter itself stays untouched. → [Water and gas metering with an ESP32](/en/diy/water-and-gas-metering-esp32/)
+With pulses: an inductive sensor on the water meter (wheel with a metal plate, 1 turn = 1 l for me), a reed sensor on the gas meter (magnet in the last wheel, 0.01 m³). An ESP32 counts the pulses and sends usage, flow and gas power to the Energy dashboard. For gas, a Zigbee door sensor with its reed tube on wires works too – then Home Assistant counts the pulses. The meter itself stays untouched. → [Water and gas metering with an ESP32](/en/diy/water-and-gas-metering-esp32/)
 ? How do I get an air conditioner without WiFi into Home Assistant?
 Either with an infrared transmitter that acts as the remote, or with an ESP32 connected to the communication wires inside. That is how my 2015 Samsung is connected, locally, for under €30, and the original remote still works. → [An air conditioner without WiFi in Home Assistant](/en/diy/air-conditioner-esp32-home-assistant/)
 ? Does a smart home need a dashboard or a wall tablet?

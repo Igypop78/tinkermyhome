@@ -1,34 +1,36 @@
 ---
 id: water-gas-esp
 cover: /img/clanky/titulky/voda-plyn-sk.jpg
-title: Meranie vody a plynu cez ESP32 – fakturačný vodomer a plynomer v Home Assistante za pár eur
-description: Ako snímam impulzy z bežného vodomeru indukčným snímačom a z plynomeru reed snímačom, ako to zapojiť k ESP32, upevniť bez zásahu do merača a dostať spotrebu, prietok aj výkon plynu do Energy panela v Home Assistante.
+title: Meranie vody a plynu v Home Assistante – cez ESP32 alebo dverový senzor za pár eur
+description: Ako snímam impulzy z vodomeru indukčným snímačom a z plynomeru reed snímačom – cez ESP32 alebo obyčajný dverový Zigbee senzor. Zapojenie, kód, pomocníci v HA a spotreba aj výkon kotla v Energy paneli.
 section: diy
 also: energy
 level: 2
 date: 2026-11-25
-time: '21:00'
 updated: 2026-12-09
+time: '21:00'
 slug: meranie-vody-a-plynu-esp32
-tldr: 'Meranie vody a plynu cez ESP32 vyhralo anketu, tak tu je návod. Vodomer snímam **indukčným snímačom** (každá otáčka kolieska s kovom = 1 liter), plynomer **reed snímačom** (magnet na poslednom koliesku = 0,01 m³). ESP32 impulzy počíta a do Home Assistanta posiela **spotrebu, prietok vody aj výkon plynu v kW**. Do merača nezasahuješ, súčiastky stoja **pár eur** – najviac času zaberie nájsť pre snímač správnu polohu. Mne to takto funguje **už niekoľko rokov**.'
+tldr: 'Vodomer snímam **indukčným snímačom** (každá otáčka kolieska s kovom = 1 liter), plynomer **reed snímačom** (magnet na poslednom koliesku = 0,01 m³). Plyn dostaneš do Home Assistanta **dvoma spôsobmi**: obyčajným **dverovým Zigbee senzorom** (bez káblov, počíta Home Assistant), alebo cez **ESP32** (na kábli, počíta samo). Kubíky vynásobíš číslom z faktúry a máš **kWh, výkon kotla v kW aj cenu v eurách** v Energy paneli. Do merača nezasahuješ a súčiastky stoja **pár eur**.'
 ---
 
 V [ankete pri článku o ESP32](/diy/esp32-moje-projekty/) ste rozhodli jasne: ako prvý návod chcete **meranie vody a plynu**. Rozumiem – je to jeden z projektov s najlepším pomerom ceny a úžitku. Za pár eur máš v Home Assistante spotrebu z fakturačných meračov, prietok vody v reálnom čase a výkon, ktorým práve horí kotol.
 
-Prečo to vôbec merať, som rozpísal v článku [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/). Tu bude čisto prax: súčiastky, zapojenie, kód a hlavne **ako snímač pripevniť**, lebo to je tá zradná časť.
+Prečo to vôbec merať, som rozpísal v článku [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/). Tu bude čisto prax: súčiastky, zapojenie, kód a hlavne **ako snímač pripevniť**, lebo to je tá zradná časť. Pri plyne ukážem **dva spôsoby** – dverový senzor aj ESP32.
+
+::youtube qc07NaX_nG4 Meranie plynu vo videu – dverový Zigbee senzor aj ESP32 krok za krokom, výkon kotla v kW a plyn v Energy paneli.
 
 :::me Ako to mám ja
-Snímam priamo **fakturačný vodomer a plynomer**. Na vodomere mám **indukčný snímač polohy**, na plynomere **reed snímač magnetického poľa**. Začínal som na doske **ESP32 DevKit (NodeMCU)**, potom som prešiel na **ESP32-C6** cez Wi-Fi a dnes mi to beží v **Zigbee** sieti. Zigbee verziu tu neriešim – návod je pre Wi-Fi a ESPHome. Takto merané mi to funguje **už niekoľko rokov**.
+Snímam priamo **fakturačný vodomer a plynomer**. Na vodomere mám **indukčný snímač polohy**, na plynomere **reed snímač magnetického poľa**. Plyn som prvé **2 sezóny** meral **dverovým senzorom Aqara**, potom som prešiel na **ESP32 DevKit (NodeMCU)**, neskôr na **ESP32-C6** cez Wi-Fi a dnes mi to beží v **Zigbee** sieti. Zigbee verziu ESP tu neriešim – návod je pre Wi-Fi a ESPHome. Takto merané mi to funguje **už niekoľko rokov** – plyn meriam od roku 2022.
 :::
 
-## Ako meranie vody a plynu cez ESP32 funguje
+## Ako meranie vody a plynu funguje
 
 Oba merače majú vo vnútri **otáčajúce sa koliesko**. Ty ho nemusíš otvárať ani rozoberať – stačí zvonka zachytiť, **kedy sa otočí**:
 
 - **Vodomer** má (väčšinou) koliesko s **kovovou plôškou**. Indukčný snímač zachytí kov, keď prejde pod ním. U mňa je **1 otáčka = 1 liter**.
 - **Plynomer** má na poslednom koliesku počítadla **magnet**. Reed snímač zachytí jeho pole. Na mojom plynomere je **1 otáčka = 0,01 m³** (výrobca to píše priamo na štítok, napr. „1 imp. = 0,01 m³“).
 
-ESP32 každý impulz pripočíta k počítadlu, z času medzi impulzmi vypočíta prietok a všetko pošle cez Wi-Fi do Home Assistanta.
+Stačí teda počítať otáčky. Pri plyne je **100 otáčok 1 m³** a kubíky prevedieš na **kWh** jedným číslom z faktúry – potom ich vieš porovnať s elektrinou. Z času medzi impulzmi sa dá vypočítať aj prietok vody a **výkon, ktorým práve horí kotol**.
 
 ![Princíp: vodomer → indukčný snímač → logický konvertor → ESP32; plynomer → reed modul → ESP32; ESP32 → Home Assistant → Energy panel](/img/clanky/voda-plyn-princip-sk.svg)
 
@@ -41,7 +43,7 @@ ESP32 každý impulz pripočíta k počítadlu, z času medzi impulzmi vypočít
 - **USB zdroj 5 V** pre ESP, káble a kábliky, spájkovačka.
 - **Trpezlivosť.** Myslím to vážne – zapojenie je otázka hodiny, nájsť správnu polohu snímača môže trvať dni.
 
-Spolu ma voda aj plyn stáli zhruba **30 €**.
+Spolu ma voda aj plyn stáli zhruba **30 €**. Ak chceš merať **len plyn** a pri plynomere máš **Zigbee signál**, stačí ti namiesto ESP aj obyčajný **dverový senzor** – [spôsob 1](#sposob-1-dverovy-zigbee-senzor).
 
 ## Meranie vody
 
@@ -115,44 +117,321 @@ Indukčné snímače majú pri 5 V kratší dosah, než pri vyššom napätí. A
 
 ## Meranie plynu
 
-::youtube qc07NaX_nG4 Meranie plynu vo videu – dverový Zigbee senzor aj ESP32 krok za krokom, výkon kotla v kW a plyn v Energy paneli.
-
-
 ### Magnet v poslednom koliesku
 
 Väčšina plynomerov má na **poslednom koliesku počítadla magnet**. A pod touto časťou býva zospodu **priehlbina**, kam sa zmestí snímač – výrobcovia počítajú s tým, že niekto bude impulzy odčítavať.
 
 ![Plynomer Elster BK-G4 – na štítku „1 imp. = 0,01 m³“, posledné koliesko počítadla je zvýraznené](/img/clanky/voda-plyn-plynomer.jpg)
 
-Originálny snímač od výrobcu si môžeš kúpiť, alebo si ho vyrobiť. Princíp je rovnaký ako pri vode – odčítať každú otáčku kolieska. Len snímač je iný: **mne funguje reed snímač**.
+Originálny snímač od výrobcu si môžeš kúpiť, ale je drahší. Lacnejšie je zachytiť magnet **reed kontaktom** – sklenenou trubičkou s dvoma kontaktmi, ktoré sa pri magnete spoja. Jeden taký možno máš doma na okne: je v každom **dverovom senzore**.
 
-### Reed modul
+:::warn Do plynomera nezasahuj
+Plynomer nie je tvoj a je to fakturačné meradlo. **Nevŕtaj doň, nesiahaj na plomby** a nijako ho neupravuj – mohlo by to byť posúdené ako neoprávnený odber. A **nikdy k nemu neprikladaj magnet**, ani na skúšku. Snímač s magnetom testuj len na stole.
+:::
 
-Reed snímač je sklenená trubička s dvoma kontaktmi, ktoré sa pri magnete spoja. Na module má tiež **tri vodiče** (+, −, signál) a výhoda je, že pri napájaní z 3,3 V dáva **výstup rovno 3,3 V**. Konvertor tu teda nepotrebuješ.
+### Spôsob 1: dverový Zigbee senzor
+
+Netreba k nemu ťahať káble ani napájanie – stačí mať pri plynomere **signál Zigbee** (alebo Z-Wave, ak máš takýto senzor). Mne sa osvedčil **dverový senzor Aqara**: je malý a na jednu batériu vydržal **vyše roka**, hoci môj plynomer spraví za rok **takmer 80 000 otáčok** – to je 80 000 „otvorení a zatvorení dverí“.
+
+**Hardvér krok za krokom:**
+
+1. **Len priložený nefunguje.** Magnet v plynomere je slabý a senzor v krabičke sa do priehlbiny nezmestí – musí byť naozaj blízko.
+2. **Rozober ho.** Vyber dosku z plastového obalu, nájdeš na nej sklenenú trubičku – reed kontakt.
+3. **Trubičku daj na kábliky.** Opatrne ju odspájkuj a pripoj späť cez **dva dlhšie kábliky**. Do priehlbiny potom pôjde len trubička, doska s batériou ostane vedľa. **Pozor, je to sklo** – mne sa jedna zlomila.
+4. **Test na stole.** Pridaj senzor do Home Assistanta a prikladaj k trubičke magnet: priložený = zatvorené, preč = otvorené.
+5. **Montáž k plynomeru.** Logicky by si trubičku dal naležato, pozdĺž kolieska. U mňa paradoxne funguje lepšie **zvislo**. Vyskúšaj obe polohy.
+
+Home Assistant teraz vidí dvere, ktoré sa stále otvárajú a zatvárajú podľa toho, ako sa plynomer točí. Spravíme z nich plyn: **traja pomocníci a jedna automatizácia**. Pomocníkov vytvoríš v **Nastavenia → Zariadenia a služby → Pomocníci → Vytvoriť pomocníka**.
+
+**1. Počítadlo** – názov **Plyn impulzy**, krok **1**, zapnuté **obnovenie stavu po štarte**. Entita: `counter.plyn_impulzy`.
+
+Ak má číslo v HA sedieť s plynomerom, nastav počítadlo **hneď teraz, ešte pred šablónou** – akciou `counter.set_value` na stav plynomera × 100 (napr. 4321,56 m³ → `432156`). Inak Energy panel započíta celý stav ako spotrebu v jednej hodine.
+
+**2. Číslo** – názov **Plyn výkon**, minimum **0**, maximum **40**, režim **vstupné pole**, krok **0,1**, jednotka **kW**. Entita: `input_number.plyn_vykon`. Sem bude automatizácia zapisovať aktuálny výkon kotla.
+
+**3. Šablóna → Senzor** – názov **Plyn energia**, trieda zariadenia **Energia**, trieda stavu **Celkový rastúci**, jednotka **kWh**. Bez nich ti ho Energy panel neponúkne. Stav:
+
+```jinja plyn-energia
+{{ (states('counter.plyn_impulzy') | int * 0.01 * 10.98) | round(3) }}
+```
+
+`0.01` je m³ na jednu otáčku zo štítka, `10.98` je číslo z faktúry – [ako ho nájsť](#koeficient-a-cena-z-faktury). Ak chceš aj kubíky, vytvor druhú šablónu **Plyn spotreba** (trieda **Plyn**, jednotka **m³**, celkový rastúci) so vzorcom `{{ (states('counter.plyn_impulzy') | int * 0.01) | round(2) }}`. Do Energy panela potom daj **len jednu** z nich, inak sa plyn započíta dvakrát.
+
+:::info Prečo `int` a nie `int(0)`
+Pri štarte Home Assistanta počítadlo chvíľu nemá stav. S `int(0)` by šablóna na okamih skočila na nulu a späť a Energy panel by celý stav započítal ako novú spotrebu. S `int` je šablóna dovtedy nedostupná a nič sa nezapočíta.
+:::
+
+**4. Automatizácia** – **Nastavenia → Automatizácie a scény → Vytvoriť automatizáciu**, vpravo hore **⋮ → Upraviť v YAML**, vlož kód a zmeň názvy entít podľa seba (hlavne `binary_sensor.plynomer_kontakt` na svoj dverový senzor):
+
+```yaml plyn-automatizacia.yaml
+alias: Plyn – započítaj impulz
+mode: restart
+triggers:
+  - id: impulz
+    trigger: state
+    entity_id: binary_sensor.plynomer_kontakt
+    from: "off"
+    to: "on"
+  - id: start
+    trigger: homeassistant
+    event: start
+actions:
+  - if:
+      - condition: trigger
+        id: impulz
+    then:
+      # 1. výkon z času od predchádzajúceho impulzu
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.plyn_vykon
+        data:
+          value: >-
+            {% set s = (now() - states.counter.plyn_impulzy.last_changed).total_seconds() %}
+            {{ [0.01 * 10.98 * 3600 / s, 40] | min | round(1) if 0 < s < 180 else 0 }}
+      # 2. započítaj impulz
+      - action: counter.increment
+        target:
+          entity_id: counter.plyn_impulzy
+      # 3. kým nepríde ďalší impulz, výkon postupne znižuj
+      - repeat:
+          while:
+            - condition: template
+              value_template: >-
+                {{ (now() - states.counter.plyn_impulzy.last_changed).total_seconds() < 180 }}
+          sequence:
+            - delay:
+                seconds: 10
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.plyn_vykon
+              data:
+                value: >-
+                  {% set s = (now() - states.counter.plyn_impulzy.last_changed).total_seconds() %}
+                  {{ [states('input_number.plyn_vykon') | float(0), 0.01 * 10.98 * 3600 / s] | min | round(1) }}
+  # 4. po 3 minútach ticha alebo po štarte HA je výkon 0
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.plyn_vykon
+    data:
+      value: 0
+```
+
+Automatizácia pri každom impulze pridá do počítadla jednotku a z času medzi dvoma impulzmi vypočíta výkon. Čím rýchlejšie sa koliesko točí, tým vyšší výkon. **Jeden impulz každých 15 sekúnd je asi 26 kW.** Keď impulzy prestanú, výkon postupne klesá a po 3 minútach ticha je nula. Spúšťač má zadané oba stavy, **z** aj **na** – inak by sa započítal aj návrat senzora do siete po výpadku.
+
+- `mode: restart` je zámerný: každý nový impulz zruší čakanie z predchádzajúceho a začne odznova.
+- Výkon = 0,01 m³ × 10,98 kWh/m³ × 3600 / sekundy medzi impulzmi. **Strop 40 kW** chráni pred nezmyslom pri dvoch rýchlych impulzoch.
+- Pod približne 2 kW (menej ako 1 impulz za 3 minúty) ukáže výkon 0 – spotreba sa však počíta správne. Môj kotol má 28 kW a pri plnom výkone príde impulz zhruba každých 14 s.
+
+**Test magnetom na stole:** prikladaj a odťahuj magnet od trubičky. Počítadlo musí pribúdať a výkon rásť. Až keď to funguje na stole, montuj trubičku k plynomeru – ak potom niečo nesedí, vieš, že problém je v polohe, nie v Home Assistante.
+
+**Kratšia alternatíva (nevyskúšaná):** šablóna so spúšťačom v `configuration.yaml` nahradí počítadlo aj šablónu pre m³. Vo videu ju nemám a sám som ju neskúšal. Slabina: keď sa stratí uložený stav, začne od nuly a stav podľa plynomera sa nastavuje ťažšie. Výkon v nej nie je.
+
+```yaml configuration.yaml
+template:
+  - triggers:
+      - trigger: state
+        entity_id: binary_sensor.plynomer_kontakt
+        from: "off"
+        to: "on"
+    sensor:
+      - name: Plyn spotreba
+        unique_id: plyn_spotreba
+        unit_of_measurement: "m³"
+        device_class: gas
+        state_class: total_increasing
+        state: "{{ (this.state | float(0) + 0.01) | round(2) }}"
+```
+
+:::warn Slabina dverového senzora
+Impulzy počíta **Home Assistant**. Keď ho reštartuješ alebo je chvíľu nedostupný, otáčky v tom čase sa nezapočítajú. Rovnako keď sa vybije batéria v senzore alebo vypadne Zigbee signál. To rieši spôsob 2.
+:::
+
+### Spôsob 2: ESP32 a reed modul
+
+Princíp je rovnaký, ale impulzy počíta **samotné ESP** a do Home Assistanta posiela hotové čísla. Reštart Home Assistanta mu nevadí – počíta ďalej. A batériu neriešiš, ESP napája USB nabíjačka. Musíš však dotiahnuť **kábel**: ja mám plynomer vonku a ESP doma, medzi nimi asi **8 metrov** obyčajného **trojžilového kábla** a funguje to bez problémov.
+
+Reed modul má **tri vodiče** (+, −, signál) a pri napájaní z 3,3 V dáva **výstup rovno 3,3 V**. Konvertor tu teda nepotrebuješ.
 
 ![Reed modul so sklenenou trubičkou, potenciometrom a štyrmi vývodmi A0, G, +, D0](/img/clanky/voda-plyn-reed-modul.jpg)
 
-Zapojenie: **+ na 3V3**, **G na GND**, **D0 na zvolený pin** – v mojom kóde **GPIO14** (pozri schému vyššie). Vývod A0 (analógový) nepotrebuješ.
+Vo videu mám dosku **ESP32-C6** a senzor na **GPIO2**:
 
-### Čo som spravil inak
+| Reed modul | ESP32 |
+|---|---|
+| `+` | 3,3 V |
+| `G` | GND |
+| `D0` | GPIO2 (pin si zvolíš sám, potom ho zmeníš v kóde) |
+| `A0` | nepripája sa |
+
+Na bežnej doske **ESP32 DevKit** je to rovnaké, len D0 ide napríklad na **GPIO14** – tak, ako je na schéme vyššie.
+
+**Čo som spravil inak:**
 
 - Zo samotnej dosky modulu som **opatrne odspájkoval sklenenú trubičku** (ľahko sa láme!) a pripojil ju na **dlhší káblik**.
 - **Dosku modulu som dal za plynomer** a do priehlbiny na odpočet som dal **len samotnú trubičku**.
 - Najspoľahlivejšie mi fungovala, keď som ju dal **nie vodorovne s kolieskom, ale paradoxne kolmo**. Nedávalo mi to zmysel, ale funguje to. Tak sa aj ty pohraj s polohou.
+- Ak trubičku odspájkovať nechceš, môžeš ju na plošnom spoji opatrne **ohnúť do inej polohy**.
 
-Trubička je ľahká, takže ju môžeš **prilepiť páskou** alebo si vytlačiť **držiak na 3D tlačiarni**. Zvyšok je 1 : 1 ako pri vode: vybrať pin, upraviť kód, nahrať a testovať.
+Trubička je ľahká, takže ju môžeš **prilepiť páskou** alebo si vytlačiť **držiak na 3D tlačiarni**. Kód nájdeš [nižšie](#kod-pre-esphome).
+
+## Koeficient a cena z faktúry
+
+Na prepočet kubíkov na kWh potrebuješ jedno číslo z **vyúčtovacej faktúry za plyn**. Nájdeš tam:
+
+- **spaľné teplo objemové** (kWh/m³) – u mňa **10,930**,
+- **objemové prepočítavacie číslo** – u mňa **1,005**.
+
+Vynásob ich: **10,930 × 1,005 ≈ 10,98 kWh na m³**. Toto číslo patrí do šablóny aj do kódu ESP. Môže sa líšiť podľa miesta odberu, tak si ho over na svojej faktúre.
+
+Na faktúre nájdeš aj **cenu za kWh**. Pre Energy panel sčítaj **dodávku, distribúciu a skladovanie** a pripočítaj **DPH**. U mňa (faktúra za 1. polrok 2026, ceny bez DPH): dodávka 4,390 c, distribúcia a preprava 1,415 c, skladovanie 0,110 c – spolu 5,915 c, s DPH 23 % **asi 7,3 centa za kWh**.
+
+:::tip Číslo sa môže zmeniť
+Keď koeficient neskôr zmeníš, šablóna (alebo ESP) prepočíta celý súčet a Energy panel spraví skok. Opravíš ho v **Nástrojoch pre vývojárov na karte Štatistiky** (úprava súčtu pri entite).
+:::
 
 ## Kód pre ESPHome
 
-Postup, ako nahrať kód do ESP a ako ESP dostať do Home Assistanta, nájdeš na internete – návodov je spústa a nemá zmysel robiť ďalší. Stručne je to aj v [článku o ESP32](/diy/esp32-moje-projekty/). A ak sa na to necítiš, pokojne použi **AI asistenta** – pokaziť toho veľa nemôžeš.
+V Home Assistante si nainštaluj **ESPHome Device Builder**, vytvor nové zariadenie a vlož kód nižšie. Ak ti ESPHome pri vytváraní vygeneroval v sekcii `api:` šifrovací kľúč (`encryption: key:`), nechaj ho tam. Wi-Fi a heslá patria do súboru `secrets.yaml`, nie priamo do kódu.
 
-V kóde zmeň hlavne časť `substitutions` na začiatku:
+**Prvýkrát** nahráš kód cez **dátový USB kábel** (nie len nabíjací). Ak počítač ESP nevidí, odpoj ho, **podrž tlačidlo BOOT** a znova pripoj; niekedy treba doinštalovať ovládač USB. Ak prehliadač k USB nevie (Home Assistant bez HTTPS), stiahni súbor vo formáte *Factory format* a nahraj ho cez [web.esphome.io](https://web.esphome.io). **Ďalšie zmeny** už idú cez Wi-Fi. Viac v [článku o ESP32](/diy/esp32-moje-projekty/). A ak sa niekde zasekneš, pokojne sa poraď s **AI** – mne to naozaj pomohlo.
 
-- **piny**, na ktoré si snímače zapojil,
-- **koľko m³ je jeden impulz** (voda 1 l = `0.001`, plyn podľa štítka, u mňa `0.01`),
-- **koeficient pre plyn** v kWh na m³ – ja mám 11; presnú hodnotu (spaľovacie teplo) nájdeš na faktúre od dodávateľa plynu.
+V kóde zmeň časť `substitutions` na začiatku:
 
-Wi-Fi a heslá patria do súboru `secrets.yaml`, nie priamo do kódu. Ak ti ESPHome pri vytváraní zariadenia vygeneroval v sekcii `api:` šifrovací kľúč (`encryption: key:`), nechaj ho tam.
+- **pin**, na ktorý si snímač zapojil (pri inej doske aj blok `esp32`),
+- **koľko m³ je jeden impulz** (plyn podľa štítka, u mňa `0.01`; voda 1 l = `0.001`),
+- **koeficient pre plyn** – [číslo z faktúry](#koeficient-a-cena-z-faktury), u mňa `10.98`.
+
+### Len plyn
+
+Presne kód z videa – pre **ESP32-C6** so senzorom na **GPIO2**. Home Assistant ho po nahratí nájde sám, klikneš **Pridať** a máš kubíky, kWh aj výkon – bez pomocníkov a bez automatizácie.
+
+```yaml plynomer.yaml
+substitutions:
+  pin_plyn: GPIO2
+  impulz_m3: "0.01"     # štítok plynomera
+  kwh_na_m3: "10.98"    # číslo z faktúry
+
+esphome:
+  name: plynomer
+  friendly_name: Plynomer
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  # encryption:
+  #   key: "SEM_VLOZ_VYGENEROVANY_KLUC"
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+globals:
+  - id: impulzy
+    type: int
+    restore_value: true
+    initial_value: '0'
+  - id: posledny_impulz
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: prietok
+    type: float
+    restore_value: false
+    initial_value: '0.0'
+
+number:
+  - platform: template
+    name: Stav plynomera
+    entity_category: config
+    mode: box
+    min_value: 0
+    max_value: 99999
+    step: 0.01
+    unit_of_measurement: "m³"
+    lambda: return id(impulzy) * ${impulz_m3};
+    set_action:
+      - lambda: id(impulzy) = lround(x / ${impulz_m3});
+
+binary_sensor:
+  - platform: gpio
+    name: Impulz
+    pin:
+      number: ${pin_plyn}
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 50ms
+    on_press:
+      - lambda: |-
+          id(impulzy) += 1;
+          const uint32_t teraz = millis();
+          if (id(posledny_impulz) > 0) {
+            const float hodiny = (teraz - id(posledny_impulz)) / 3600000.0f;
+            if (hodiny > 0) id(prietok) = ${impulz_m3} / hodiny;
+          }
+          id(posledny_impulz) = teraz;
+          id(plyn_m3).update();
+          id(plyn_kwh).update();
+          id(plyn_vykon).update();
+
+sensor:
+  - platform: template
+    name: Spotreba
+    id: plyn_m3
+    unit_of_measurement: "m³"
+    device_class: gas
+    state_class: total_increasing
+    accuracy_decimals: 2
+    lambda: return id(impulzy) * ${impulz_m3};
+  - platform: template
+    name: Energia
+    id: plyn_kwh
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 2
+    lambda: return id(impulzy) * ${impulz_m3} * ${kwh_na_m3};
+  - platform: template
+    name: Výkon
+    id: plyn_vykon
+    unit_of_measurement: kW
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      // bez impulzu výkon klesá, po 3 minútach je 0
+      const uint32_t ms = millis() - id(posledny_impulz);
+      if (ms > 180000) id(prietok) = 0;
+      else if (ms > 0) id(prietok) = std::min<float>(id(prietok), ${impulz_m3} * 3600000.0f / ms);
+      return id(prietok) * ${kwh_na_m3};
+```
+
+Na **bežnej doske ESP32 (DevKit)** nahraď blok `esp32` týmto a pin zmeň napríklad na `GPIO14`:
+
+```yaml esp32-devkit.yaml
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+```
+
+Celé impulzy (`int`) sa ukladajú aj po reštarte ESP (`restore_value`), preto sa počíta presne aj pri vysokom stave plynomera. **Stav plynomera** nastav na stránke zariadenia v sekcii Konfigurácia **ešte pred pridaním do Energy panela**.
+
+### Voda aj plyn (+ Bluetooth proxy)
+
+Ak meriaš oboje, stačí jedno ESP. Navyše môže robiť **Bluetooth proxy** pre Home Assistant – jedna doska, viac úloh.
 
 ```yaml voda-plyn.yaml
 substitutions:
@@ -164,8 +443,8 @@ substitutions:
   # Koľko m³ je jeden impulz
   impulz_voda: "0.001"    # 1 otáčka = 1 liter
   impulz_plyn: "0.01"     # podľa štítka plynomera
-  # Prepočet plynu na energiu (spaľovacie teplo z faktúry)
-  kwh_na_m3: "11.0"
+  # Prepočet plynu na energiu: spaľné teplo × prepočítavacie číslo z faktúry
+  kwh_na_m3: "10.98"
 
 esphome:
   name: ${name}
@@ -215,59 +494,74 @@ button:
     name: Factory reset
 
 # =====================
-# POČÍTADLÁ (stav meračov)
-# Viditeľné v HA v konfigurácii zariadenia – raz nastavíš podľa merača
+# POČÍTADLÁ – celé impulzy, uložené aj po reštarte
+# =====================
+globals:
+  - id: impulzy_voda
+    type: int
+    restore_value: true
+    initial_value: '0'
+  - id: impulzy_plyn
+    type: int
+    restore_value: true
+    initial_value: '0'
+  - id: posledne_voda          # stav pri poslednom výpočte prietoku vody
+    type: int
+    restore_value: false
+    initial_value: '-1'        # -1 = po štarte ešte nemáme porovnanie
+  - id: prietok_voda_lpm
+    type: float
+    restore_value: false
+    initial_value: '0.0'
+  - id: posledny_impulz_plyn
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: prietok_plyn_m3h
+    type: float
+    restore_value: false
+    initial_value: '0.0'
+
+# =====================
+# STAV MERAČOV
+# V HA v konfigurácii zariadenia – raz nastavíš podľa merača
 # =====================
 number:
   - platform: template
     name: Stav vodomeru
-    id: water_meter
+    id: stav_vodomeru
     entity_category: config
     mode: box
     min_value: 0
-    max_value: 10000000
+    max_value: 999999
     step: ${impulz_voda}
-    restore_value: true
-    optimistic: true
     unit_of_measurement: "m³"
     icon: "mdi:water"
+    lambda: return id(impulzy_voda) * ${impulz_voda};
+    set_action:
+      - lambda: |-
+          id(impulzy_voda) = lround(x / ${impulz_voda});
+          id(posledne_voda) = id(impulzy_voda);   // nastavenie stavu nie je prietok
+          id(stav_vodomeru).update();
+          id(voda_spotreba).update();
 
   - platform: template
     name: Stav plynomeru
-    id: gas_meter
+    id: stav_plynomeru
     entity_category: config
     mode: box
     min_value: 0
-    max_value: 10000000
+    max_value: 99999
     step: ${impulz_plyn}
-    restore_value: true
-    optimistic: true
     unit_of_measurement: "m³"
     icon: "mdi:fire"
-
-# =====================
-# GLOBÁLNE PREMENNÉ
-# =====================
-globals:
-  - id: last_water_reading
-    type: float
-    restore_value: no
-    initial_value: '-1.0'     # -1 = po štarte ešte nemáme porovnanie
-
-  - id: water_flow_lpm
-    type: float
-    restore_value: no
-    initial_value: '0.0'
-
-  - id: last_gas_pulse_time
-    type: uint32_t
-    restore_value: no
-    initial_value: '0'
-
-  - id: gas_flow_m3h
-    type: float
-    restore_value: no
-    initial_value: '0.0'
+    lambda: return id(impulzy_plyn) * ${impulz_plyn};
+    set_action:
+      - lambda: |-
+          id(impulzy_plyn) = lround(x / ${impulz_plyn});
+          id(stav_plynomeru).update();
+          id(plyn_spotreba).update();
+          id(plyn_energia).update();
 
 # =====================
 # IMPULZY ZO SNÍMAČOV
@@ -278,121 +572,125 @@ binary_sensor:
     name: Impulz voda
     pin:
       number: ${pin_voda}
-      mode: INPUT_PULLUP
+      mode:
+        input: true
+        pullup: true
     filters:
-      - delayed_on: 50ms
-      - delayed_off: 50ms
+      - delayed_on_off: 50ms
     on_press:
-      then:
-        - number.increment:
-            id: water_meter
-            cycle: true
+      - lambda: id(impulzy_voda) += 1;
 
   - platform: gpio
     name: Impulz plyn
     pin:
       number: ${pin_plyn}
-      mode: INPUT_PULLUP
+      mode:
+        input: true
+        pullup: true
     filters:
-      - delayed_on: 50ms
-      - delayed_off: 50ms
+      - delayed_on_off: 50ms
     on_press:
-      then:
-        - number.increment:
-            id: gas_meter
-            cycle: true
-        - lambda: |-
-            uint32_t now = millis();
-            if (id(last_gas_pulse_time) > 0) {
-              float dt_h = (now - id(last_gas_pulse_time)) / 3600000.0;  // čas medzi impulzmi v hodinách
-              if (dt_h > 0) {
-                id(gas_flow_m3h) = ${impulz_plyn} / dt_h;               // m³/h
-              }
-            }
-            id(last_gas_pulse_time) = now;
+      - lambda: |-
+          id(impulzy_plyn) += 1;
+          const uint32_t teraz = millis();
+          if (id(posledny_impulz_plyn) > 0) {
+            const float hodiny = (teraz - id(posledny_impulz_plyn)) / 3600000.0f;   // čas medzi impulzmi
+            if (hodiny > 0) id(prietok_plyn_m3h) = ${impulz_plyn} / hodiny;         // m³/h
+          }
+          id(posledny_impulz_plyn) = teraz;
+          id(plyn_spotreba).update();
+          id(plyn_energia).update();
+          id(plyn_vykon).update();
 
 # =====================
 # SENZORY DO HOME ASSISTANTA
+# Kým nenastavíš stav merača, spotreba je „neznáma“ – Energy panel tak nezapočíta skok z nuly
 # =====================
 sensor:
   - platform: template
     name: Voda spotreba
-    id: water_total
+    id: voda_spotreba
     unit_of_measurement: "m³"
-    accuracy_decimals: 3
     device_class: water
     state_class: total_increasing
-    lambda: return id(water_meter).state;
+    accuracy_decimals: 3
     update_interval: 15s
+    lambda: |-
+      if (id(impulzy_voda) == 0) return NAN;
+      return id(impulzy_voda) * ${impulz_voda};
 
   - platform: template
     name: Voda prietok
-    id: water_flow
     unit_of_measurement: "L/min"
     device_class: volume_flow_rate
     state_class: measurement
     accuracy_decimals: 1
-    lambda: return id(water_flow_lpm);
     update_interval: 15s
+    lambda: return id(prietok_voda_lpm);
 
   - platform: template
     name: Plyn spotreba
-    id: gas_total
+    id: plyn_spotreba
     unit_of_measurement: "m³"
-    accuracy_decimals: 2
     device_class: gas
     state_class: total_increasing
-    lambda: return id(gas_meter).state;
-    update_interval: 15s
+    accuracy_decimals: 2
+    update_interval: 60s
+    lambda: |-
+      if (id(impulzy_plyn) == 0) return NAN;
+      return id(impulzy_plyn) * ${impulz_plyn};
+
+  - platform: template
+    name: Plyn energia
+    id: plyn_energia
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 2
+    update_interval: 60s
+    lambda: |-
+      if (id(impulzy_plyn) == 0) return NAN;
+      return id(impulzy_plyn) * ${impulz_plyn} * ${kwh_na_m3};
 
   - platform: template
     name: Plyn prietok
-    id: gas_flow
     unit_of_measurement: "m³/h"
     device_class: volume_flow_rate
     state_class: measurement
     accuracy_decimals: 3
-    lambda: return id(gas_flow_m3h);
     update_interval: 10s
+    lambda: return id(prietok_plyn_m3h);
 
   - platform: template
     name: Plyn výkon
-    id: gas_power
-    unit_of_measurement: "kW"
+    id: plyn_vykon
+    unit_of_measurement: kW
     device_class: power
     state_class: measurement
-    accuracy_decimals: 2
-    force_update: true
-    lambda: return id(gas_flow_m3h) * ${kwh_na_m3};   // m³/h × kWh/m³ = kW
+    accuracy_decimals: 1
     update_interval: 10s
+    lambda: return id(prietok_plyn_m3h) * ${kwh_na_m3};   // m³/h × kWh/m³ = kW
 
 # =====================
 # PRIEBEŽNÉ VÝPOČTY
 # =====================
 interval:
-  # Prietok vody – rozdiel stavu za 15 s prepočítaný na litre za minútu
+  # Prietok vody – impulzy za 15 s prepočítané na litre za minútu
   - interval: 15s
     then:
       - lambda: |-
-          float current = id(water_meter).state;
-          if (isnan(current)) return;
-          if (id(last_water_reading) < 0) {          // prvý beh po štarte – len si zapamätaj stav
-            id(last_water_reading) = current;
-            return;
+          const int teraz = id(impulzy_voda);
+          if (id(posledne_voda) >= 0 && teraz >= id(posledne_voda)) {
+            id(prietok_voda_lpm) = (teraz - id(posledne_voda)) * ${impulz_voda} * 1000.0f * 4.0f;   // m³ za 15 s → L/min
           }
-          float flow = (current - id(last_water_reading)) * 4.0 * 1000.0;  // m³ za 15 s → L/min
-          id(water_flow_lpm) = flow > 0 ? flow : 0;  // ručná zmena stavu nadol nedá záporný prietok
-          id(last_water_reading) = current;
+          id(posledne_voda) = teraz;
 
   # Plyn – keď 3 minúty nepríde impulz, prietok a výkon sú 0
   - interval: 60s
     then:
       - lambda: |-
-          if (id(last_gas_pulse_time) > 0) {
-            float minutes_since_last = (millis() - id(last_gas_pulse_time)) / 60000.0;
-            if (minutes_since_last > 3.0) {
-              id(gas_flow_m3h) = 0.0;
-            }
+          if (id(posledny_impulz_plyn) > 0 && millis() - id(posledny_impulz_plyn) > 180000) {
+            id(prietok_plyn_m3h) = 0;
           }
 ```
 
@@ -404,23 +702,30 @@ wifi_password: "HesloKWiFi"
 ap_password: "HesloNaZalozneWiFiESP"
 ```
 
+Verzia len pre plyn `ap_password` nepotrebuje.
+
+:::warn Máš staršiu verziu kódu z tohto článku? Aktualizuj
+Pôvodný kód (do 8. 12. 2026) pripočítaval 0,01 m³ (vodu 0,001 m³) k desatinnému číslu, ktoré má v ESP obmedzenú presnosť. Pri vyšších stavoch merača sa každý impulz zaokrúhlil nadol – pri plynomere so stavom **nad 4 096 m³** to robí asi **o 2,3 % menej**, pri vodomere podobne už nad **1 000 m³**. Nový kód počíta **celé impulzy** a na m³ ich prepočíta až pri odoslaní, takže sa nič nestráca.
+
+Po nahratí nového kódu sa **starý stav neprenesie**. Spotreba bude v HA **neznáma**, kým v konfigurácii zariadenia znovu nenastavíš **Stav vodomeru** a **Stav plynomeru** podľa meračov. Názvy senzorov ostali rovnaké, takže Energy panel netreba nastavovať znova. Rozdiel, o ktorý starý kód podhodnotil, sa pri nastavení stavu započíta naraz – ak ti vadí, oprav ho v **Nástrojoch pre vývojárov → Štatistiky**. Pribudol aj senzor **Plyn energia** v kWh.
+:::
+
 :::info Čo som v kóde upravil oproti verzii, ktorá mi bežala
 - **Heslo záložnej Wi-Fi** (`ap:`) je v `secrets.yaml` – v mojom pôvodnom kóde bolo priamo v texte.
-- **Prietok vody po reštarte** – ESP si po štarte pamätalo predchádzajúci stav 0, takže prvý výpočet ukázal nezmyselne obrovský prietok. Teraz si prvý stav len zapamätá.
 - **Voda z GPIO5 na GPIO27** – GPIO5 ovplyvňuje štart ESP.
 - **Počítadlá sú viditeľné v HA** – predtým boli skryté (`internal: true`) a nedalo sa nastaviť začiatočný stav podľa merača.
-- **Prietok plynu v m³/h** namiesto m³/min a prietok vody v **L/min** – jednotky, ktoré Home Assistant pozná. Výkon plynu vychádza rovnako.
+- **Prietok plynu v m³/h** a prietok vody v **L/min** – jednotky, ktoré Home Assistant pozná.
 :::
 
 ## Prvý test
 
 Keď je kód nahratý a zariadenie vidíš v Home Assistante, je čas na prvý test – ešte **na stole**, nie na merači:
 
-1. Otvor zariadenie v HA a nájdi **Impulz voda** a **Impulz plyn**.
-2. Ku indukčnému snímaču prikladaj **kovový predmet**, k reed snímaču **magnet**.
-3. Impulz by sa mal prepínať a **Voda spotreba** pribudnúť o 0,001 m³ (**Plyn spotreba** o 0,01 m³) pri každom priložení.
+1. Otvor zariadenie v HA a nájdi **Impulz plyn** (vo verzii len pre plyn **Impulz**), prípadne **Impulz voda**.
+2. K reed snímaču prikladaj **magnet**, k indukčnému snímaču **kovový predmet**.
+3. Impulz by sa mal pri každom priložení prepnúť. Keď magnetom máchaš rýchlejšie, rastie **výkon**.
 
-Ak áno, máš to. Až potom snímače montuj na merače a lad polohu.
+Potom v konfigurácii zariadenia nastav stav plynomera (a vodomera) podľa meračov – **ešte pred pridaním do Energy panela**. Verzia voda + plyn ukazuje spotrebu až po nastavení stavu (dovtedy je **neznáma**), aby Energy panel nezapočítal skok z nuly. Nakoniec snímače namontuj na merače a lad polohu.
 
 ## Home Assistant a Energy panel
 
@@ -431,36 +736,46 @@ V Home Assistante uvidíš tieto senzory:
 | **Voda spotreba** | celkový stav v m³ |
 | **Voda prietok** | aktuálny prietok v L/min (počíta sa každých 15 s) |
 | **Plyn spotreba** | celkový stav v m³ |
+| **Plyn energia** | celkový stav v kWh |
 | **Plyn prietok** | aktuálny prietok v m³/h |
 | **Plyn výkon** | výkon, ktorým práve horí kotol, v kW |
 
-Môžeš si vytvoriť pomocníkov, napríklad spotrebu za deň. Ale ak senzory **Voda spotreba** a **Plyn spotreba** pridáš do **Energy panela**, spraví to za teba – dennú, týždennú aj mesačnú spotrebu. A keď v nastaveniach Energy panela zadáš aj **cenu za m³** (pri vode vodné + stočné), uvidíš spotrebu rovno **v eurách**.
+Vo verzii len pre plyn sa volajú **Spotreba**, **Energia** a **Výkon**. Pri dverovom senzore sú to tvoji pomocníci **Plyn energia** a **Plyn výkon**.
+
+Či máš dverový senzor, alebo ESP, ďalej je to rovnaké: **Nastavenia → Dashboardy → Energia → Upraviť**. Pri **spotrebe plynu** daj **Pridať zdroj**, vyber senzor v **kWh** (pomocník „Plyn energia“ alebo „Energia“ z ESP) a zvoľ **statickú cenu** v €/kWh z faktúry – u mňa 0,073 €/kWh. Na prvý stĺpec si počkaj – môže to trvať aj hodinu, nie je to pokazené. Vodu pridáš rovnako, s cenou za m³ (vodné + stočné).
+
+Energy panel ti potom spraví dennú, týždennú aj mesačnú spotrebu – rovno **v eurách**.
 
 ![Spotreba vody v Energy paneli za október 2026 – stĺpec za každý deň, spolu 17,81 m³](/img/clanky/voda-plyn-ha-spotreba-oktober.png)
 
 ![Súhrn vody za október 2026 v Energy paneli: 17,81 m³ za 58,32 €](/img/clanky/voda-plyn-ha-naklady-oktober.png)
 
-U nás to v októbri bolo **17,81 m³ vody za 58,32 €**. Pekne vidno aj dni, keď sa niečo dialo navyše – 13. októbra skoro 1,6 m³.
+U nás to v októbri bolo **17,81 m³ vody za 58,32 €**. Pekne vidno aj dni, keď sa niečo dialo navyše – 13. októbra skoro 1,6 m³. Pri plyne je to v zime vysoká spotreba na kúrenie a ohrev vody, v lete takmer nula. **Zimný deň ma vyjde zhruba na 3 až 4 €**, v lete je to takmer nula, lebo vodu ohrieva fotovoltika. Od 1. 1. do 6. 12. 2026 to bolo **7 343 kWh za 524,29 €**. Ak je senzor dobre umiestnený, meranie sedí s plynomerom aj s faktúrou na **99 %**.
 
-:::tip Ako nastaviť stav podľa merača
-Ak chceš, aby číslo v HA sedelo s vodomerom, nastav **Stav vodomeru** (a **Stav plynomeru**) v konfigurácii zariadenia raz ručne podľa merača – najlepšie **hneď po prvom spustení**. Energy panel tento skok môže započítať ako spotrebu v danej hodine. Opravíš ho v **Nástrojoch pre vývojárov na karte Štatistiky** (úprava súčtu pri entite). Ak ti stačí len spotreba, nastavovať nemusíš – Energy panel počíta rozdiely.
-:::
+## Ktorý spôsob si vybrať
+
+| | Dverový senzor | ESP32 |
+|---|---|---|
+| Napájanie | batéria, u mňa vyše roka | USB zdroj |
+| Spojenie | Zigbee | Wi-Fi |
+| Kábel k plynomeru | netreba | áno, aj niekoľko metrov |
+| Kto počíta | Home Assistant | ESP |
+| Pri reštarte HA | impulzy sa stratia | počíta ďalej |
+| Nastavenie v HA | 3 pomocníci + automatizácia | hotové entity |
+
+Nevieš k plynomeru dostať kábel, ale máš tam Zigbee? **Dverový senzor** – je to najjednoduchšie. Vieš tam potiahnuť kábel a máš kam skryť ESP? Určite choď do **ESP32**.
 
 ## Na čo si dať pozor
 
-- **Nezasahuj do merača.** Snímač len prilieha zvonka, držiak drží okolo.
+- **Nezasahuj do merača.** Snímač len prilieha zvonka, držiak drží okolo. K plynomeru nikdy neprikladaj magnet.
 - **5 V nikdy priamo na pin ESP.** Vodu vždy cez logický konvertor.
-- **Občas porovnaj HA s meračom.** Ak sa po pár dňoch rozchádzajú, snímač niektoré otáčky nezachytí (alebo zachytí dvakrát) – treba doladiť polohu.
+- **Pár dní porovnávaj HA s meračom.** Ak sa čísla rozchádzajú, snímač niektoré otáčky nezachytí (alebo zachytí dvakrát) – posuň trubičku o milimeter alebo dva, prípadne zmeň jej orientáciu.
 - **Výpadok prúdu.** Stav sa ukladá do pamäte ESP (ESPHome predvolene raz za minútu), takže po výpadku môžeš prísť najviac o impulzy z poslednej minúty. A kým ESP nebeží, impulzy sa nepočítajú vôbec.
-- **Malý odber plynu.** Výkon sa počíta z času medzi impulzmi a po 3 minútach bez impulzu spadne na 0. Pri 0,01 m³ na impulz to znamená, že odber pod približne 2 kW (0,2 m³/h) sa ukáže ako 0 – spotreba sa však započíta správne.
+- **Malý odber plynu.** Výkon sa počíta z času medzi impulzmi a po 3 minútach bez impulzu spadne na 0. Pri 0,01 m³ na impulz to znamená, že odber pod približne 2 kW sa ukáže ako 0 – spotreba sa však započíta správne.
 - **Prietok vody v krokoch.** Pri 1 litri na impulz a výpočte každých 15 s je najmenší krok 4 L/min. Na sledovanie spotreby a únikov to stačí.
-
-:::tip Nechce sa ti babrať s ESP?
-Na plyn sa dá použiť aj obyčajný **dverový senzor**. U mňa takto fungoval **dverový senzor Aqara 2 sezóny**. Aby som ho dostal do priestoru na odpočet, musel som ho vybrať z plastového obalu, prípadne odspájkovať reed snímač a dať ho na predĺžený káblik. Je to batériové riešenie a na jednu batériu vydržal prekvapivo dlho – **vyše roka**. Každá otáčka = otvorenie a zatvorenie „dverí“, v HA potom počítaš zmeny stavu.
-:::
 
 ## Výsledok
 
-Je to trochu hrania – hlavne s polohou snímačov. Ale za **pár eur** máš **spoľahlivé meranie** priamo z fakturačných meračov, prietok vody v reálnom čase (na odhalenie úniku vody ideálne) a výkon kotla v kW. Mne to takto funguje už niekoľko rokov.
+Je to trochu hrania – hlavne s polohou snímačov. Ale za **pár eur** máš **spoľahlivé meranie** priamo z fakturačných meračov, prietok vody v reálnom čase (na odhalenie úniku vody ideálne), výkon kotla v kW a spotrebu plynu v eurách. Mne to takto funguje už niekoľko rokov.
 
-Ak sa niekde zasekneš alebo máš iný typ vodomeru či plynomeru, [napíš mi](/o-mne/) – rád pomôžem. A ak chceš vedieť, čo s nameranými číslami robiť ďalej, pozri [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/).
+Ak sa niekde zasekneš alebo máš iný typ vodomeru či plynomeru, [napíš mi](/o-mne/) – rád pomôžem. A ak chceš vedieť, čo s nameranými číslami robiť ďalej, pozri [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/). Ako ukazujem výkon kotla na stene v obývačke, nájdeš v článku o [domácom dashboarde](/moj-dom/domaci-dashboard/).
