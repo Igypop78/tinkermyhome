@@ -7,7 +7,7 @@ section: diy
 also: energy
 level: 2
 date: 2026-11-25
-updated: 2026-12-09
+updated: 2026-12-10
 time: '21:00'
 slug: water-and-gas-metering-esp32
 tldr: 'I read the water meter with an **inductive sensor** (every turn of the wheel with a metal plate = 1 litre) and the gas meter with a **reed sensor** (magnet on the last wheel = 0.01 m³). You can get gas into Home Assistant **two ways**: an ordinary **Zigbee door sensor** (no cables, Home Assistant counts) or an **ESP32** (on a cable, counts on its own). Multiply cubic metres by one number from your bill and you get **kWh, boiler power in kW and the cost in euros** in the Energy dashboard. You don’t touch the meter and the parts cost **a few euros**.'
@@ -768,6 +768,25 @@ In October that was **17.81 m³ of water for €58.32** at our house. You can al
 | Setup in HA | 3 helpers + automation | ready-made entities |
 
 Can’t get a cable to the gas meter but have Zigbee there? **Door sensor** – it’s the simplest. Can you run a cable there and have somewhere to hide the ESP? Definitely go with the **ESP32**.
+
+## Is reading the gas and water meter legal?
+
+This is the question I get most often, so I went through the Slovak and Czech energy acts and court rulings on unauthorised consumption. **I found no rule that forbids a passive sensor next to the meter**, and no dispute about such a sensor.
+
+- **What the law punishes:** consumption through a meter that someone tampered with so it measures less, or through a meter with a **broken seal**. That is how both the Slovak Energy Act (§ 82) and the Czech Energy Act (§ 74) define it. A sensor that doesn’t touch the meter and doesn’t affect the measurement is neither.
+- **The pulse output is meant for this.** The Slovak metrology decree expects add-on devices to be connected to gas meters and lists a potential-free switching contact for the low-frequency output – which is exactly a reed switch.
+- **The disputes are about seals.** Fines in Slovakia are around €1,500–1,900, and every case I found was about a damaged or replaced seal.
+- **You are liable for the seal even if someone else broke it.** Courts call it strict liability. So the biggest risk is damaging the seal while mounting, not the sensor itself.
+
+:::tip Stay on the safe side
+- Leave the seal, the glass and the meter body alone. No glue, no drilling, no screws.
+- **Never use a magnet** near the meter.
+- When mounting, **take a photo of the seal and the whole meter** – if anyone claims it was damaged, you have proof.
+- The sensor must come off without a trace and must not block reading or replacing the meter.
+- If the meter is in the fence and the reader comes while you are away, add a label: “Sensor for my own consumption monitoring, does not interfere with the meter”.
+:::
+
+This is my reading of the rules and rulings, not legal advice.
 
 ## Things to watch out for
 

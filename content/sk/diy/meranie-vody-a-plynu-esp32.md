@@ -7,7 +7,7 @@ section: diy
 also: energy
 level: 2
 date: 2026-11-25
-updated: 2026-12-09
+updated: 2026-12-10
 time: '21:00'
 slug: meranie-vody-a-plynu-esp32
 tldr: 'Vodomer snímam **indukčným snímačom** (každá otáčka kolieska s kovom = 1 liter), plynomer **reed snímačom** (magnet na poslednom koliesku = 0,01 m³). Plyn dostaneš do Home Assistanta **dvoma spôsobmi**: obyčajným **dverovým Zigbee senzorom** (bez káblov, počíta Home Assistant), alebo cez **ESP32** (na kábli, počíta samo). Kubíky vynásobíš číslom z faktúry a máš **kWh, výkon kotla v kW aj cenu v eurách** v Energy paneli. Do merača nezasahuješ a súčiastky stoja **pár eur**.'
@@ -768,6 +768,25 @@ U nás to v októbri bolo **17,81 m³ vody za 58,32 €**. Pekne vidno aj dni, k
 | Nastavenie v HA | 3 pomocníci + automatizácia | hotové entity |
 
 Nevieš k plynomeru dostať kábel, ale máš tam Zigbee? **Dverový senzor** – je to najjednoduchšie. Vieš tam potiahnuť kábel a máš kam skryť ESP? Určite choď do **ESP32**.
+
+## Je meranie plynomera a vodomera legálne?
+
+Túto otázku dostávam najčastejšie, tak som prešiel slovenský aj český energetický zákon a rozsudky o neoprávnenom odbere. **Predpis, ktorý by zakazoval pasívny snímač pri merači, som nenašiel.** Nenašiel som ani jeden spor kvôli takémuto snímaču.
+
+- **Čo zákon trestá:** odber cez merač, do ktorého niekto zasiahol tak, že meria menej, alebo cez merač s **porušenou plombou**. Tak to definuje slovenský zákon o energetike (§ 82) aj český energetický zákon (§ 74). Snímač, ktorý sa merača nedotýka a meranie neovplyvní, nespĺňa ani jedno.
+- **Impulzný výstup je na to určený.** Slovenská metrologická vyhláška počíta s tým, že k plynomeru sa pripája prídavné zariadenie. Pre nízkofrekvenčný výstup uvádza bezpotenciálový spínací kontakt, čo je presne reed.
+- **Spory sú o plombách.** Pokuty na Slovensku bývajú okolo 1 500 – 1 900 € a vo všetkých prípadoch, ktoré som našiel, išlo o poškodenú alebo vymenenú plombu.
+- **Za plombu zodpovedáš, aj keď ju poškodil niekto iný.** Súdy hovoria o objektívnej zodpovednosti. Preto je najväčšie riziko poškodiť plombu pri montáži, nie snímač samotný.
+
+:::tip Ako mať pokoj
+- Plombu, sklo ani telo merača nechaj na pokoji. Nič nelep, nevŕtaj, neskrutkuj.
+- Pri merači **nikdy nepoužívaj magnet**.
+- Pri montáži **odfoť plombu a celý merač** – keby niekto tvrdil, že bola poškodená, máš dôkaz.
+- Snímač musí ísť dole bez stopy a nesmie brániť odpočtu ani výmene.
+- Ak je merač v plote a odpočtár chodí bez teba, môžeš k snímaču pridať štítok „Snímač na vlastné meranie spotreby, do merača nezasahuje“.
+:::
+
+Toto je môj výklad predpisov a rozsudkov, nie právna rada.
 
 ## Na čo si dať pozor
 
