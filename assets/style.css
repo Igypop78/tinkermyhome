@@ -381,3 +381,13 @@ dialog.search::backdrop { background: rgba(0,0,0,.35); -webkit-backdrop-filter: 
 .s-p { font-size: 14px; line-height: 1.45; color: var(--muted); }
 .s-list mark { background: var(--acc-soft); color: var(--ink); border-radius: 3px; padding: 0 1px; }
 @media (max-width: 600px) { dialog.search { margin-top: 12px; max-height: calc(100vh - 24px); } }
+
+/* autor-hosť (sekcia Z vašich domov) */
+.author-box { display: flex; gap: 18px; align-items: flex-start; background: var(--card); border-radius: 18px; padding: 22px 24px; margin-top: 2em; }
+.author-box > div > * + * { margin-top: .4em; }
+.author-box .ab-name { font-size: 21px; margin: .1em 0 0; }
+.author-box .ab-place { color: var(--muted); font-size: 15px; margin-top: 0; }
+.author-box p { font-size: 16px; line-height: 1.55; margin: 0; }
+.author-box .ab-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: .7em; }
+.section .empty { color: var(--muted); font-size: 17px; }
+@media (max-width: 560px) { .author-box { flex-direction: column; } }

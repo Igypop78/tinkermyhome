@@ -31,8 +31,19 @@ Smart homes are usually shown as if from a catalogue: everything lights up, ever
 - **Start here** – Home Assistant from zero, for complete beginners.
 - **Energy & solar** – solar, batteries and spot prices with real numbers.
 - **My home** – a tour of what we have and how it works.
-- **DIY & ESP32, AI, reviews** – for those who want to go further.
+- **DIY & ESP32, reviews** – for those who want to go further.
+- **From your homes** – readers' setups from their own homes, under their own names.
 - **Projects** – my open-source integrations and cards for Home Assistant, free.
+
+## From your homes – articles by readers
+
+The [From your homes](/en/from-your-homes/) section shows setups our readers have sent us. These rules apply:
+
+- **Only with the author's consent.** The article goes out under the author's name, with the contact details they want to share. We work in their comments at any time, after publishing too.
+- **I approve every article.** I edit the text to fit the site, but the content, numbers and experience are the author's.
+- **Same rules as ours.** Real numbers, mistakes included, no addresses, licence plates, passwords or IP addresses.
+- **Nothing paid.** We don't pay the author and the author doesn't pay us; the section isn't for advertising.
+- **Igy's note.** Under the article I add a short note on how I do it, so you can compare.
 
 ## Videos
 

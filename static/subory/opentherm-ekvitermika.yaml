@@ -1,0 +1,186 @@
+# OpenTherm a Home Assistant – ekvitermika v rodinnom dome
+# Príloha k článku pre Tinker My Home. Podklad: export konfigurácie z 26. 11. 2026.
+#
+# Tri úplné automatizácie vo formáte zoznamu pre Home Assistant.
+# Pridaj ich do svojho súboru s automatizáciami a prispôsob odkazy na existujúce entity.
+# Súbor nedefinuje vykurovaciu krivku, filtre, termostat ani konfiguráciu ESPHome.
+#
+# Vstupy z inštalácie
+# - sensor.kotol_vonkajsia_teplota_opentherm: zástupné ID surovej vonkajšej teploty.
+#   Použi snímač, ktorý pravidelne hlási aj rovnakú hodnotu. Na pôvodnom snímači
+#   ESPHome sa používa force_update: true.
+# - sensor.ekvitermika_vonkajsia_teplota_validovany_zdroj: validovaný vstup filtra.
+# - sensor.ekvitermika_vonkajsia_teplota_filtrovana: filtrovaná vonkajšia teplota.
+# - sensor.ekvitermika_vypocitany_t_set: žiadaná teplota vody z vykurovacej krivky.
+# - binary_sensor.ekvitermika_poziadavka_na_kurenie: termostat žiada kúrenie.
+# - binary_sensor.kotol_esp_status a device_tracker.kotol: dostupnosť brány.
+#   Pôvodná kontrola vyžaduje súčasne stavy on a home.
+# - number.kotol_boiler_ch_setpoint: žiadaná teplota vykurovacej vody zapisovaná do brány.
+#
+# Helpery v Home Assistante
+# - input_boolean.ekvitermika_povolena: manuálne povolenie zápisu.
+# - input_boolean.ekvitermika_data_pripravene: príznak pripravenosti údajov.
+# - input_datetime.ekvitermika_posledny_start_ha a
+#   input_datetime.ekvitermika_posledny_zapis_t_set: dátum aj čas.
+# - input_number.ekvitermika_minimalna_zmena: minimálny rozdiel pre zápis v °C.
+#   Pri chýbajúcej alebo neplatnej hodnote použije automatizácia 1 °C.
+#
+# Pred povolením zápisu over dostupnosť vstupov, správny výpočet teploty
+# a stav pripravenosti po štarte. Rozsah 30–60 °C patrí opísanej zostave.
+
+- id: opentherm_ekvitermika_ochrana_po_restarte
+  alias: Ekvitermika - pripravenosť dát a ochrana po reštarte
+  description: Po štarte vypne pripravenosť na 10 minút. Dáta povolí iba pri platnej a najviac 3 hodiny
+    starej surovej vonkajšej teplote, platnom filtri a online kotli.
+  triggers:
+    - trigger: homeassistant
+      event: start
+      id: start
+    - trigger: state
+      entity_id:
+        - sensor.kotol_vonkajsia_teplota_opentherm
+        - sensor.ekvitermika_vonkajsia_teplota_filtrovana
+        - binary_sensor.kotol_esp_status
+        - device_tracker.kotol
+      id: data
+    - trigger: time_pattern
+      minutes: /1
+      id: watchdog
+  conditions: []
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id:
+                - start
+          sequence:
+            - action: input_boolean.turn_off
+              target:
+                entity_id: input_boolean.ekvitermika_data_pripravene
+            - action: input_datetime.set_datetime
+              target:
+                entity_id: input_datetime.ekvitermika_posledny_start_ha
+              data:
+                datetime: '{{ now().strftime(''%Y-%m-%d %H:%M:%S'') }}'
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: |-
+                {% set source = states['sensor.kotol_vonkajsia_teplota_opentherm'] %}
+                {% set value = states('sensor.ekvitermika_vonkajsia_teplota_filtrovana') %}
+                {% set stamp = as_timestamp(source.last_reported, 0) if source is not none else 0 %}
+                {{ not (source is not none and is_number(source.state) and -40 <= source.state | float <= 50
+                and is_number(value) and -40 <= value | float <= 50
+                and ((value | float) - (source.state | float)) | abs <= 10
+                and stamp > 0 and 0 <= as_timestamp(now()) - stamp < 10800
+                and is_state('binary_sensor.kotol_esp_status', 'on') and is_state('device_tracker.kotol', 'home')) }}
+          sequence:
+            - action: input_boolean.turn_off
+              target:
+                entity_id: input_boolean.ekvitermika_data_pripravene
+        - conditions:
+            - condition: template
+              value_template: |-
+                {% set source = states['sensor.kotol_vonkajsia_teplota_opentherm'] %}
+                {% set value = states('sensor.ekvitermika_vonkajsia_teplota_filtrovana') %}
+                {% set stamp = as_timestamp(source.last_reported, 0) if source is not none else 0 %}
+                {{ source is not none and is_number(source.state) and -40 <= source.state | float <= 50
+                and is_number(value) and -40 <= value | float <= 50
+                and ((value | float) - (source.state | float)) | abs <= 10
+                and stamp > 0 and 0 <= as_timestamp(now()) - stamp < 10800
+                and is_state('binary_sensor.kotol_esp_status', 'on') and is_state('device_tracker.kotol', 'home') }}
+            - condition: template
+              value_template: '{{ (as_timestamp(now()) - state_attr(''input_datetime.ekvitermika_posledny_start_ha'',
+                ''timestamp'') | float(as_timestamp(now()))) >= 600 }}'
+          sequence:
+            - action: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.ekvitermika_data_pripravene
+  mode: restart
+- id: opentherm_ekvitermika_zapis_t_set
+  alias: Ekvitermika - riadený zápis T_set do kotla
+  description: Pri aktívnom kúrení zapíše iba vypočítaný T_set 30–60 °C, pri čerstvých dátach a rozdiele
+    aspoň 1 °C. Termostat ani CH enable nikdy neovláda.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.ekvitermika_poziadavka_na_kurenie
+      to: 'on'
+      id: start_kurenia
+    - trigger: state
+      entity_id: input_boolean.ekvitermika_povolena
+      to: 'on'
+      id: povolenie_ekvitermiky
+    - trigger: state
+      entity_id: input_boolean.ekvitermika_data_pripravene
+      to: 'on'
+      id: obnovenie_dat
+    - trigger: time_pattern
+      minutes: /10
+      id: periodicka_kontrola
+  conditions:
+    - condition: state
+      entity_id: input_boolean.ekvitermika_povolena
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.ekvitermika_data_pripravene
+      state: 'on'
+    - condition: state
+      entity_id: binary_sensor.ekvitermika_poziadavka_na_kurenie
+      state: 'on'
+    - condition: template
+      value_template: |-
+        {% set source = states['sensor.kotol_vonkajsia_teplota_opentherm'] %}
+        {% set value = states('sensor.ekvitermika_vonkajsia_teplota_filtrovana') %}
+        {% set stamp = as_timestamp(source.last_reported, 0) if source is not none else 0 %}
+        {{ source is not none and is_number(source.state) and -40 <= source.state | float <= 50
+        and is_number(value) and -40 <= value | float <= 50
+        and ((value | float) - (source.state | float)) | abs <= 10
+        and stamp > 0 and 0 <= as_timestamp(now()) - stamp < 10800
+        and is_state('binary_sensor.kotol_esp_status', 'on') and is_state('device_tracker.kotol', 'home') }}
+    - condition: template
+      value_template: '{{ states(''sensor.ekvitermika_vypocitany_t_set'') | float(none) is not none and
+        30 <= states(''sensor.ekvitermika_vypocitany_t_set'') | float <= 60 }}'
+    - condition: template
+      value_template: '{{ states(''number.kotol_boiler_ch_setpoint'') | float(none) is not none }}'
+    - condition: template
+      value_template: '{{ (states(''sensor.ekvitermika_vypocitany_t_set'') | float - states(''number.kotol_boiler_ch_setpoint'')
+        | float) | abs >= states(''input_number.ekvitermika_minimalna_zmena'') | float(1) }}'
+  actions:
+    - condition: template
+      value_template: |-
+        {% set source = states['sensor.kotol_vonkajsia_teplota_opentherm'] %}
+        {% set value = states('sensor.ekvitermika_vonkajsia_teplota_filtrovana') %}
+        {% set stamp = as_timestamp(source.last_reported, 0) if source is not none else 0 %}
+        {{ source is not none and is_number(source.state) and -40 <= source.state | float <= 50
+        and is_number(value) and -40 <= value | float <= 50
+        and ((value | float) - (source.state | float)) | abs <= 10
+        and stamp > 0 and 0 <= as_timestamp(now()) - stamp < 10800
+        and is_state('binary_sensor.kotol_esp_status', 'on') and is_state('device_tracker.kotol', 'home') }}
+    - action: number.set_value
+      target:
+        entity_id: number.kotol_boiler_ch_setpoint
+      data:
+        value: '{{ [30, [60, states(''sensor.ekvitermika_vypocitany_t_set'') | float] | min] | max | round(1)
+          }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.ekvitermika_posledny_zapis_t_set
+      data:
+        datetime: '{{ now().strftime(''%Y-%m-%d %H:%M:%S'') }}'
+  mode: single
+  max_exceeded: silent
+- id: opentherm_ekvitermika_minutove_vzorkovanie
+  alias: Ekvitermika – minútové vzorkovanie vonkajšej teploty
+  description: Raz za minútu obnoví iba validovaný pomocný senzor, aby priemer dostával vzorky aj pri
+    nezmenenej teplote. Neobnovuje fyzický snímač ani kotol a nepredlžuje čerstvosť pôvodného merania.
+  triggers:
+    - trigger: time_pattern
+      minutes: /1
+    - trigger: homeassistant
+      event: start
+  conditions: []
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: sensor.ekvitermika_vonkajsia_teplota_validovany_zdroj
+  mode: single

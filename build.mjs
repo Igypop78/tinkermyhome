@@ -43,6 +43,7 @@ const ICONS = {
   home: 'M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6',
   chip: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
   spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6',
+  users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7M18 14a6 6 0 0 1 4 5.6V21',
   star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
   server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -74,6 +75,10 @@ const isoDateTime = (date, time = '12:00') => {
 };
 const isoDur = (len) => { const p = String(len || '').split(':').map(Number); if (!p.length || p.some(isNaN)) return undefined; const [s = 0, m = 0, h = 0] = p.reverse(); return `PT${h ? h + 'H' : ''}${m ? m + 'M' : ''}${s}S`; };
 const person = { '@type': 'Person', name: site.author, url: site.url + '/o-mne/', sameAs: [site.youtube, site.github] };
+// autor článku: Igy, alebo čitateľ zo `site.authors` (front matter `author:`)
+const authorOf = (d) => d.author ? site.authors[d.author] : null;
+const authorPerson = (d) => { const a = authorOf(d); return a ? { '@type': 'Person', name: a.name, ...(a.github ? { url: a.github, sameAs: [a.github] } : {}) } : person; };
+const authorAvatar = (a, size) => `<img class="avatar" src="${a.photo}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
 const levelChip = (lvl, lang) => levels[lvl] ? `<span class="lvl ${levels[lvl].cls}">${levels[lvl][lang]}</span>` : '';
 
 // ---------- obsah ----------
@@ -92,6 +97,7 @@ for (const lang of site.langs) {
       // also: ďalšie sekcie, kde sa článok zobrazí (adresa ostáva v hlavnej sekcii)
       data.also = String(data.also || '').split(',').map((x) => x.trim()).filter(Boolean);
       for (const a of data.also) if (!sec(a)) throw new Error(`${rel}: neznáma sekcia v also "${a}"`);
+      if (data.author && !(site.authors || {})[data.author]) throw new Error(`${rel}: neznámy autor "${data.author}" (doplň do site.authors)`);
     }
     const md = markdown(body, { copyLabel: T[lang].copy, linesLabel: T[lang].lines, avatar: avatar(28), poll: T[lang].poll });
     for (const pl of md.polls) {
@@ -250,7 +256,7 @@ function articleCard(d, lang, opt) {
   const s = sec(d.section);
   return `<a class="card post" href="${d.url}">
 ${cover(d, s, opt)}
-<span class="body"><span class="meta"><span>${esc(s[lang].name)}</span>${levelChip(d.level, lang)}</span>
+<span class="body"><span class="meta"><span>${esc(s[lang].name)}${authorOf(d) ? ` · ${esc(authorOf(d).name)}` : ''}</span>${levelChip(d.level, lang)}</span>
 <span class="title">${esc(d.title)}</span></span></a>`;
 }
 function plannedCard(p, lang) {
@@ -317,7 +323,7 @@ function homePage(lang) {
   const feat = list.slice(0, FEAT);
   const latest = list.slice(FEAT, FEAT + 6).map((d) => articleCard(d, lang, { noVideo: d.video === site.latestVideo?.id }));
   const fill = planned.filter((p) => p.section !== 'start' && !findById(p.id, lang)).slice(0, Math.max(0, 3 - latest.length)).map((p) => plannedCard(p, lang));
-  const proRows = ['energy', 'diy', 'ai', 'home'].map((k) => { const s = sec(k); return row({ href: secUrl(k, lang), title: s[lang].name, sub: s[lang].desc, color: s.color, iconName: s.icon }); });
+  const proRows = ['energy', 'diy', 'home', 'community'].map((k) => { const s = sec(k); return row({ href: secUrl(k, lang), title: s[lang].name, sub: s[lang].desc, color: s.color, iconName: s.icon }); });
   const body = `
 <section class="hero wrap">
 <div class="hero-text">
@@ -367,6 +373,7 @@ function sectionPage(s, lang) {
     const plan = plannedFor(s.key, lang);
     content = (s.key === 'home' ? `<div class="live-top">${liveBand(lang, false)}${yearBand(lang)}</div>` : '') + (list.length ? `<div class="posts">${list.map((d) => articleCard(d, lang)).join('')}</div>` : '') +
       (s.key === 'projects' ? `<div class="list projects">${projectRows(lang)}</div>` : '') +
+      (!list.length && !plan.length && s.key !== 'projects' ? `<p class="empty">${esc(L.emptySection)}</p>` : '') +
       (plan.length ? `<h2 class="ghead">${L.planned}</h2><div class="list">${plan.map((p) => row({ title: p[lang], sub: levels[p.level][lang], color: s.color, iconName: s.icon, badge: L.soon })).join('')}</div>` : '');
   }
   const other = site.langs.find((l) => l !== lang);
@@ -413,12 +420,15 @@ ${vid ? `<a class="sub-vid" href="https://www.youtube.com/watch?v=${vid}" target
   const related = [...others.filter((x) => x.section === d.section), ...others.filter((x) => x.section !== d.section)].slice(0, 3);
   const relatedBox = related.length ? `<section class="related"><h2 class="ghead">${L.related}</h2><div class="posts">${related.map((x) => articleCard(x, d.lang)).join('')}</div></section>` : '';
   const sideSub = `<a class="side-box side-yt" href="${SUB_URL}" target="_blank" rel="noopener"><span class="ico" style="background:#FF0000">${icon('play')}</span><span><b>${L.subSide}</b><span>${L.subSideText}</span></span></a>`;
+  const au = authorOf(d);
+  const aboutBox = au ? `<aside class="author-box">${authorAvatar(au, 64)}<div><span class="cap">${L.aboutAuthor}</span><h2 class="ab-name">${esc(au.name)}</h2><p class="ab-place">${esc(au[d.lang].place)}</p><p>${esc(au[d.lang].bio)}</p>
+<p class="ab-links">${au.github ? `<a href="${au.github}" rel="noopener">GitHub</a>` : ''}${au.email ? `<a href="mailto:${au.email}">${esc(au.email)}</a>` : ''}</p></div></aside>` : '';
   const dateLine = d.updated && d.updated !== d.date ? `${L.updated} ${fmtDate(d.updated, d.lang)}` : fmtDate(d.date, d.lang);
   const body = `<article class="wrap article">
 <header class="art-head">
 <a class="crumb" href="${secUrl(d.section, d.lang)}">${esc(s[d.lang].name)}</a>
 <h1>${esc(d.title)}</h1>
-<div class="byline">${avatar(40)}<span class="who"><b>${site.author}</b><span>${dateLine} · ${L.minRead(d.minutes)}</span></span>
+<div class="byline">${au ? authorAvatar(au, 40) : avatar(40)}<span class="who"><b>${au ? esc(au.name) : site.author}</b><span>${au ? `${esc(au[d.lang].place)} · ` : ''}${dateLine} · ${L.minRead(d.minutes)}</span></span>
 <span class="lvlline">${levelChip(d.level, d.lang)}${sp && idx >= 0 ? ` <span class="part">${L.pathOf(idx + 1, sp.length)}</span>` : ''}</span>
 ${alt ? `<a class="other" href="${alt}" hreflang="${d.lang === 'sk' ? 'en' : 'sk'}">${L.readOther}</a>` : ''}</div>
 </header>
@@ -426,6 +436,7 @@ ${alt ? `<a class="other" href="${alt}" hreflang="${d.lang === 'sk' ? 'en' : 'sk
 <div class="prose">
 ${d.tldr ? `<div class="tldr"><span class="cap">${L.tldr}</span><p>${inline(d.tldr)}</p></div>` : ''}
 ${d.html}
+${aboutBox}
 ${prevNext}
 ${share}
 ${subBox}
@@ -441,7 +452,7 @@ ${relatedBox}
   const image = d.cover || (d.video ? ytThumb(d.video) : null);
   const imgAbs = image ? (image.startsWith('http') ? image : site.url + image) : site.url + '/img/og-default.jpg';
   const graph = [
-    { '@type': 'Article', headline: d.title, description: d.description, image: imgAbs, datePublished: isoDateTime(d.date, d.time), dateModified: d.updated ? isoDateTime(d.updated) : isoDateTime(d.date, d.time), inLanguage: d.lang, author: person, publisher: person, url: pageUrl, mainEntityOfPage: pageUrl, articleSection: s[d.lang].name },
+    { '@type': 'Article', headline: d.title, description: d.description, image: imgAbs, datePublished: isoDateTime(d.date, d.time), dateModified: d.updated ? isoDateTime(d.updated) : isoDateTime(d.date, d.time), inLanguage: d.lang, author: authorPerson(d), publisher: person, url: pageUrl, mainEntityOfPage: pageUrl, articleSection: s[d.lang].name },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.name, item: site.url + L.home },
       { '@type': 'ListItem', position: 2, name: s[d.lang].name, item: site.url + secUrl(d.section, d.lang) },

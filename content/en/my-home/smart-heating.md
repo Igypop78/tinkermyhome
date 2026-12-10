@@ -60,6 +60,8 @@ Why not simply replace the original thermostat? It often does other jobs too –
 The thermostat input on a boiler is usually a **volt-free contact** – the relay only closes it and must never put 230 V into it. Use a relay with a dry contact (e.g. a Shelly 1 or a relay module on an ESP) and if you're not sure, let a service technician do it. Keep the warranty in mind when you touch the boiler.
 :::
 
+If your boiler speaks **OpenTherm**, you can go further – control the water temperature (weather compensation) and monitor the burner. How reader Peter does it with a Baxi boiler is in [OpenTherm and Home Assistant](/en/from-your-homes/opentherm-baxi-boiler-home-assistant/).
+
 ### Controlling radiators in the rooms
 
 Two options:

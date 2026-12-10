@@ -60,6 +60,8 @@ Prečo pôvodný termostat jednoducho nevymeniť? Často slúži aj na iné veci
 Vstup pre termostat na kotle je zvyčajne **bezpotenciálový kontakt** – relé ho len spína, nesmie doň pustiť 230 V. Použi relé so suchým kontaktom (napr. Shelly 1 alebo relé modul na ESP) a ak si nie si istý, nechaj to urobiť servisného technika. Pri zásahoch do kotla mysli aj na záruku.
 :::
 
+Ak tvoj kotol pozná **OpenTherm**, dá sa ísť ďalej – riadiť aj teplotu vody (ekvitermiku) a sledovať horák. Ako to má čitateľ Peter s kotlom Baxi, je v článku [OpenTherm a Home Assistant](/z-vasich-domov/opentherm-kotol-baxi-home-assistant/).
+
 ### Ovládanie radiátorov v izbách
 
 Dve možnosti:

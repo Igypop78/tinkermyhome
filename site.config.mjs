@@ -22,6 +22,15 @@ export const site = {
   cfAnalyticsToken: '',
   // Google Search Console – overenie cez meta značku (ak neoveruješ cez DNS v Cloudflare).
   googleVerification: '',
+  // Autori článkov od čitateľov (sekcia Z vašich domov) – front matter `author: <kľúč>`. Bez `author` je autor Igy.
+  authors: {
+    'peter-glemba': {
+      name: 'Peter Glemba', photo: '/img/autori/peter-glemba.jpg',
+      github: 'https://github.com/senux1988', email: 'peter@glemba.com',
+      sk: { place: 'západné Slovensko', bio: 'Konzultant v oblasti informačnej a kybernetickej bezpečnosti s dlhoročnou praxou. Automatizácii domácnosti sa venuje od roku 2015, keď sa mu do rúk dostali prvé zariadenia Sonoff a Aqara. Dnes sa zameriava na Home Assistant, vlastné IoT zariadenia, elektroniku, automatizáciu kúrenia a energetický manažment – s dôrazom na bezpečnosť, spoľahlivosť, lokálnu autonómiu a nezávislosť od cloudu.' },
+      en: { place: 'western Slovakia', bio: 'Information and cyber security consultant with many years of practice. He has been automating his home since 2015, when his first Sonoff and Aqara devices arrived. Today he focuses on Home Assistant, his own IoT devices, electronics, heating automation and energy management – with an emphasis on security, reliability, local autonomy and independence from the cloud.' },
+    },
+  },
   defaultLang: 'sk',
   langs: ['sk', 'en'],
   year: 2026,
@@ -41,9 +50,9 @@ export const sections = [
   { key: 'diy', color: '#30B0C7', icon: 'chip',
     sk: { slug: 'diy', name: 'DIY & ESP32', desc: 'Vlastné senzory a ovládanie za pár eur.' },
     en: { slug: 'diy', name: 'DIY & ESP32', desc: 'Your own sensors and controls for a few euros.' } },
-  { key: 'ai', color: '#AF52DE', icon: 'spark',
-    sk: { slug: 'ai', name: 'AI', desc: 'Čo AI doma naozaj zvládne a čo je len hype.' },
-    en: { slug: 'ai', name: 'AI', desc: 'What AI can really do at home and what is hype.' } },
+  { key: 'community', color: '#AF52DE', icon: 'users',
+    sk: { slug: 'z-vasich-domov', name: 'Z vašich domov', desc: 'Riešenia čitateľov – ich domy, ich čísla, aj ich chyby.' },
+    en: { slug: 'from-your-homes', name: 'From your homes', desc: 'Readers’ setups – their homes, their numbers, their mistakes too.' } },
   { key: 'reviews', color: '#FF3B30', icon: 'star',
     sk: { slug: 'recenzie', name: 'Recenzie', desc: 'Zariadenia, ktoré som kúpil a používam.' },
     en: { slug: 'reviews', name: 'Reviews', desc: 'Devices I bought and actually use.' } },
@@ -96,7 +105,7 @@ export const planned = [
   { id: 'esp32', section: 'diy', level: 2,
     sk: 'ESP32 – ako na to a moje top use-casy',
     en: 'ESP32 – how to start and my top use cases' },
-  { id: 'ai-ha', section: 'ai', level: 2,
+  { id: 'ai-ha', section: 'home', level: 2,
     sk: 'AI a Home Assistant – čo funguje dnes',
     en: 'AI and Home Assistant – what works today' },
   { id: 'reviews', section: 'reviews', level: 1,
@@ -169,7 +178,7 @@ export const t = {
     subTitle: 'Páčil sa ti článok?', subText: 'Na YouTube ukazujem to isté naživo – z nášho domu, s reálnymi číslami. Odober si kanál, nech ti neujde ďalšie video.',
     subBtn: 'Odoberať na YouTube', subSide: 'Videá z nášho domu', subSideText: 'Smart dom a FVE naživo na YouTube.',
     watchAlso: 'Pozri si aj video', related: 'Mohlo by ťa zaujímať', rss2: 'Nové články cez RSS',
-    share: 'Zdieľať', shareText: 'Pomôže to, ak článok pošleš niekomu, komu sa zíde:', copyLink: 'Kopírovať odkaz', linkCopied: 'Odkaz skopírovaný',
+    aboutAuthor: 'O autorovi', guest: 'Z vašich domov', emptySection: 'Prvý článok tu čoskoro pribudne. Máš doma niečo, čo by si chcel ukázať? Napíš na ahoj@tinkermyhome.com.', share: 'Zdieľať', shareText: 'Pomôže to, ak článok pošleš niekomu, komu sa zíde:', copyLink: 'Kopírovať odkaz', linkCopied: 'Odkaz skopírovaný',
   },
   en: {
     htmlLang: 'en', locale: 'en_US', home: '/en/', menu: 'Main menu', theme: 'Switch light and dark theme', language: 'Language',
@@ -199,6 +208,6 @@ export const t = {
     subTitle: 'Enjoyed the article?', subText: 'On YouTube I show the same things live from our house, with real numbers (videos in Slovak for now). Subscribe so you don’t miss the next one.',
     subBtn: 'Subscribe on YouTube', subSide: 'Videos from our house', subSideText: 'Smart home and solar, live on YouTube.',
     watchAlso: 'Watch the video', related: 'You might also like', rss2: 'New articles via RSS',
-    share: 'Share', shareText: 'It really helps if you send this to someone who could use it:', copyLink: 'Copy link', linkCopied: 'Link copied',
+    aboutAuthor: 'About the author', guest: 'From your homes', emptySection: 'The first article is coming soon. Got something at home worth showing? Write to ahoj@tinkermyhome.com.', share: 'Share', shareText: 'It really helps if you send this to someone who could use it:', copyLink: 'Copy link', linkCopied: 'Link copied',
   },
 };

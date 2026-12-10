@@ -31,8 +31,19 @@ Smart dom sa väčšinou ukazuje ako z katalógu: všetko svieti, všetko funguj
 - **Začni tu** – Home Assistant od nuly, pre úplných nováčikov.
 - **Energia & FVE** – fotovoltika, batéria a spotové ceny s reálnymi číslami.
 - **Môj dom** – prehliadka toho, čo máme a ako to funguje.
-- **DIY & ESP32, AI, recenzie** – pre tých, čo chcú ísť ďalej.
+- **DIY & ESP32, recenzie** – pre tých, čo chcú ísť ďalej.
+- **Z vašich domov** – riešenia čitateľov z ich domov, pod ich menom.
 - **Projekty** – moje open-source integrácie a karty pre Home Assistant, zadarmo.
+
+## Z vašich domov – články čitateľov
+
+V sekcii [Z vašich domov](/z-vasich-domov/) ukazujeme riešenia, ktoré nám poslali čitatelia. Platí pre ne:
+
+- **Len so súhlasom autora.** Článok vychádza pod menom autora a s kontaktom, ktorý chce zverejniť. Jeho pripomienky zapracujeme kedykoľvek, aj po zverejnení.
+- **Každý článok schvaľujem ja.** Text upravím do štýlu webu, ale obsah, čísla aj skúsenosti sú autorove.
+- **Rovnaké pravidlá ako u nás.** Reálne čísla, aj chyby, žiadne adresy, ŠPZ, heslá ani IP adresy.
+- **Nič platené.** Za článok neplatíme my autorovi ani autor nám a sekcia nie je na reklamu.
+- **Igyho poznámka.** Pod článkom pridám krátko, ako to mám ja, aby si mal porovnanie.
 
 ## Videá
 
