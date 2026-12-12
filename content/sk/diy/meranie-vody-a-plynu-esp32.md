@@ -17,6 +17,8 @@ V [ankete pri článku o ESP32](/diy/esp32-moje-projekty/) ste rozhodli jasne: a
 
 Prečo to vôbec merať, som rozpísal v článku [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/). Tu bude čisto prax: súčiastky, zapojenie, kód a hlavne **ako snímač pripevniť**, lebo to je tá zradná časť. Pri plyne ukážem **dva spôsoby** – dverový senzor aj ESP32.
 
+::youtube msNhY-vlKdo Meranie vody vo videu – indukčný snímač na vodomere, dióda alebo konvertor, Energy panel a 3 upozornenia na únik vody.
+
 ::youtube qc07NaX_nG4 Meranie plynu vo videu – dverový Zigbee senzor aj ESP32 krok za krokom, výkon kotla v kW a plyn v Energy paneli.
 
 :::me Ako to mám ja

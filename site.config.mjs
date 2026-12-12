@@ -8,7 +8,7 @@ export const site = {
   github: 'https://github.com/Igypop78',
   youtube: 'https://www.youtube.com/@TinkerMyHome',
   // najnovšie video na úvode (sekcia Videá)
-  latestVideo: { id: 'qc07NaX_nG4', sk: 'Plynomer v Home Assistante za pár eur: 2 spôsoby, ako na to', en: 'Gas meter in Home Assistant for a few euros: 2 ways to do it', len: '11:31' },
+  latestVideo: { id: 'msNhY-vlKdo', sk: 'Voda v Home Assistante: vodomer cez ESP32 za pár eur', en: 'Water Meter in Home Assistant: Catch Leaks with ESP32', len: '7:16' },
   // údaje o videách pre Google (VideoObject). date = deň zverejnenia na YouTube; bez neho sa použije dátum článku.
   videos: {
     'BzZWU2o-ohQ': { date: '2026-11-10', len: '8:45' },
@@ -16,6 +16,7 @@ export const site = {
     'NszpFk6uB3c': { date: '2026-11-28', len: '6:30' },
     'oyJhguYZ1jA': { date: '2026-12-01', len: '10:36' },
     'qc07NaX_nG4': { date: '2026-12-09', len: '11:31' },
+    'msNhY-vlKdo': { date: '2026-12-12', len: '7:16' },
   },
   // Cloudflare Web Analytics (bez cookies): token z Cloudflare → Analytics & Logs → Web Analytics → Add a site.
   // Prázdne = skript sa nevkladá (dá sa zapnúť aj automaticky v Cloudflare bez zmeny kódu).

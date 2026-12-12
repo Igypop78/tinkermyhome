@@ -17,6 +17,8 @@ In the [poll under the ESP32 article](/en/diy/esp32-my-projects/) you were clear
 
 Why measure it at all is covered in [Where to start a smart home? Metering electricity, water and gas](/en/energy/start-with-energy-metering/). This one is pure practice: parts, wiring, code and above all **how to mount the sensor**, because that is the tricky part. For gas I show **two ways** – a door sensor and an ESP32.
 
+::youtube msNhY-vlKdo Water metering on video (in Slovak) – an inductive sensor on the water meter, a diode or converter, the Energy dashboard and 3 water leak alerts.
+
 ::youtube qc07NaX_nG4 Gas metering on video (in Slovak) – a Zigbee door sensor and an ESP32 step by step, boiler power in kW and gas in the Energy dashboard.
 
 :::me How I do it
