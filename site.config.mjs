@@ -8,7 +8,7 @@ export const site = {
   github: 'https://github.com/Igypop78',
   youtube: 'https://www.youtube.com/@TinkerMyHome',
   // najnovšie video na úvode (sekcia Videá)
-  latestVideo: { id: 'msNhY-vlKdo', sk: 'Voda v Home Assistante: vodomer cez ESP32 za pár eur', en: 'Water Meter in Home Assistant: Catch Leaks with ESP32', len: '7:16' },
+  latestVideo: { id: 'msNhY-vlKdo', sk: 'Voda v Home Assistante: návod na vodomer cez ESP32 za pár eur', en: 'Water Meter in Home Assistant: Catch Leaks with ESP32', len: '7:16' },
   // údaje o videách pre Google (VideoObject). date = deň zverejnenia na YouTube; bez neho sa použije dátum článku.
   videos: {
     'BzZWU2o-ohQ': { date: '2026-11-10', len: '8:45' },
