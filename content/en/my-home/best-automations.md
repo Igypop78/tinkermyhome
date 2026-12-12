@@ -32,7 +32,7 @@ Presence is the foundation other automations build on – like the gate in point
 This is the category that has paid off the most.
 
 - **Open fridge or freezer.** There are sensors on the doors – when one is left open, an alert comes. **More than once it saved our food.**
-- **Water running for too long.** I meter water continuously, so I can see the current flow. When water runs suspiciously long, a message comes – for example with a stuck toilet flush that could let through up to 10,000 litres a day. More in [Start with energy metering](/en/energy/start-with-energy-metering/).
+- **Water running for too long.** I meter water continuously, so I can see the current flow. When water runs suspiciously long, a message comes – for example with a stuck toilet flush that could let through up to 10,000 litres a day. More in [Start with energy metering](/en/energy/start-with-energy-metering/); ready-to-copy automations are in the [water and gas metering](/en/diy/water-and-gas-metering-esp32/#water-leak-alerts) guide.
 - **Water on the floor.** There are flood sensors in the kitchen and the bathrooms.
 
 ## 3. Heating that actually works

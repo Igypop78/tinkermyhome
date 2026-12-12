@@ -7,10 +7,10 @@ section: diy
 also: energy
 level: 2
 date: 2026-11-25
-updated: 2026-12-10
+updated: 2026-12-12
 time: '21:00'
 slug: water-and-gas-metering-esp32
-tldr: 'I read the water meter with an **inductive sensor** (every turn of the wheel with a metal plate = 1 litre) and the gas meter with a **reed sensor** (magnet on the last wheel = 0.01 m³). You can get gas into Home Assistant **two ways**: an ordinary **Zigbee door sensor** (no cables, Home Assistant counts) or an **ESP32** (on a cable, counts on its own). Multiply cubic metres by one number from your bill and you get **kWh, boiler power in kW and the cost in euros** in the Energy dashboard. You don’t touch the meter and the parts cost **a few euros**.'
+tldr: 'I read the water meter with an **inductive sensor** (every turn of the wheel with a metal plate = 1 litre) and the gas meter with a **reed sensor** (magnet on the last wheel = 0.01 m³). You can get gas into Home Assistant **two ways**: an ordinary **Zigbee door sensor** (no cables, Home Assistant counts) or an **ESP32** (on a cable, counts on its own). Multiply cubic metres by one number from your bill and you get **kWh, boiler power in kW and the cost in euros** in the Energy dashboard. You don’t touch the meter and the parts cost **a few euros**. Plus **3 water leak alerts** – including a slow, hidden one.'
 ---
 
 In the [poll under the ESP32 article](/en/diy/esp32-my-projects/) you were clear: the first guide should be **water and gas metering**. I get it – it is one of the projects with the best value for money. For a few euros you get readings from the utility meters in Home Assistant, live water flow and the power your boiler is burning right now.
@@ -39,7 +39,7 @@ So you just count turns. For gas, **100 turns are 1 m³**, and one number from y
 - **ESP32** – in the video I use a small **ESP32-C6 Zero** board, and the gas-only code is for it. The water and gas code is for the classic **ESP32 DevKit (NodeMCU)** board I started on. More about ESP32 variants in the [ESP32 article](/en/diy/esp32-my-projects/#which-esp-to-buy).
 - A **reed module** – a magnetic field sensor (for gas).
 - An **inductive proximity sensor** that already works from **5 V** (for water).
-- A **5 V / 3.3 V logic level converter** (for water).
+- A **Schottky diode** (e.g. 1N5819) **or a 5 V / 3.3 V logic level converter** (for water) – [which one](#diode-or-logic-level-converter).
 - A **5 V USB supply** for the ESP, cables and jumper wires, a soldering iron.
 - **Patience.** I mean it – the wiring takes an hour, finding the right sensor position can take days.
 
@@ -245,19 +245,42 @@ Every switch = one turn of the wheel = **1 litre** for me.
 
 Before you solder anything, test it: connect the sensor to **5 V** and hold a metal object (a key, a screwdriver) to it. **The LED on the sensor should light up.** If it does, the sensor is fine.
 
-### Why a logic level converter
+### Diode or logic level converter
 
-You can power the ESP32 from 5 V, but its **inputs (GPIO) only take 3.3 V**. The signal from the sensor is 5 V, so it needs a “reducer” in between – a **5 V / 3.3 V logic level converter**. This takes a bit of soldering, but it’s doable.
+You can power the ESP32 from 5 V, but its **inputs (GPIO) only take 3.3 V**. The signal from the sensor is 5 V, so it needs protection in between. One of two things will do:
+
+- **A diode** – the simplest, one part for a few cents. It also handles a 12 V sensor.
+- **A 5 V / 3.3 V logic level converter** – more wiring, but safe. Most ordinary converters **can’t handle 12 V**, though.
+
+#### Wiring with a diode
+
+The diode works with an **NPN** output sensor (it’s on the label, e.g. “NPN NO”) – near metal it connects the signal to ground. The diode only lets the signal through one way: when the sensor switches, it pulls the ESP pin down to zero, and its 5 V (or 12 V) never reaches the ESP. When it doesn’t switch, the ESP’s internal pull-up resistor holds the pin at 3.3 V – it’s already on in the code below (`pullup: true`).
+
+- **Sensor:** plus to 5 V, minus to GND, signal (black) to the diode’s **cathode** – the side with the stripe.
+- The diode’s **anode** to the ESP pin of your choice – **GPIO27** in my code.
+- With a **12 V** sensor, power it from a separate supply and **connect the supply’s minus to the ESP’s GND**.
+
+Use a **Schottky diode** (e.g. 1N5819 or BAT43). Its voltage drop is small, so the ESP reliably reads a zero. With an ordinary diode (1N4148) the “zero” on the pin can already be too high.
+
+:::info PNP output sensor
+A **PNP** sensor puts the supply voltage on the signal wire near metal. A diode won’t help there – use a logic level converter.
+:::
+
+#### Wiring with a logic level converter
+
+The converter works with both sensor types. This takes a bit of soldering, but it’s doable.
 
 ![5 V / 3.3 V logic level converter – HV side for 5 V, LV side for 3.3 V, two channels](/img/clanky/voda-plyn-konvertor.jpg)
 
 The **HV** side is the 5 V world (sensor), the **LV** side the 3.3 V world (ESP). Connect the sensor signal to a channel input on the HV side and go from the output of **the same channel** on the LV side to the ESP pin. On the board in the photo that is the **RXI → RXO** direction (the green and blue arrows go from 5 V to 3.3 V).
 
-:::warn Without a converter you risk the ESP
-For a while it ran without the converter and it worked. But 5 V on an ESP input is out of spec and you can **fry the ESP**. The converter costs a few cents – don’t skip it.
+:::warn Without protection you risk the ESP
+For a while it ran without the converter and it worked. But 5 V on an ESP input is out of spec and you can **fry the ESP**. A diode or a converter costs a few cents – don’t skip it.
 :::
 
-### Wiring
+### Wiring with the converter
+
+The diagram below uses the logic level converter. With a diode the wiring is the same, just with the diode instead of the converter – [see above](#wiring-with-a-diode).
 
 ![Wiring: inductive sensor (brown +5 V, blue GND, black signal) through the logic level converter to GPIO27 of the ESP32; reed module (+ 3.3 V, G, D0) directly to GPIO14](/img/clanky/voda-plyn-zapojenie-en.svg)
 
@@ -288,7 +311,7 @@ Whether you use a **3D print** or a **metal bracket** is up to you. What matters
 This tuning took me a while, so give it time. One millimetre makes a difference.
 
 :::tip Sensor doesn’t pick up the signal?
-Inductive sensors have a shorter range at 5 V than at higher voltage. If you can’t “catch” the metal through the glass, **a higher supply (e.g. 12 V)** may help. But then the sensor needs its **own power supply** and a **logic level converter that can handle 12 V** – an ordinary 5 V / 3.3 V converter won’t do.
+Inductive sensors have a shorter range at 5 V than at higher voltage. If you can’t “catch” the metal through the glass, **a higher supply (e.g. 12 V)** may help. But then the sensor needs its **own power supply** and a **diode** instead of the usual converter – most 5 V / 3.3 V logic level converters **can’t handle 12 V**. The wiring is [above](#wiring-with-a-diode).
 :::
 
 ## ESPHome code
@@ -442,7 +465,7 @@ substitutions:
   name: esp-water-gas
   friendly_name: Water and gas
   # Pins – change to wherever you wired the sensors
-  water_pin: GPIO27       # water meter (logic level converter output)
+  water_pin: GPIO27       # water meter (diode or converter output)
   gas_pin: GPIO14         # gas meter (reed module D0)
   # How many m³ one pulse is
   water_pulse: "0.001"    # 1 turn = 1 litre
@@ -584,6 +607,13 @@ binary_sensor:
     on_press:
       - lambda: id(water_pulses) += 1;
 
+  # Water running – stays on for 2 more minutes after the last litre (for leak alerts)
+  - platform: template
+    name: Water running
+    lambda: return id(water_flow_lpm) > 0;
+    filters:
+      - delayed_off: 2min
+
   - platform: gpio
     name: Gas pulse
     pin:
@@ -719,6 +749,7 @@ After uploading the new code the **old reading doesn’t carry over**. Usage sta
 - **Water moved from GPIO5 to GPIO27** – GPIO5 affects how the ESP boots.
 - **The counters are visible in HA** – before they were hidden (`internal: true`) and you couldn’t set the starting reading to match the meter.
 - **Gas flow in m³/h** and water flow in **L/min** – units Home Assistant knows.
+- **Water running sensor** (since 12 Dec 2026) – for the [water leak alerts](#water-leak-alerts).
 :::
 
 ## First test
@@ -739,6 +770,7 @@ In Home Assistant you’ll see these sensors:
 |---|---|
 | **Water usage** | total reading in m³ |
 | **Water flow** | current flow in L/min (calculated every 15 s) |
+| **Water running** | on while water runs (and 2 min after the last litre) – for alerts |
 | **Gas usage** | total reading in m³ |
 | **Gas energy** | total in kWh |
 | **Gas flow** | current flow in m³/h |
@@ -755,6 +787,158 @@ The Energy dashboard then gives you daily, weekly and monthly usage – straight
 ![Water summary for October 2026 in the Energy dashboard: 17.81 m³ for €58.32](/img/clanky/voda-plyn-ha-naklady-oktober.png)
 
 In October that was **17.81 m³ of water for €58.32** at our house. You can also clearly see days when something extra happened – almost 1.6 m³ on 13 October. Gas is high in winter for heating and hot water and almost zero in summer. **A winter day costs me roughly €3 to €4**, in summer it’s almost zero because solar heats the water. From 1 Jan to 6 Dec 2026 it was **7,343 kWh for €524.29**. With a well-placed sensor the readings match the gas meter and the bill to **99 %**.
+
+## Water leak alerts
+
+The usage chart is nice, but the real value of water metering is in the **alerts**. They save you from a flooded flat or a wet wall. I have three:
+
+1. **Water running for 30 minutes non-stop** – exactly what caught our stuck toilet flush. On a normal day we use around 500 litres; that day almost 1,600.
+2. **Slow leak** – in 24 hours there isn’t a single hour without water running.
+3. **Nobody’s home, but water is running.**
+
+You add all three the same way: **Settings → Automations & scenes → Create automation**, top right **⋮ → Edit in YAML**. Change the entity names to yours. `binary_sensor.water_and_gas_water_running` and `sensor.water_and_gas_water_flow` are the **Water running** and **Water flow** sensors from the water + gas code above, and replace `notify.notify` with your own service, e.g. `notify.mobile_app_your_phone`.
+
+### The “Water running” sensor from the ESP
+
+Flow is calculated every 15 seconds. When water runs slowly, it alternates between 0 and 4 L/min – and the automation would start counting from scratch at every zero. That’s why the water + gas code has a **Water running** sensor: it turns on with the first litre and only turns off **2 minutes** after the last one. You don’t need to add anything to `configuration.yaml` – just upload the current code to the ESP. In Home Assistant it’s `binary_sensor.water_and_gas_water_running`, handy on a dashboard too.
+
+### 1. Water running for 30 minutes
+
+```yaml water-30-minutes.yaml
+alias: Water running for 30 minutes
+description: Alerts when water has been running for half an hour non-stop (stuck toilet flush, open tap).
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.water_and_gas_water_running
+    to: "on"
+    for:
+      minutes: 30
+actions:
+  - action: notify.notify
+    data:
+      title: 💧 Water has been running for 30 minutes
+      message: >-
+        Current flow: {{ states('sensor.water_and_gas_water_flow') }} L/min.
+        Check the toilet and the taps.
+mode: single
+```
+
+:::tip False alarm during a long shower
+We once got an alert because someone took a long shower. Set the time limit to suit you – just change `minutes: 30` to, say, 60. But better one false alarm than thousands of litres down the drain.
+:::
+
+### 2. Slow water leak
+
+A dripping toilet barely shows in the chart. But a normal household has at least **one hour a day when no water flows at all** – usually at night. If no such hour comes in a full 24 hours, you probably have a leak somewhere.
+
+This needs one helper: **Settings → Devices & services → Helpers → Create helper → Date and/or time**, name **Last hour without water**, type **date and time**. Entity: `input_datetime.last_hour_without_water`. Set it to the current date and time right after creating it.
+
+The automation writes the time into it while it’s quiet: as soon as water hasn’t run for an hour, and then every 10 minutes **for as long as the quiet lasts**. If no water runs for 3 days (say you’re on holiday), the time keeps moving forward the whole time, so there’s no false alarm. The alert only comes when 24 hours pass since the last quiet hour:
+
+```yaml water-slow-leak.yaml
+alias: Slow water leak
+description: Alerts when there hasn't been a single hour without water use in 24 hours.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.water_and_gas_water_running
+    to: "off"
+    for:
+      hours: 1
+    id: quiet
+  - trigger: time_pattern
+    minutes: /10
+    id: quiet
+  - trigger: template
+    value_template: >-
+      {{ now().timestamp()
+         - state_attr('input_datetime.last_hour_without_water', 'timestamp') | float(now().timestamp())
+         > 24 * 3600 }}
+    id: leak
+actions:
+  - choose:
+      # Quiet for at least an hour (even if it lasts days) – move the last-quiet-hour time forward
+      - conditions:
+          - condition: trigger
+            id: quiet
+          - condition: state
+            entity_id: binary_sensor.water_and_gas_water_running
+            state: "off"
+            for:
+              hours: 1
+        sequence:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.last_hour_without_water
+            data:
+              timestamp: "{{ now().timestamp() }}"
+      # 24 hours without a single quiet hour
+      - conditions:
+          - condition: trigger
+            id: leak
+          - condition: state
+            entity_id: binary_sensor.water_and_gas_water_running
+            state: "on"
+        sequence:
+          - action: notify.notify
+            data:
+              title: 💧 Possible water leak
+              message: >-
+                In the last 24 hours there wasn't a single hour without water use.
+                Check the toilet, the taps and the water meter.
+mode: queued
+```
+
+The `state: "on"` condition on the alert also stops a report when the ESP is off (the sensor is then unavailable, not “running”).
+
+You see it best when you’re away for a while, like on holiday. Then the water meter shouldn’t move by a single litre.
+
+### 3. Nobody’s home, but water is running
+
+If the washing machine, dishwasher and watering are all off and nobody’s home, running water means trouble. The automation takes presence from the **Home** zone (`zone.home` shows how many people are home). Change the washer, dishwasher and watering entities to yours – if you don’t have one, delete the line.
+
+```yaml water-nobody-home.yaml
+alias: Water running and nobody home
+description: Alerts when nobody is home and water is running anyway.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.water_and_gas_water_running
+    to: "on"
+    for:
+      minutes: 2
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for:
+      minutes: 10
+conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    below: 1
+  - condition: state
+    entity_id: binary_sensor.water_and_gas_water_running
+    state: "on"
+  - condition: state
+    entity_id:
+      - binary_sensor.washer_running
+      - binary_sensor.dishwasher_running
+      - switch.watering
+    state: "off"
+actions:
+  - action: notify.notify
+    data:
+      title: 💧 Water running and nobody home
+      message: >-
+        Flow: {{ states('sensor.water_and_gas_water_flow') }} L/min.
+  # If your main water valve is controlled from HA, you can close it right here:
+  # - action: valve.close_valve
+  #   target:
+  #     entity_id: valve.main_water_valve
+mode: single
+```
+
+:::me How I have it
+I don’t have a main water valve controlled from Home Assistant – there’s nowhere to fit one without breaking walls. The notification is enough for me.
+:::
 
 ## Which method to choose
 
@@ -791,7 +975,7 @@ This is my reading of the rules and rulings, not legal advice.
 ## Things to watch out for
 
 - **Don’t tamper with the meter.** The sensor only rests on the outside, the holder grips around. Never put a magnet near the gas meter.
-- **Never 5 V straight into an ESP pin.** Water always goes through the logic level converter.
+- **Never 5 V straight into an ESP pin.** Water always goes through a diode or a logic level converter.
 - **Compare HA with the meter for a few days.** If the numbers drift apart, the sensor misses some turns (or catches them twice) – move the tube by a millimetre or two, or change its orientation.
 - **Power cuts.** The reading is saved to the ESP’s memory (by default ESPHome does this once a minute), so after a power cut you lose at most the pulses from the last minute. And while the ESP isn’t running, pulses aren’t counted at all.
 - **Low gas usage.** Power is calculated from the time between pulses and drops to 0 after 3 minutes without a pulse. At 0.01 m³ per pulse this means usage below roughly 2 kW shows as 0 – but the consumption is still counted correctly.
@@ -799,6 +983,6 @@ This is my reading of the rules and rulings, not legal advice.
 
 ## Result
 
-It takes some fiddling – mainly with the sensor position. But for **a few euros** you get **reliable metering** straight from the utility meters, live water flow (ideal for spotting a leak), the boiler’s power in kW and gas usage in euros. It has been working like this for me for several years.
+It takes some fiddling – mainly with the sensor position. But for **a few euros** you get **reliable metering** straight from the utility meters, live water flow, [water leak alerts](#water-leak-alerts), the boiler’s power in kW and gas usage in euros. It has been working like this for me for several years.
 
 If you get stuck or have a different type of water or gas meter, [write to me](/en/about/) – happy to help. And if you want to know what to do with the numbers next, see [Where to start a smart home? Metering electricity, water and gas](/en/energy/start-with-energy-metering/). How I show the boiler’s power on the wall in our living room is in the [wall dashboard](/en/my-home/wall-dashboard/) article.

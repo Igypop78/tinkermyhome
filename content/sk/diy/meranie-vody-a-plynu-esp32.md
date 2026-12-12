@@ -7,10 +7,10 @@ section: diy
 also: energy
 level: 2
 date: 2026-11-25
-updated: 2026-12-10
+updated: 2026-12-12
 time: '21:00'
 slug: meranie-vody-a-plynu-esp32
-tldr: 'Vodomer snímam **indukčným snímačom** (každá otáčka kolieska s kovom = 1 liter), plynomer **reed snímačom** (magnet na poslednom koliesku = 0,01 m³). Plyn dostaneš do Home Assistanta **dvoma spôsobmi**: obyčajným **dverovým Zigbee senzorom** (bez káblov, počíta Home Assistant), alebo cez **ESP32** (na kábli, počíta samo). Kubíky vynásobíš číslom z faktúry a máš **kWh, výkon kotla v kW aj cenu v eurách** v Energy paneli. Do merača nezasahuješ a súčiastky stoja **pár eur**.'
+tldr: 'Vodomer snímam **indukčným snímačom** (každá otáčka kolieska s kovom = 1 liter), plynomer **reed snímačom** (magnet na poslednom koliesku = 0,01 m³). Plyn dostaneš do Home Assistanta **dvoma spôsobmi**: obyčajným **dverovým Zigbee senzorom** (bez káblov, počíta Home Assistant), alebo cez **ESP32** (na kábli, počíta samo). Kubíky vynásobíš číslom z faktúry a máš **kWh, výkon kotla v kW aj cenu v eurách** v Energy paneli. K tomu **3 upozornenia na únik vody** – aj na pomalý, skrytý. Do merača nezasahuješ a súčiastky stoja **pár eur**.'
 ---
 
 V [ankete pri článku o ESP32](/diy/esp32-moje-projekty/) ste rozhodli jasne: ako prvý návod chcete **meranie vody a plynu**. Rozumiem – je to jeden z projektov s najlepším pomerom ceny a úžitku. Za pár eur máš v Home Assistante spotrebu z fakturačných meračov, prietok vody v reálnom čase a výkon, ktorým práve horí kotol.
@@ -39,7 +39,7 @@ Stačí teda počítať otáčky. Pri plyne je **100 otáčok 1 m³** a kubíky 
 - **ESP32** – vo videu mám malú dosku **ESP32-C6 Zero**, kód „len plyn“ je pre ňu. Kód pre vodu aj plyn je pre klasickú dosku **ESP32 DevKit (NodeMCU)**, na ktorej som začínal. Viac o variantoch ESP32 nájdeš v [článku o ESP32](/diy/esp32-moje-projekty/#ktore-esp-si-kupit).
 - **Reed modul** – snímač magnetického poľa (na plyn).
 - **Indukčný snímač polohy**, ktorý pracuje už od **5 V** (na vodu).
-- **Logický konvertor 5 V / 3,3 V** (na vodu).
+- **Schottkyho dióda** (napr. 1N5819) **alebo logický konvertor 5 V / 3,3 V** (na vodu) – [čo vybrať](#dioda-alebo-logicky-konvertor).
 - **USB zdroj 5 V** pre ESP, káble a kábliky, spájkovačka.
 - **Trpezlivosť.** Myslím to vážne – zapojenie je otázka hodiny, nájsť správnu polohu snímača môže trvať dni.
 
@@ -245,19 +245,42 @@ Každé zopnutie = jedna otáčka kolieska = u mňa **1 liter**.
 
 Než čokoľvek spájkuješ, vyskúšaj ho: pripoj snímač na **5 V** a prilož k nemu kovový predmet (kľúč, skrutkovač). **Kontrolka na snímači by sa mala rozsvietiť.** Ak áno, snímač je v poriadku.
 
-### Prečo logický konvertor
+### Dióda alebo logický konvertor
 
-ESP32 síce môžeš napájať z 5 V, ale jeho **vstupy (GPIO) znesú len 3,3 V**. Signál zo snímača má 5 V, preto medzi ne patrí „redukcia“ – **logický konvertor 5 V / 3,3 V**. Tu si to vyžiada trochu spájkovania, ale dá sa to.
+ESP32 síce môžeš napájať z 5 V, ale jeho **vstupy (GPIO) znesú len 3,3 V**. Signál zo snímača má 5 V, preto medzi ne patrí ochrana. Stačí jedna z dvoch vecí:
+
+- **Dióda** – najjednoduchšie, jedna súčiastka za pár centov. Zvládne aj snímač na 12 V.
+- **Logický konvertor 5 V / 3,3 V** – zložitejšie zapojenie, ale istý. Väčšina bežných konvertorov však **12 V nezvládne**.
+
+#### Zapojenie s diódou
+
+Dióda funguje so snímačom s výstupom **NPN** (býva na štítku, napr. „NPN NO“) – ten pri kove spojí signál so zemou. Dióda pustí signál len jedným smerom: keď snímač spína, stiahne pin ESP k nule, a jeho 5 V (alebo 12 V) sa k ESP nedostane. Keď nespína, drží pin na 3,3 V vnútorný pull-up rezistor ESP – v kóde nižšie je už zapnutý (`pullup: true`).
+
+- **Snímač:** plus na 5 V, mínus na GND, signál (čierny) na **katódu** diódy – strana s prúžkom.
+- **Anóda** diódy na zvolený pin ESP – v mojom kóde **GPIO27**.
+- Pri snímači na **12 V** ho napájaj zo samostatného zdroja a **mínus zdroja spoj s GND ESP**.
+
+Použi **Schottkyho diódu** (napr. 1N5819 alebo BAT43). Má malý úbytok napätia, takže ESP spoľahlivo prečíta nulu. Pri obyčajnej dióde (1N4148) môže byť „nula“ na pine už príliš vysoko.
+
+:::info Snímač s výstupom PNP
+Snímač typu **PNP** pri kove na signál pustí napájacie napätie. Tam dióda nepomôže – použi logický konvertor.
+:::
+
+#### Zapojenie s logickým konvertorom
+
+Konvertor funguje s oboma typmi snímača. Tu si to vyžiada trochu spájkovania, ale dá sa to.
 
 ![Logický konvertor 5 V / 3,3 V – strana HV pre 5 V, strana LV pre 3,3 V, dva kanály](/img/clanky/voda-plyn-konvertor.jpg)
 
 Na strane **HV** je 5 V svet (snímač), na strane **LV** 3,3 V svet (ESP). Signál zo snímača zapojíš na vstup kanála na strane HV a z výstupu **toho istého kanála** na strane LV ideš na pin ESP. Na doske z fotky je to smer **RXI → RXO** (zelená a modrá šípka idú z 5 V do 3,3 V).
 
-:::warn Bez konvertora riskuješ ESP
-Chvíľu mi to bežalo aj bez konvertora a fungovalo to. Lenže 5 V na vstupe ESP je mimo špecifikácie a môžeš si ESP **odpáliť**. Konvertor stojí pár centov – nevynechávaj ho.
+:::warn Bez ochrany riskuješ ESP
+Chvíľu mi to bežalo aj bez konvertora a fungovalo to. Lenže 5 V na vstupe ESP je mimo špecifikácie a môžeš si ESP **odpáliť**. Dióda aj konvertor stoja pár centov – nevynechávaj ich.
 :::
 
-### Zapojenie
+### Zapojenie s konvertorom
+
+Schéma nižšie je s logickým konvertorom. Pri dióde je zapojenie rovnaké, len namiesto konvertora ide dióda – [ako vyššie](#zapojenie-s-diodou).
 
 ![Zapojenie: indukčný snímač (hnedý +5 V, modrý GND, čierny signál) cez logický konvertor na GPIO27 ESP32; reed modul (+ 3,3 V, G, D0) priamo na GPIO14](/img/clanky/voda-plyn-zapojenie-sk.svg)
 
@@ -288,7 +311,7 @@ Vodomer je fakturačné meradlo – nevŕtaj doň, nelep nič dovnútra, neodstr
 Mne toto ladenie chvíľu trvalo, tak tomu daj čas. Posun o milimeter robí rozdiel.
 
 :::tip Snímač nechytá signál?
-Indukčné snímače majú pri 5 V kratší dosah, než pri vyššom napätí. Ak kov cez sklíčko nevieš „chytiť“, môže pomôcť **vyššie napájanie (napr. 12 V)**. Potom však potrebuješ pre snímač **samostatný zdroj** a **logický konvertor, ktorý zvládne 12 V** – bežný 5 V / 3,3 V konvertor nestačí.
+Indukčné snímače majú pri 5 V kratší dosah, než pri vyššom napätí. Ak kov cez sklíčko nevieš „chytiť“, môže pomôcť **vyššie napájanie (napr. 12 V)**. Potom však potrebuješ pre snímač **samostatný zdroj** a namiesto bežného konvertora **diódu** – väčšina logických konvertorov 5 V / 3,3 V **12 V nezvládne**. Zapojenie je [vyššie](#zapojenie-s-diodou).
 :::
 
 ## Kód pre ESPHome
@@ -442,7 +465,7 @@ substitutions:
   name: esp-voda-plyn
   friendly_name: Voda a plyn
   # Piny – zmeň podľa toho, kam si snímače zapojil
-  pin_voda: GPIO27        # vodomer (výstup logického konvertora)
+  pin_voda: GPIO27        # vodomer (dióda alebo výstup konvertora)
   pin_plyn: GPIO14        # plynomer (D0 reed modulu)
   # Koľko m³ je jeden impulz
   impulz_voda: "0.001"    # 1 otáčka = 1 liter
@@ -584,6 +607,13 @@ binary_sensor:
     on_press:
       - lambda: id(impulzy_voda) += 1;
 
+  # Voda tečie – drží „zapnuté“ ešte 2 min po poslednom litri (pre upozornenia na únik)
+  - platform: template
+    name: Voda tečie
+    lambda: return id(prietok_voda_lpm) > 0;
+    filters:
+      - delayed_off: 2min
+
   - platform: gpio
     name: Impulz plyn
     pin:
@@ -719,6 +749,7 @@ Po nahratí nového kódu sa **starý stav neprenesie**. Spotreba bude v HA **ne
 - **Voda z GPIO5 na GPIO27** – GPIO5 ovplyvňuje štart ESP.
 - **Počítadlá sú viditeľné v HA** – predtým boli skryté (`internal: true`) a nedalo sa nastaviť začiatočný stav podľa merača.
 - **Prietok plynu v m³/h** a prietok vody v **L/min** – jednotky, ktoré Home Assistant pozná.
+- **Senzor Voda tečie** (od 12. 12. 2026) – na [upozornenia na únik vody](#upozornenia-na-unik-vody).
 :::
 
 ## Prvý test
@@ -739,6 +770,7 @@ V Home Assistante uvidíš tieto senzory:
 |---|---|
 | **Voda spotreba** | celkový stav v m³ |
 | **Voda prietok** | aktuálny prietok v L/min (počíta sa každých 15 s) |
+| **Voda tečie** | zapnuté, kým voda tečie (aj 2 min po poslednom litri) – na upozornenia |
 | **Plyn spotreba** | celkový stav v m³ |
 | **Plyn energia** | celkový stav v kWh |
 | **Plyn prietok** | aktuálny prietok v m³/h |
@@ -755,6 +787,158 @@ Energy panel ti potom spraví dennú, týždennú aj mesačnú spotrebu – rovn
 ![Súhrn vody za október 2026 v Energy paneli: 17,81 m³ za 58,32 €](/img/clanky/voda-plyn-ha-naklady-oktober.png)
 
 U nás to v októbri bolo **17,81 m³ vody za 58,32 €**. Pekne vidno aj dni, keď sa niečo dialo navyše – 13. októbra skoro 1,6 m³. Pri plyne je to v zime vysoká spotreba na kúrenie a ohrev vody, v lete takmer nula. **Zimný deň ma vyjde zhruba na 3 až 4 €**, v lete je to takmer nula, lebo vodu ohrieva fotovoltika. Od 1. 1. do 6. 12. 2026 to bolo **7 343 kWh za 524,29 €**. Ak je senzor dobre umiestnený, meranie sedí s plynomerom aj s faktúrou na **99 %**.
+
+## Upozornenia na únik vody
+
+Graf spotreby je pekný, ale skutočný úžitok merania vody sú **upozornenia**. Tie ti zachránia vytopený byt alebo mokrú stenu. Mám tri:
+
+1. **Voda tečie 30 minút bez prestávky** – presne toto ma upozornilo na zaseknutý splachovač. Bežný deň máme okolo 500 litrov, v ten deň skoro 1 600.
+2. **Pomalý únik** – za 24 hodín nepríde ani jedna hodina, keď voda netečie.
+3. **Nikto nie je doma, a voda tečie.**
+
+Všetky tri vkladáš rovnako: **Nastavenia → Automatizácie a scény → Vytvoriť automatizáciu**, vpravo hore **⋮ → Upraviť v YAML**. Názvy entít zmeň podľa seba. `binary_sensor.voda_a_plyn_voda_tecie` a `sensor.voda_a_plyn_voda_prietok` sú senzory **Voda tečie** a **Voda prietok** z kódu voda + plyn vyššie a `notify.notify` nahraď svojou službou, napríklad `notify.mobile_app_tvoj_telefon`.
+
+### Senzor „Voda tečie“ z ESP
+
+Prietok sa počíta každých 15 sekúnd. Keď voda tečie pomaly, ukazuje striedavo 0 a 4 L/min – a automatizácia by sa pri každej nule začala počítať odznova. Preto má kód voda + plyn senzor **Voda tečie**: zapne sa s prvým litrom a vypne sa až **2 minúty** po poslednom. Nič nemusíš dopĺňať do `configuration.yaml` – stačí nahrať aktuálny kód do ESP. V Home Assistante je to `binary_sensor.voda_a_plyn_voda_tecie`, hodí sa aj na dashboard.
+
+### 1. Voda tečie 30 minút
+
+```yaml voda-30-minut.yaml
+alias: Voda tečie 30 minút
+description: Upozorní, keď voda tečie pol hodiny bez prestávky (zaseknutý splachovač, otvorený kohútik).
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.voda_a_plyn_voda_tecie
+    to: "on"
+    for:
+      minutes: 30
+actions:
+  - action: notify.notify
+    data:
+      title: 💧 Voda tečie už 30 minút
+      message: >-
+        Prietok práve teraz: {{ states('sensor.voda_a_plyn_voda_prietok') }} L/min.
+        Skontroluj splachovač a kohútiky.
+mode: single
+```
+
+:::tip Falošný poplach pri dlhej sprche
+U nás to raz zapípalo, keď sa niekto dlho sprchoval. Hranicu času si nastav podľa seba – stačí zmeniť `minutes: 30` napríklad na 60. Ale radšej jeden falošný poplach ako tisíce litrov zbytočne v kanáli.
+:::
+
+### 2. Pomalý únik vody
+
+Kvapkajúci záchod v grafe takmer nevidno. Bežná domácnosť má však cez deň aspoň **jednu hodinu, keď voda netečie vôbec** – väčšinou v noci. Keď taká hodina za celých 24 hodín nepríde, niekde ti pravdepodobne uniká voda.
+
+Na to treba jedného pomocníka: **Nastavenia → Zariadenia a služby → Pomocníci → Vytvoriť pomocníka → Dátum a/alebo čas**, názov **Posledná hodina bez vody**, typ **dátum a čas**. Entita: `input_datetime.posledna_hodina_bez_vody`. Hneď po vytvorení mu nastav aktuálny dátum a čas.
+
+Automatizácia si doňho zapisuje čas, keď je ticho: hneď ako voda hodinu netiekla a potom každých 10 minút, **kým ticho trvá**. Ak voda netečie 3 dni (napríklad si na dovolenke), čas sa celý ten čas posúva, takže falošný poplach nepríde. Upozornenie príde, až keď od poslednej hodiny ticha prejde 24 hodín:
+
+```yaml voda-pomaly-unik.yaml
+alias: Pomalý únik vody
+description: Upozorní, keď za 24 hodín nebola ani jedna hodina bez odberu vody.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.voda_a_plyn_voda_tecie
+    to: "off"
+    for:
+      hours: 1
+    id: ticho
+  - trigger: time_pattern
+    minutes: /10
+    id: ticho
+  - trigger: template
+    value_template: >-
+      {{ now().timestamp()
+         - state_attr('input_datetime.posledna_hodina_bez_vody', 'timestamp') | float(now().timestamp())
+         > 24 * 3600 }}
+    id: unik
+actions:
+  - choose:
+      # Ticho aspoň hodinu (aj keď trvá dni) – posuň čas poslednej hodiny bez vody
+      - conditions:
+          - condition: trigger
+            id: ticho
+          - condition: state
+            entity_id: binary_sensor.voda_a_plyn_voda_tecie
+            state: "off"
+            for:
+              hours: 1
+        sequence:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.posledna_hodina_bez_vody
+            data:
+              timestamp: "{{ now().timestamp() }}"
+      # 24 hodín bez jedinej hodiny ticha
+      - conditions:
+          - condition: trigger
+            id: unik
+          - condition: state
+            entity_id: binary_sensor.voda_a_plyn_voda_tecie
+            state: "on"
+        sequence:
+          - action: notify.notify
+            data:
+              title: 💧 Možný únik vody
+              message: >-
+                Za posledných 24 hodín nebola ani jedna hodina bez odberu vody.
+                Skontroluj záchod, kohútiky a vodomer.
+mode: queued
+```
+
+Podmienka `state: "on"` pri upozornení zároveň zabráni hláseniu, keď je ESP vypnuté (senzor je vtedy nedostupný, nie „tečie“).
+
+Najlepšie to vidno, keď si dlhšie preč, napríklad na dovolenke. Vtedy by sa vodomer nemal pohnúť ani o liter.
+
+### 3. Nikto nie je doma, a voda tečie
+
+Ak nebeží práčka, umývačka ani polievanie a doma nikto nie je, tečúca voda znamená problém. Prítomnosť berie automatizácia zo zóny **Domov** (`zone.home` ukazuje, koľko osôb je doma). Entity práčky, umývačky a polievania zmeň na svoje – ak niektorú nemáš, riadok vymaž.
+
+```yaml voda-nikto-doma.yaml
+alias: Voda tečie a nikto nie je doma
+description: Upozorní, keď nikto nie je doma a voda napriek tomu tečie.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.voda_a_plyn_voda_tecie
+    to: "on"
+    for:
+      minutes: 2
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for:
+      minutes: 10
+conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    below: 1
+  - condition: state
+    entity_id: binary_sensor.voda_a_plyn_voda_tecie
+    state: "on"
+  - condition: state
+    entity_id:
+      - binary_sensor.pracka_bezi
+      - binary_sensor.umyvacka_bezi
+      - switch.polievanie
+    state: "off"
+actions:
+  - action: notify.notify
+    data:
+      title: 💧 Voda tečie a nikto nie je doma
+      message: >-
+        Prietok: {{ states('sensor.voda_a_plyn_voda_prietok') }} L/min.
+  # Ak máš hlavný uzáver vody ovládaný z HA, môžeš ho tu rovno zavrieť:
+  # - action: valve.close_valve
+  #   target:
+  #     entity_id: valve.hlavny_uzaver_vody
+mode: single
+```
+
+:::me Ako to mám ja
+Hlavný uzáver vody ovládaný z Home Assistanta nemám – bez búrania ho nemám kam umiestniť. Stačí mi notifikácia.
+:::
 
 ## Ktorý spôsob si vybrať
 
@@ -791,7 +975,7 @@ Toto je môj výklad predpisov a rozsudkov, nie právna rada.
 ## Na čo si dať pozor
 
 - **Nezasahuj do merača.** Snímač len prilieha zvonka, držiak drží okolo. K plynomeru nikdy neprikladaj magnet.
-- **5 V nikdy priamo na pin ESP.** Vodu vždy cez logický konvertor.
+- **5 V nikdy priamo na pin ESP.** Vodu vždy cez diódu alebo logický konvertor.
 - **Pár dní porovnávaj HA s meračom.** Ak sa čísla rozchádzajú, snímač niektoré otáčky nezachytí (alebo zachytí dvakrát) – posuň trubičku o milimeter alebo dva, prípadne zmeň jej orientáciu.
 - **Výpadok prúdu.** Stav sa ukladá do pamäte ESP (ESPHome predvolene raz za minútu), takže po výpadku môžeš prísť najviac o impulzy z poslednej minúty. A kým ESP nebeží, impulzy sa nepočítajú vôbec.
 - **Malý odber plynu.** Výkon sa počíta z času medzi impulzmi a po 3 minútach bez impulzu spadne na 0. Pri 0,01 m³ na impulz to znamená, že odber pod približne 2 kW sa ukáže ako 0 – spotreba sa však započíta správne.
@@ -799,6 +983,6 @@ Toto je môj výklad predpisov a rozsudkov, nie právna rada.
 
 ## Výsledok
 
-Je to trochu hrania – hlavne s polohou snímačov. Ale za **pár eur** máš **spoľahlivé meranie** priamo z fakturačných meračov, prietok vody v reálnom čase (na odhalenie úniku vody ideálne), výkon kotla v kW a spotrebu plynu v eurách. Mne to takto funguje už niekoľko rokov.
+Je to trochu hrania – hlavne s polohou snímačov. Ale za **pár eur** máš **spoľahlivé meranie** priamo z fakturačných meračov, prietok vody v reálnom čase, [upozornenia na únik vody](#upozornenia-na-unik-vody), výkon kotla v kW a spotrebu plynu v eurách. Mne to takto funguje už niekoľko rokov.
 
 Ak sa niekde zasekneš alebo máš iný typ vodomeru či plynomeru, [napíš mi](/o-mne/) – rád pomôžem. A ak chceš vedieť, čo s nameranými číslami robiť ďalej, pozri [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/). Ako ukazujem výkon kotla na stene v obývačke, nájdeš v článku o [domácom dashboarde](/moj-dom/domaci-dashboard/).

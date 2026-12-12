@@ -32,7 +32,7 @@ Prítomnosť je základ, na ktorom stoja ďalšie automatizácie – napríklad 
 Toto je kategória, ktorá sa mi vrátila najviac.
 
 - **Otvorená chladnička alebo mraznička.** Na dvierkach mám senzory – keď ostanú otvorené, príde upozornenie. **Neraz to zachránilo potraviny.**
-- **Dlho tečúca voda.** Vodu meriam priebežne, takže vidím okamžitý prietok. Keď voda tečie podozrivo dlho, príde správa – napríklad pri zaseknutom splachovači, ktorý by za deň vedel pustiť až 10 000 litrov. Viac v článku [Začni meraním spotreby](/energia/zacni-meranim-spotreby/).
+- **Dlho tečúca voda.** Vodu meriam priebežne, takže vidím okamžitý prietok. Keď voda tečie podozrivo dlho, príde správa – napríklad pri zaseknutom splachovači, ktorý by za deň vedel pustiť až 10 000 litrov. Viac v článku [Začni meraním spotreby](/energia/zacni-meranim-spotreby/), hotové automatizácie na skopírovanie sú v návode [Meranie vody a plynu](/diy/meranie-vody-a-plynu-esp32/#upozornenia-na-unik-vody).
 - **Voda na podlahe.** V kuchyni a kúpeľniach sú senzory zatopenia.
 
 ## 3. Kúrenie, ktoré naozaj funguje

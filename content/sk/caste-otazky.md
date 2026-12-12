@@ -64,6 +64,8 @@ Malá doska s WiFi a Bluetooth za pár eur. S ESPHome ju nahráš bez programova
 Impulzmi: na vodomer indukčný snímač (koliesko s kovom, u mňa 1 otáčka = 1 l), na plynomer reed snímač (magnet v poslednom koliesku, 0,01 m³). Impulzy počíta ESP32 a posiela spotrebu, prietok aj výkon plynu do Energy panela. Na plyn stačí aj dverový Zigbee senzor s reed trubičkou na kábliku – vtedy impulzy počíta Home Assistant. Do merača sa nezasahuje. → [Meranie vody a plynu cez ESP32](/diy/meranie-vody-a-plynu-esp32/)
 ? Je legálne dať snímač k plynomeru alebo vodomeru?
 Predpis, ktorý by zakazoval pasívny snímač pri merači, som na Slovensku ani v Česku nenašiel. Zákon trestá zásah do merača a porušenú plombu – tú preto nechaj na pokoji, pri merači nepoužívaj magnet a pri montáži plombu odfoť. → [Je meranie plynomera legálne?](/diy/meranie-vody-a-plynu-esp32/#je-meranie-plynomera-a-vodomera-legalne)
+? Ako ma Home Assistant upozorní na únik vody?
+Z merania vodomeru: upozornenie, keď voda tečie 30 minút bez prestávky (napr. zaseknutý splachovač), keď za 24 hodín nepríde ani jedna hodina bez odberu (pomalý únik) a keď nikto nie je doma, a voda napriek tomu tečie. Detektor zaplavenia nájde len vodu na podlahe, vodomer zachytí aj únik v stene. → [Upozornenia na únik vody](/diy/meranie-vody-a-plynu-esp32/#upozornenia-na-unik-vody)
 ? Ako dostať klimatizáciu bez WiFi do Home Assistanta?
 Buď infračerveným vysielačom, ktorý sa tvári ako ovládač, alebo cez ESP32 pripojené na komunikačné vodiče vo vnútri. Ja mám takto lokálne pripojený Samsung z roku 2015, stálo to do 30 € a pôvodný ovládač funguje ďalej. → [Klimatizácia bez WiFi v Home Assistante](/diy/klimatizacia-esp32-home-assistant/)
 ? Potrebuje smart dom dashboard alebo tablet na stene?
