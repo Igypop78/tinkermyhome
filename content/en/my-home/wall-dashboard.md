@@ -19,6 +19,17 @@ I partly agree. Heating, alerts or the gate should take care of themselves, and 
 But I see it differently: **I like to know what is happening in the house and when.** Automation makes things happen. The dashboard shows me they really are happening. And when something breaks, I see it with a glance at the wall, not when the house is already cold.
 
 ::youtube NszpFk6uB3c The whole dashboard in the video (in Slovak) – who uses it in our home, the magnets, the LED frame that lights up for every new subscriber, and the design made with AI.
+:::chapters
+- 0:00 Intro
+- 0:15 Why a dashboard if the house runs itself? #what-a-wall-dashboard-is-good-for
+- 0:46 Hardware: display, mini PC, LED profile, magnets #my-wall-display
+- 1:47 Why not a tablet #tablet-what-to-watch-out-for
+- 2:13 What is on my dashboard #my-dashboard-as-a-template
+- 2:55 LED backlight #how-to-make-a-backlight-from-an-addressable-led-strip
+- 4:13 Notifications #new-subscriber-celebration-automation-in-ha
+- 4:36 How to make your own dashboard #how-to-make-your-own-dashboard-design
+- 6:04 Wrap-up
+:::
 
 ![Wall dashboard with the LED frame in the evening](/img/clanky/dashboard-stena-vecer.jpg)
 

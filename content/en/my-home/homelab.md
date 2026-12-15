@@ -19,6 +19,17 @@ A homelab is simply a few computers and network devices at home on which you run
 In this article I'll show what it's made of, why there are **two** computers in the cabinet, how power works during an outage – and how I once accidentally deleted my whole Home Assistant.
 
 ::youtube oyJhguYZ1jA The whole homelab in the video (in Slovak) – the rack in the pantry, Proxmox, PoE radios, what happens during a power cut and the day my whole Home Assistant disappeared.
+:::chapters
+- 0:00 The whole house on one mini PC
+- 0:29 I gave up twice #how-it-grew-ten-years-and-five-rebuilds
+- 1:12 One computer, several virtual ones #home-assistant-on-proxmox-one-computer-eight-machines
+- 2:01 Everything running in 16 GB of RAM #how-busy-it-is
+- 4:17 Antennas on a cable, not in USB #radios-on-a-cable-not-in-usb
+- 5:45 Outage? Two batteries have to fail #what-happens-when-the-power-goes-out
+- 7:21 Two mistakes and one rule about backups #the-day-my-whole-home-assistant-disappeared
+- 8:36 What I would do differently today #what-i-d-do-differently-today
+- 9:54 What does yours run on?
+:::
 
 :::info Just starting?
 This isn't a first-install guide. If you're new to Home Assistant, leave Proxmox for later and start on a dedicated device → [Installing Home Assistant](/en/start-here/installing-home-assistant/).

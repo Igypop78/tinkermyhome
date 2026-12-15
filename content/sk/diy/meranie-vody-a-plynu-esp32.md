@@ -18,8 +18,43 @@ V [ankete pri článku o ESP32](/diy/esp32-moje-projekty/) ste rozhodli jasne: a
 Prečo to vôbec merať, som rozpísal v článku [Čím začať smart dom? Meraním elektriny, vody a plynu](/energia/zacni-meranim-spotreby/). Tu bude čisto prax: súčiastky, zapojenie, kód a hlavne **ako snímač pripevniť**, lebo to je tá zradná časť. Pri plyne ukážem **dva spôsoby** – dverový senzor aj ESP32.
 
 ::youtube msNhY-vlKdo Meranie vody vo videu – indukčný snímač na vodomere, dióda alebo konvertor, Energy panel a 3 upozornenia na únik vody.
+:::chapters
+- 0:00 Ako dostať vodu do Home Assistanta
+- 0:24 Prečo detektor zaplavenia nestačí
+- 1:14 Má tvoj vodomer koliesko s kovom? #zisti-aky-mas-vodomer
+- 2:04 Čo potrebuješ (asi 30 € aj s plynom) #co-potrebujes
+- 2:43 Test snímača a zapojenie #vyskusaj-indukcny-snimac
+- 3:39 Montáž na vodomer – bez vŕtania a plomb #ako-snimac-pripevnit-k-vodomeru
+- 4:19 Keď to nesníma: ladenie a 12 V
+- 4:52 Energy panel a cena vody #home-assistant-a-energy-panel
+- 5:21 3 upozornenia na únik vody #upozornenia-na-unik-vody
+- 5:31 1. Voda tečie 30 minút #1-voda-tecie-30-minut
+- 6:02 2. Pomalý únik: žiadna hodina bez vody #2-pomaly-unik-vody
+- 6:28 3. Nikto nie je doma, voda tečie #3-nikto-nie-je-doma-a-voda-tecie
+- 6:52 Ako meriaš vodu ty?
+:::
 
 ::youtube qc07NaX_nG4 Meranie plynu vo videu – dverový Zigbee senzor aj ESP32 krok za krokom, výkon kotla v kW a plyn v Energy paneli.
+:::chapters
+- 0:00 Plyn ma tento rok stál vyše 500 €
+- 0:27 Tajomstvo posledného kolieska: magnet #magnet-v-poslednom-koliesku
+- 1:03 Reed kontakt: spínač zo sklenenej trubičky
+- 1:18 Z otáčok na kubíky a kWh #koeficient-a-cena-z-faktury
+- 1:33 Pozor: plynomer nie je tvoj #je-meranie-plynomera-a-vodomera-legalne
+- 1:51 Spôsob 1: dverový senzor Aqara #sposob-1-dverovy-zigbee-senzor
+- 3:12 Pomocníci a automatizácia v Home Assistante
+- 4:12 Test s magnetom na stole
+- 4:40 Slabina dverového senzora
+- 5:03 Spôsob 2: ESP32, ktoré počíta samo #sposob-2-esp32-a-reed-modul
+- 5:53 8 metrov kábla k plynomeru
+- 6:43 ESPHome: čo zmeniť v kóde #kod-pre-esphome
+- 8:04 ESP sa pridá do Home Assistanta samo #prvy-test
+- 8:38 Montáž k plynomeru a doladenie
+- 8:58 Energy Dashboard a cena plynu #home-assistant-a-energy-panel
+- 9:48 Ako to mám dnes ja: ESP32 cez Zigbee aj s vodou
+- 10:13 Môj dashboard: zima vs. leto
+- 10:43 Ktorý spôsob si vybrať? #ktory-sposob-si-vybrat
+:::
 
 :::me Ako to mám ja
 Snímam priamo **fakturačný vodomer a plynomer**. Na vodomere mám **indukčný snímač polohy**, na plynomere **reed snímač magnetického poľa**. Plyn som prvé **2 sezóny** meral **dverovým senzorom Aqara**, potom som prešiel na **ESP32 DevKit (NodeMCU)**, neskôr na **ESP32-C6** cez Wi-Fi a dnes mi to beží v **Zigbee** sieti. Zigbee verziu ESP tu neriešim – návod je pre Wi-Fi a ESPHome. Takto merané mi to funguje **už niekoľko rokov** – plyn meriam od roku 2022.

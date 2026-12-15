@@ -18,8 +18,43 @@ In the [poll under the ESP32 article](/en/diy/esp32-my-projects/) you were clear
 Why measure it at all is covered in [Where to start a smart home? Metering electricity, water and gas](/en/energy/start-with-energy-metering/). This one is pure practice: parts, wiring, code and above all **how to mount the sensor**, because that is the tricky part. For gas I show **two ways** – a door sensor and an ESP32.
 
 ::youtube msNhY-vlKdo Water metering on video (in Slovak) – an inductive sensor on the water meter, a diode or converter, the Energy dashboard and 3 water leak alerts.
+:::chapters
+- 0:00 Getting water into Home Assistant
+- 0:24 Why a flood sensor is not enough
+- 1:14 Does your water meter have a metal wheel? #find-out-what-water-meter-you-have
+- 2:04 What you need (about €30 incl. gas) #what-you-need
+- 2:43 Sensor test and wiring #test-the-inductive-sensor
+- 3:39 Mounting on the meter – no drilling, no seals #how-to-mount-the-sensor-on-the-water-meter
+- 4:19 When it does not detect: tuning and 12 V
+- 4:52 Energy dashboard and water price #home-assistant-and-the-energy-dashboard
+- 5:21 3 water leak alerts #water-leak-alerts
+- 5:31 1. Water running for 30 minutes #1-water-running-for-30-minutes
+- 6:02 2. Slow leak: not one hour without water #2-slow-water-leak
+- 6:28 3. Nobody home, water running #3-nobody-s-home-but-water-is-running
+- 6:52 How do you measure water?
+:::
 
 ::youtube qc07NaX_nG4 Gas metering on video (in Slovak) – a Zigbee door sensor and an ESP32 step by step, boiler power in kW and gas in the Energy dashboard.
+:::chapters
+- 0:00 Gas cost me over €500 this year
+- 0:27 The secret of the last wheel: a magnet #magnet-in-the-last-wheel
+- 1:03 Reed switch: a switch in a glass tube
+- 1:18 From turns to m³ and kWh #factor-and-price-from-your-bill
+- 1:33 Careful: the gas meter is not yours #is-reading-the-gas-and-water-meter-legal
+- 1:51 Method 1: Aqara door sensor #method-1-zigbee-door-sensor
+- 3:12 Helpers and automation in Home Assistant
+- 4:12 Test with a magnet on the desk
+- 4:40 The door sensor’s weak spot
+- 5:03 Method 2: an ESP32 that counts by itself #method-2-esp32-and-a-reed-module
+- 5:53 8 metres of cable to the gas meter
+- 6:43 ESPHome: what to change in the code #esphome-code
+- 8:04 The ESP adds itself to Home Assistant #first-test
+- 8:38 Mounting at the gas meter and fine-tuning
+- 8:58 Energy dashboard and gas price #home-assistant-and-the-energy-dashboard
+- 9:48 How I have it today: ESP32 over Zigbee, water included
+- 10:13 My dashboard: winter vs. summer
+- 10:43 Which method to choose? #which-method-to-choose
+:::
 
 :::me How I do it
 I read the **utility water and gas meters** directly. The water meter has an **inductive proximity sensor**, the gas meter a **reed magnetic sensor**. For the first **2 seasons** I measured gas with an **Aqara door sensor**, then moved to an **ESP32 DevKit (NodeMCU)**, later to an **ESP32-C6** over Wi-Fi, and today it runs in my **Zigbee** network. I don’t cover the Zigbee ESP version here – this guide is for Wi-Fi and ESPHome. Measured like this, it has worked for me **for several years** – gas since 2022.

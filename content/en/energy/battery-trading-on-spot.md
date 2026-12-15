@@ -15,6 +15,20 @@ tldr: Since September I sell electricity at **spot prices** and still buy at a *
 I often hear that a battery for solar is nice to have but will never pay for itself. Today my battery trades electricity twice a day, and in October – with half the sun of July – it earned three times as much as in summer. In this article I'll show how it works, what you need and what the real numbers are.
 
 ::youtube BzZWU2o-ohQ The whole story on video (8:45, in Slovak): from a virtual battery to selling at spot prices, and the AI Energy integration.
+:::chapters
+- 0:00 Intro
+- 0:20 Results: 2025 vs. 2026 #the-numbers-virtual-battery-vs-spot
+- 1:00 Why the virtual battery is not enough #how-it-started
+- 1:49 Why I was afraid of spot prices
+- 2:11 Sell on spot, buy at a fixed price
+- 2:49 How it all works #how-it-works-in-short
+- 3:40 From manual switching to AI #how-home-assistant-switches-the-deye
+- 4:49 AI Energy: how it decides #how-ai-energy-decides
+- 5:38 An ordinary day in Home Assistant #one-real-day
+- 7:16 Try it yourself #getting-started-with-ai-energy
+- 7:56 Or talk it through with AI
+- 8:20 How about you?
+:::
 
 :::warn For advanced users
 This article assumes you have solar with a battery, an inverter you can control from Home Assistant, and you know how to add community integrations to Home Assistant (the Marketplace, HACS in older versions). If not, start with the [Start here](/en/start-here/home-assistant-explained/) series.

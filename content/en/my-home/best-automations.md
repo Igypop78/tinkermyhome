@@ -16,6 +16,17 @@ When people ask about a smart home, they usually expect lights that switch on by
 I have **over 90 automations** in Home Assistant. These are the seven that have proven their worth the most over the years. They all run in Home Assistant and I describe each one the way I have it at home.
 
 ::youtube q4zdemKQTMA All 7 automations on video (in Slovak) – live demos, how they are wired and why lights aren't among them.
+:::chapters
+- 0:00 Intro
+- 0:15 The gate opens when I shift into D #7-the-gate-opens-by-itself-on-arrival-and-when-i-shift-into-d
+- 0:57 Who came and who left #1-arrivals-and-departures-who-s-home
+- 1:21 Critical alerts: fridge, water, power outage #2-alerts-that-save-food-and-floors
+- 3:02 Heating room by room #3-heating-that-actually-works
+- 4:01 Doorbell with a camera #5-a-doorbell-with-a-camera-i-know-who-s-ringing-even-when-i-m-away
+- 4:19 A cooker hood that turns on by itself #6-a-cooker-hood-that-turns-on-by-itself
+- 5:02 And what about lights? #and-what-about-lights
+- 5:42 Wrap-up
+:::
 
 ## 1. Arrivals and departures – who's home
 

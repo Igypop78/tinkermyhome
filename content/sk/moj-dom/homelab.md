@@ -19,6 +19,17 @@ Homelab (doslova „domáce laboratórium“) je jednoducho pár počítačov a 
 V článku ukážem, z čoho sa skladá, prečo mám v skrini **dva** počítače, ako je to s napájaním pri výpadku prúdu – a ako som raz omylom zmazal celý Home Assistant.
 
 ::youtube oyJhguYZ1jA Celý homelab vo videu – rack v komore, Proxmox, rádiá cez PoE, čo sa stane pri výpadku prúdu a deň, keď zmizol celý Home Assistant.
+:::chapters
+- 0:00 Celý dom na jednom mini PC
+- 0:29 Dvakrát som to vzdal #ako-vznikal-desat-rokov-a-pat-prestavieb
+- 1:12 Jeden počítač, niekoľko virtuálnych #home-assistant-na-proxmoxe-jeden-pocitac-osem-strojov
+- 2:01 Čo všetko mi beží v 16 GB RAM #ako-je-vytazeny
+- 4:17 Antény na kábli, nie v USB #radia-na-kabli-nie-v-usb
+- 5:45 Výpadok? Musia vypadnúť dve batérie #co-sa-stane-ked-vypadne-prud
+- 7:21 Dve chyby a jedno pravidlo o zálohách #den-ked-zmizol-cely-home-assistant
+- 8:36 Čo by som dnes spravil inak #co-by-som-dnes-spravil-inak
+- 9:54 Na čom beží ten tvoj?
+:::
 
 :::info Začínaš?
 Tento článok nie je návod na prvú inštaláciu. Ak s Home Assistantom začínaš, Proxmox nechaj na neskôr a začni na samostatnom zariadení → [Inštalácia Home Assistanta](/zacni-tu/instalacia-home-assistanta/).

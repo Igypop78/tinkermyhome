@@ -19,6 +19,17 @@ Domáci dashboard v smart dome je vraj zbytočný. Dobrý smart dom sa má riadi
 Ja to však vidím inak: **rád viem, čo a kedy sa v dome deje.** Automatizácia zariadi, aby sa veci diali. Dashboard mi ukáže, že sa naozaj dejú. A keď sa niečo pokazí, zistím to pohľadom na stenu, nie až keď je v dome zima.
 
 ::youtube NszpFk6uB3c Celý dashboard vo videu – kto ho u nás používa, magnety, LED rám, ktorý sa rozbliká pri novom odberateľovi, a dizajn s pomocou AI.
+:::chapters
+- 0:00 Úvod
+- 0:15 Načo dashboard, keď sa dom riadi sám? #na-co-je-domaci-dashboard-dobry
+- 0:46 Hardvér: displej, mini PC, LED profil, magnety #moj-nastenny-displej
+- 1:47 Prečo nie tablet #tablet-na-co-si-dat-pozor
+- 2:13 Čo je na mojom dashboarde #moj-dashboard-ako-vzor
+- 2:55 LED podsvietenie #ako-spravit-podsvietenie-z-adresovatelneho-led-pasu
+- 4:13 Notifikácie #oslava-noveho-odberatela-automatizacia-v-ha
+- 4:36 Ako si spraviť vlastný dashboard #ako-spravit-vlastny-dizajn-dashboardu
+- 6:04 Záver
+:::
 
 ![Nástenný dashboard s LED rámom večer](/img/clanky/dashboard-stena-vecer.jpg)
 

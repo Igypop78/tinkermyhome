@@ -15,6 +15,20 @@ tldr: Od septembra predávam elektrinu za **spotové ceny** a nakupujem stále z
 Často počúvam, že batéria k fotovoltike sa síce hodí, ale nikdy sa nezaplatí. Moja batéria dnes obchoduje s elektrinou dvakrát denne a v októbri – s polovicou slnka oproti júlu – zarobila trikrát viac ako v lete. V tomto článku ukážem, ako to funguje, čo k tomu treba a aké sú reálne čísla.
 
 ::youtube BzZWU2o-ohQ Celý príbeh vo videu (8:45): od virtuálnej batérie k predaju na spote a integrácia AI Energy.
+:::chapters
+- 0:00 Úvod
+- 0:20 Výsledky: 2025 vs. 2026 #cisla-virtualna-bateria-vs-spot
+- 1:00 Prečo virtuálna batéria nestačí #co-tomu-predchadzalo
+- 1:49 Prečo som sa bál spotu
+- 2:11 Predaj na spote, nákup za fix
+- 2:49 Ako to celé funguje #ako-to-funguje-v-skratke
+- 3:40 Od ručného prepínania k AI #ako-home-assistant-prepina-deye
+- 4:49 AI Energy: ako rozhoduje #ako-ai-energy-rozhoduje
+- 5:38 Bežný deň v Home Assistante #jeden-realny-den
+- 7:16 Vyskúšaj aj ty #ako-zacat-s-ai-energy
+- 7:56 Alebo sa porozprávaj s AI
+- 8:20 Ako ste na tom vy?
+:::
 
 :::warn Pre pokročilých
 Článok predpokladá, že máš FVE s batériou, menič ovládateľný z Home Assistanta a vieš, ako sa do Home Assistanta pridávajú komunitné integrácie (Marketplace, v starších verziách HACS). Ak nie, začni sériou [Začni tu](/zacni-tu/home-assistant-pre-zaciatocnikov/).

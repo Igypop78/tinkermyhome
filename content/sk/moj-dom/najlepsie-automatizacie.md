@@ -16,6 +16,17 @@ Keď sa ľudia pýtajú na smart dom, väčšinou čakajú svetlá, ktoré sa sa
 V Home Assistante mám **vyše 90 automatizácií**. Toto je sedem z nich, ktoré mi za tie roky dokázali, že majú zmysel najviac. Všetky bežia v Home Assistante a každú opíšem tak, ako ju mám doma.
 
 ::youtube q4zdemKQTMA Všetkých 7 automatizácií vo videu – ukážky naživo, ako ich mám zapojené a prečo medzi nimi nie sú svetlá.
+:::chapters
+- 0:00 Úvod
+- 0:15 Brána sa otvorí pri zaradení D #7-brana-sa-otvori-sama-pri-prichode-aj-pri-zaradeni-d
+- 0:57 Kto prišiel a kto odišiel #1-prichod-a-odchod-kto-je-doma
+- 1:21 Kritické notifikácie: chladnička, voda, výpadok elektriny #2-upozornenia-ktore-zachrania-potraviny-aj-podlahu
+- 3:02 Kúrenie izba po izbe #3-kurenie-ktore-naozaj-funguje
+- 4:01 Zvonček s kamerou #5-zvoncek-s-kamerou-viem-kto-zvoni-aj-ked-nie-som-doma
+- 4:19 Digestor, ktorý sa zapne sám #6-digestor-ktory-sa-zapne-sam
+- 5:02 A čo svetlá? #a-co-svetla
+- 5:42 Záver
+:::
 
 ## 1. Príchod a odchod – kto je doma
 
