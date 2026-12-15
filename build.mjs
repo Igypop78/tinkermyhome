@@ -99,7 +99,7 @@ for (const lang of site.langs) {
       for (const a of data.also) if (!sec(a)) throw new Error(`${rel}: neznáma sekcia v also "${a}"`);
       if (data.author && !(site.authors || {})[data.author]) throw new Error(`${rel}: neznámy autor "${data.author}" (doplň do site.authors)`);
     }
-    const md = markdown(body, { copyLabel: T[lang].copy, linesLabel: T[lang].lines, avatar: avatar(28), poll: T[lang].poll });
+    const md = markdown(body, { chapters: { title: T[lang].chapters, toGuide: T[lang].toGuide, inVideo: T[lang].inVideo }, copyLabel: T[lang].copy, linesLabel: T[lang].lines, avatar: avatar(28), poll: T[lang].poll });
     for (const pl of md.polls) {
       const prev = POLLS[pl.id];
       if (prev && prev.join() !== pl.options.join()) throw new Error(`${rel}: anketa ${pl.id} má iné možnosti ako v druhom jazyku`);
@@ -107,8 +107,11 @@ for (const lang of site.langs) {
     }
     const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
     const url = type === 'page' ? `${prefix(lang)}/${data.slug}/` : `${secUrl(data.section, lang)}${data.slug}/`;
-    const video = (body.match(/^::youtube\s+([\w-]{6,20})/m) || [])[1] || null;
-    docs.push({ ...data, video, type, lang, url, html: md.html, toc: md.toc, faqs: md.faqs, minutes: Math.max(1, Math.round(words / 200)), file: rel });
+    const vm = [...body.matchAll(/^::youtube\s+([\w-]{6,20})\s*(.*)$/gm)];
+    const videos = vm.map((m) => m[1]);
+    const videoCaps = Object.fromEntries(vm.map((m) => [m[1], m[2].split(/\s+[–-]\s+/)[0].replace(/\s*\(.*?\)\s*$/, '').replace(/\s+(vo videu|in the video)$/i, '').trim()]));
+    const video = videos[0] || null;
+    docs.push({ ...data, video, videos, videoCaps, type, lang, url, html: md.html, toc: md.toc, faqs: md.faqs, minutes: Math.max(1, Math.round(words / 200)), file: rel });
   }
 }
 const articles = (lang) => docs.filter((d) => d.type === 'article' && d.lang === lang).sort((a, b) => `${b.date} ${b.time || ''}`.localeCompare(`${a.date} ${a.time || ''}`));
@@ -273,10 +276,54 @@ ${badge ? `<span class="badge">${esc(badge)}</span>` : ''}${href ? chevron : ''}
   return href ? `<a class="row" href="${href}">${inner}</a>` : `<div class="row dim">${inner}</div>`;
 }
 function projectRows(lang) {
-  return projects.map((p) => `<a class="row" href="${p.url}" rel="noopener">
+  const L = T[lang];
+  return projects.map((p) => {
+    const repo = p.url.split('/').slice(-2);
+    const hacs = p.hacs ? `<a class="get" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=${repo[0]}&amp;repository=${repo[1]}&amp;category=${p.hacs}" target="_blank" rel="noopener" title="${esc(L.hacsTitle)}">${L.hacsBtn}</a>` : '';
+    return `<div class="row prow">
 <span class="ico big" style="background:${p.color}">${icon(p.icon, 28, 1.8)}</span>
-<span class="txt"><span class="t">${esc(lang === 'en' && p.nameEn ? p.nameEn : p.name)}</span><span class="s">${esc(p[lang])}</span></span>
-<span class="get">${p.tag}</span></a>`).join('');
+<a class="txt stretch" href="${p.url}" rel="noopener"><span class="t">${esc(lang === 'en' && p.nameEn ? p.nameEn : p.name)}</span><span class="s">${esc(p[lang])}</span></a>
+<span class="pacts">${hacs}<a class="get gh" href="${p.url}" rel="noopener" aria-label="GitHub ${esc(p.name)}">${icon('github', 18, 2)}</a></span></div>`;
+  }).join('');
+}
+
+// Úvod: kompaktný „Pulz domu“ (ako widget v iOS) – rovnaké /api/live ako tmavý pás.
+function pulseCard(lang) {
+  const P = T[lang].pulse;
+  const tile = (v, fmt, label, cls = '', sub) => `<div class="pt${cls}"><b data-v="${v}" data-fmt="${fmt}">–</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub[0])} <b data-v="${sub[1]}" data-fmt="${sub[2]}">–</b></small>` : ''}</div>`;
+  return `<div class="pulse" aria-labelledby="pulse-h">
+<div class="phead"><span class="pdot" aria-hidden="true"></span><h2 id="pulse-h">${esc(P.title)}</h2><span class="pwhen live-now" hidden><span class="dot" aria-hidden="true"></span><span data-live-text></span></span></div>
+<div class="pgrid">${tile('now.pv_w', 'kw', P.pv, ' sun', [P.today, 'today.pv_kwh', 'kwh'])}${tile('now.battery_soc', 'pct', P.soc, ' bat')}${tile('today.balance_eur', 'eurs', P.bal, '', [P.month, 'month.balance_eur', 'eurs'])}${tile('today.autonomy', 'pct', P.auto, '', [P.month, 'month.autonomy', 'pct'])}</div>
+<p class="pnote">${esc(P.how)}</p>
+<a class="pmore" href="${secUrl('home', lang)}">${esc(P.more)} ${chevron}</a>
+</div>`;
+}
+
+// Článok, v ktorom je video (prvý podľa dátumu).
+function articleWithVideo(id, lang) { return articles(lang).find((d) => (d.videos || []).includes(id)); }
+function vlen(id) { return (site.videos || {})[id]?.len || (site.latestVideo?.id === id ? site.latestVideo.len : ''); }
+
+// Úvod: veľká karta najnovšieho videa + odkaz na návod.
+function videoCard(lang) {
+  const v = site.latestVideo; if (!v) return '';
+  const V = T[lang].vid;
+  const a = articleWithVideo(v.id, lang);
+  return `<div class="vcard">
+<figure class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v=${v.id}" data-yt="${v.id}" rel="noopener" target="_blank"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="${esc(v[lang])}" loading="lazy"><span class="yt-btn" aria-hidden="true"></span><span class="vbadge"><span class="rdot" aria-hidden="true"></span>${esc(V.badge)} · ${v.len}</span></a></figure>
+<div class="vbody"><h2>${esc(v[lang])}</h2>
+<div class="vacts">${a ? `<a class="btn" href="${a.url}">${esc(V.guide)}</a>` : ''}<a class="btn soft" href="${SUB_URL}" target="_blank" rel="noopener">${icon('play', 18, 2)}<span>${esc(T[lang].subBtn)}</span></a></div></div>
+</div>`;
+}
+
+// Úvod: pás všetkých videí, každé s článkom (video + návod).
+function videoStrip(lang) {
+  const V = T[lang].vid;
+  const ids = Object.keys(site.videos || {}).sort((x, y) => (site.videos[y].date || '').localeCompare(site.videos[x].date || ''));
+  const cards = ids.map((id) => { const a = articleWithVideo(id, lang); return a ? `<a class="vs" href="${a.url}">
+<span class="cover photo"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="vlen">${vlen(id)}</span></span>
+<span class="vs-b"><span class="cap">${esc(sec(a.section)[lang].name)} · ${esc(V.both)}</span><b>${esc(a.videos.length > 1 && a.videoCaps[id] ? a.videoCaps[id] : a.title)}</b></span></a>` : ''; }).join('');
+  return `<div class="shead"><h2>${esc(V.strip)}</h2><p>${esc(V.stripSub)}</p></div>
+<div class="vstrip" tabindex="0">${cards}<a class="vs vs-ch" href="${site.youtube}" target="_blank" rel="noopener"><span class="ico big" style="background:#FF0000">${icon('play', 28, 1.8)}</span><b>${esc(V.channel)}</b><span>@TinkerMyHome</span></a></div>`;
 }
 
 // Karta „Ako funguje náš dom“ so živými číslami z HA (úvod aj sekcia Môj dom).
@@ -338,11 +385,7 @@ ${feat.length ? `<aside class="featured" aria-label="${esc(L.latest)}" data-caro
 ${feat.length > 1 ? `<div class="fdots">${feat.map((d, i) => `<button type="button" data-dot="${i}" aria-label="${esc(L.slide)} ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}
 </aside>` : ''}
 </section>
-<section class="wrap">
-<div class="shead"><h2>${L.ytTitle}</h2><p>${L.ytSub}</p></div>
-${site.latestVideo ? `<figure class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v=${site.latestVideo.id}" data-yt="${site.latestVideo.id}" rel="noopener" target="_blank"><img src="https://i.ytimg.com/vi/${site.latestVideo.id}/maxresdefault.jpg" alt="${esc(site.latestVideo[lang])}" loading="lazy"><span class="yt-btn" aria-hidden="true"></span></a><figcaption>${esc(site.latestVideo[lang])} · ${site.latestVideo.len}</figcaption></figure>` : ''}
-<div class="list">${row({ href: site.youtube, title: L.ytRow, sub: L.ytRowSub, color: '#FF0000', iconName: 'play' })}</div>
-</section>
+<section class="wrap bento">${pulseCard(lang)}${videoCard(lang)}</section>
 <section class="wrap groups">
 <div><h2 class="ghead">${L.groupNew}</h2><div class="list">${sp.map((p) => row({ href: p.url, title: p.title, sub: L.pathOf(p.step, sp.length), color: '#34C759', iconName: 'book', badge: p.url ? '' : L.soon })).join('')}</div></div>
 <div><h2 class="ghead">${L.groupPro}</h2><div class="list">${proRows.join('')}</div></div>
@@ -351,7 +394,7 @@ ${site.latestVideo ? `<figure class="yt"><a class="yt-play" href="https://www.yo
 <div class="shead"><h2>${latest.length ? L.moreArticles : L.planned}</h2></div>
 <div class="posts">${latest.join('')}${fill.join('')}</div>
 </section>
-<section class="wrap">${liveBand(lang, true)}</section>
+<section class="wrap">${videoStrip(lang)}</section>
 <section class="wrap">
 <div class="shead"><h2>${L.projects}</h2><p>${L.projectsSub}</p></div>
 <div class="list projects">${projectRows(lang)}</div>

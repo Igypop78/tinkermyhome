@@ -39,7 +39,7 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
 // Karta „Ako funguje môj dom“.
 (function () {
   var els = document.querySelectorAll('[data-v]');
-  var line = document.querySelector('.live-now');
+  var lines = document.querySelectorAll('.live-now');
   if (!els.length || !window.fetch) return;
   var sk = document.documentElement.lang === 'sk';
   var loc = sk ? 'sk-SK' : 'en-GB';
@@ -65,7 +65,7 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
           if (el.dataset.fmt === 'eurs') el.classList.toggle('neg', v < 0), el.classList.toggle('pos', v > 0);
         }
       });
-      if (!line) return;
+      lines.forEach(function (line) {
       var min = Math.round((Date.now() - new Date(d.updated).getTime()) / 60000);
       var ago = min < 1 ? (sk ? 'práve teraz' : 'just now')
         : min < 120 ? (sk ? 'pred ' + min + nb + 'min' : min + nb + 'min ago')
@@ -74,9 +74,11 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
       var now = [];
       if (d.now && typeof d.now.pv_w === 'number') now.push((sk ? 'FVE ' : 'Solar ') + fmt.kw(d.now.pv_w));
       if (d.now && typeof d.now.battery_soc === 'number') now.push((sk ? 'batéria ' : 'battery ') + fmt.pct(d.now.battery_soc));
+      if (line.closest('.pulse')) now = [];   // v Pulze domu sú tieto čísla priamo v dlaždiciach
       line.querySelector('[data-live-text]').textContent = (min > 30 ? (sk ? 'Naposledy z HA' : 'Last update from HA') : (sk ? 'Naživo z HA' : 'Live from HA'))
         + (now.length && min <= 30 ? ' · ' + now.join(' · ') : '') + ' · ' + ago;
       line.hidden = false;
+      });
     })
     .catch(function () {});
 })();
@@ -149,14 +151,46 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
 })();
 
 // Video z YouTube sa načíta až po kliknutí (rýchlejšia stránka, žiadne cookies vopred).
+// Kapitoly (:::chapters): čas spustí video od danej chvíle, „v návode ›“ skočí na časť článku
+// a pri tej časti článku pribudne tlačidlo „▶ 1:40 vo videu“.
 (function () {
-  document.querySelectorAll('a[data-yt]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+  function embed(id, start) {
+    return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0' + (start ? '&start=' + start : '');
+  }
+  function play(id, start) {
+    var a = document.querySelector('a[data-yt="' + id + '"]');
+    var f = document.querySelector('iframe[data-yt="' + id + '"]');
+    var target = a || f;
+    if (!target) return;
+    if (a) {
+      f = document.createElement('iframe');
+      f.dataset.yt = id;
       f.title = 'YouTube'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       a.replaceWith(f);
+    }
+    f.src = embed(id, start);
+    return f;
+  }
+  document.querySelectorAll('a[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); play(a.dataset.yt, 0); });
+  });
+  document.querySelectorAll('ol[data-ch]').forEach(function (ol) {
+    var id = ol.dataset.ch;
+    function jump(t) {
+      var f = play(id, t);
+      if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    ol.querySelectorAll('.ch-t').forEach(function (b) {
+      var t = +b.dataset.t;
+      b.addEventListener('click', function () { jump(t); });
+      var li = b.closest('li'), link = li.querySelector('.ch-a');
+      var h = link && document.getElementById(link.dataset.anchor);
+      if (!h || h.querySelector('.ch-back')) return;
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'ch-back';
+      c.textContent = '▶ ' + b.textContent + ' ' + ol.dataset.invideo;
+      c.addEventListener('click', function () { jump(t); });
+      h.appendChild(c);
     });
   });
 })();
