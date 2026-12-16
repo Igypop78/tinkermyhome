@@ -135,7 +135,7 @@ Kto si teraz dá [odber na YouTube](https://www.youtube.com/@TinkerMyHome?sub_co
 
 Dizajn už dnes nie je limit. Máš dve cesty:
 
-1. **Klasicky v Home Assistante** – karty, sekcie, prípadne vlastné karty z HACS (napr. moje [Igy Cards](https://github.com/Igypop78/igy-cards)). Dá sa s tým spraviť pekný dashboard, ale je to pracné – hlavne doladenie na jednu pevnú obrazovku bez posúvania.
+1. **Klasicky v Home Assistante** – karty, sekcie, prípadne vlastné karty z HACS (napr. moje [Igy Cards](/projekty/igy-cards/)). Dá sa s tým spraviť pekný dashboard, ale je to pracné – hlavne doladenie na jednu pevnú obrazovku bez posúvania.
 2. **S pomocou AI** – vlastná webová stránka, ktorá berie údaje z Home Assistanta. Popíšeš, čo chceš vidieť a ako to má vyzerať, AI napíše stránku a ty ju dolaďuješ. Môj aktuálny dashboard vznikol takto – celý postup je vo videu na začiatku článku.
 
 ### Môj dashboard ako vzor

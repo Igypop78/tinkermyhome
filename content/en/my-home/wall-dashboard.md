@@ -135,7 +135,7 @@ If you [subscribe on YouTube](https://www.youtube.com/@TinkerMyHome?sub_confirma
 
 Design is no longer a limit. You have two ways:
 
-1. **The classic way in Home Assistant** – cards, sections, possibly custom cards from HACS (e.g. my [Igy Cards](https://github.com/Igypop78/igy-cards)). You can build a nice dashboard this way, but it's laborious – especially fitting it onto one fixed screen without scrolling.
+1. **The classic way in Home Assistant** – cards, sections, possibly custom cards from HACS (e.g. my [Igy Cards](/en/projects/igy-cards/)). You can build a nice dashboard this way, but it's laborious – especially fitting it onto one fixed screen without scrolling.
 2. **With the help of AI** – your own web page that takes data from Home Assistant. You describe what you want to see and how it should look, AI writes the page and you fine-tune it. My current dashboard was made this way – the whole process is in the video at the top of this article.
 
 ### My dashboard as a template

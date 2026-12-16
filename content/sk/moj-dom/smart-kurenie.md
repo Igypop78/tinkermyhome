@@ -276,7 +276,7 @@ Dole mám okrem toho **elektrické podlahové kúrenie** ako alternatívu ku ply
 
 ![Aqara W100 – ovládač a displej v izbe](/img/clanky/kurenie-aqara-w100.jpg)
 
-Takto vyzerá karta termostatov na mojom dashboarde – je to `igy-thermostat-card` z môjho balíka kariet [Igy Cards](https://github.com/Igypop78/igy-cards) (inštalácia cez Marketplace, v starších verziách cez HACS). Hneď vidno, ktoré izby práve kúria (oranžové), aká je v nich teplota a aký je cieľ. Oranžový pás dole ukazuje, **kedy sa kúrilo za posledných 24 hodín**. Karta vie upozorniť aj na otvorené okno.
+Takto vyzerá karta termostatov na mojom dashboarde – je to `igy-thermostat-card` z môjho balíka kariet [Igy Cards](/projekty/igy-cards/) (inštalácia cez Marketplace, v starších verziách cez HACS). Hneď vidno, ktoré izby práve kúria (oranžové), aká je v nich teplota a aký je cieľ. Oranžový pás dole ukazuje, **kedy sa kúrilo za posledných 24 hodín**. Karta vie upozorniť aj na otvorené okno.
 
 ![Karta termostatov na dashboarde](/img/clanky/kurenie-karta-termostatov.png)
 

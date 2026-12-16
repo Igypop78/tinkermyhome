@@ -79,6 +79,8 @@ Podľa mňa áno – dom musí fungovať aj bez smart home, ručné ovládanie z
 Áno, je to open source (licencia MIT) a inštaluje sa cez Marketplace v Home Assistante (v starších verziách cez HACS). Funguje s akýmkoľvek meničom a nastavíš ju v sprievodcovi bez YAML. → [AI Energy](/projekty/ai-energy/)
 ? Používa Pattern Pilot cloud alebo AI?
 Nie. Beží len lokálne, sám nič nespustí a automatizácie len navrhuje – s dôkazom z tvojej histórie. Je zatiaľ vo vývoji. → [Pattern Pilot](/projekty/pattern-pilot/)
+? Potrebujem programovať, aby som mal v Home Assistante pekný dashboard na mobile?
+Nie. Moje karty Igy Cards (11 kariet: energia, termostaty, rozbaľovacie izby, počasie s predpoveďou FVE, batéria, kamery…) sa nastavujú celé cez vizuálny editor, sú v slovenčine a jeden dashboard funguje na mobile aj na počítači. → [Igy Cards](/projekty/igy-cards/)
 :::
 
 Nenašiel si odpoveď? Napíš mi komentár pod [videom na YouTube](https://www.youtube.com/@TinkerMyHome) – najčastejšie otázky sem doplním.

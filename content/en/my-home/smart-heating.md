@@ -278,7 +278,7 @@ Downstairs I also have **electric underfloor heating** as an alternative to gas 
 
 ![Aqara W100 – controller and display in the room](/img/clanky/kurenie-aqara-w100.jpg)
 
-This is the thermostat card on my dashboard (Slovak UI) – it's `igy-thermostat-card` from my card bundle [Igy Cards](https://github.com/Igypop78/igy-cards) (install via the Marketplace, HACS in older versions). You can see at a glance which rooms are heating right now (orange), their temperature and the target. The orange strip at the bottom shows **when heating ran in the last 24 hours**. The card can also warn about an open window.
+This is the thermostat card on my dashboard (Slovak UI) – it's `igy-thermostat-card` from my card bundle [Igy Cards](/en/projects/igy-cards/) (install via the Marketplace, HACS in older versions). You can see at a glance which rooms are heating right now (orange), their temperature and the target. The orange strip at the bottom shows **when heating ran in the last 24 hours**. The card can also warn about an open window.
 
 ![Thermostat card on the dashboard](/img/clanky/kurenie-karta-termostatov.png)
 

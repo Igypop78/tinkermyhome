@@ -77,6 +77,8 @@ I think so – the house must work without the smart home, manual control stays,
 Yes, it's open source (MIT licence) and installs through the Home Assistant Marketplace (HACS in older versions). It works with any inverter and you set it up in a wizard, no YAML. → [AI Energy](/en/projects/ai-energy/)
 ? Does Pattern Pilot use the cloud or AI?
 No. It runs locally only, never runs anything by itself and just suggests automations – with evidence from your own history. It's still in development. → [Pattern Pilot](/en/projects/pattern-pilot/)
+? Do I need to code to get a nice Home Assistant dashboard on my phone?
+No. My Igy Cards (11 cards: energy, thermostats, collapsible rooms, weather with solar forecast, battery, cameras…) are set up entirely in the visual editor, and one dashboard works on both phone and desktop. → [Igy Cards](/en/projects/igy-cards/)
 :::
 
 Didn't find your answer? Leave a comment under a [video on YouTube](https://www.youtube.com/@TinkerMyHome) – I'll add the most common questions here.
