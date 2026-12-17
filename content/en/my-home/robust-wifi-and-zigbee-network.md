@@ -85,6 +85,9 @@ The coordinator is the "router" of the Zigbee network – the antenna through wh
 
 The most common mistake: a USB stick plugged straight into a mini PC or Raspberry Pi. USB 3 ports and drives radiate noise right around 2.4 GHz, and the server tends to sit in a cabinet, in a corner, next to the router. If you use USB, put the stick on an **extension cable** (ideally into a USB 2 port) so it's at least a metre away from the computer.
 
+![ConBee II USB coordinator and SMLIGHT SLZB network coordinator](/img/clanky/siet-koordinatory-usb-vs-sietovy.jpg)
+*Left: a classic USB coordinator (ConBee II). Right: an SMLIGHT network coordinator from the SLZB-MR series – external antennas and a socket for the network cable that also powers it (PoE). Manufacturer photos.*
+
 My coordinator is **on a network cable**. Zigbee and Z-Wave are handled by an SMLIGHT **SLZB-MRW10U**, powered over **PoE** (power over the network cable). That has two benefits I also described in the homelab article:
 
 1. **Remote restart.** When the coordinator acts up, I turn the switch port off and on. No need to walk to the storage room.

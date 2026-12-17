@@ -7,6 +7,7 @@ also: start
 level: 2
 date: 2026-12-17
 slug: robustna-wifi-a-zigbee-siet
+cover: /img/clanky/titulky/siet.jpg
 tldr: Wi-Fi aj Zigbee bežia na **2,4 GHz**, takže si vedia prekážať. Wi-Fi drž na kanáloch **1, 6 alebo 11** so šírkou **20 MHz** a Zigbee daj tam, kde žiadna tvoja Wi-Fi nie je – na **15, 20, 25**, alebo ako ja na **11** a Wi-Fi kanál 1 nechaj voľný. Koordinátor nedávaj do USB servera, ale na kábel. A routery v Zigbee sieti musia mať prúd **stále** – žiarovka za vypínačom sieť skôr rozbije, ako posilní.
 ---
 
@@ -84,6 +85,9 @@ Výhody:
 Koordinátor je „router“ Zigbee siete – anténa, cez ktorú sa Home Assistant rozpráva so všetkými Zigbee zariadeniami. Keď je zlý alebo zle umiestnený, nepomôže ti nič ďalšie.
 
 Najčastejšia chyba: USB kľúč zapichnutý priamo do mini PC alebo Raspberry Pi. USB 3 porty a disky vyžarujú rušenie práve okolo 2,4 GHz a server býva v skrini, v rohu, pri routeri. Ak už USB, tak na **predlžovacom kábli** (ideálne do USB 2 portu), aby bol kľúč aspoň meter od počítača.
+
+![USB koordinátor ConBee II a sieťový koordinátor SMLIGHT SLZB](/img/clanky/siet-koordinatory-usb-vs-sietovy.jpg)
+*Vľavo klasický USB koordinátor (ConBee II), vpravo sieťový koordinátor SMLIGHT zo série SLZB-MR – externé antény a konektor pre sieťový kábel, cez ktorý dostane aj napájanie (PoE). Fotky výrobcov.*
 
 Ja mám koordinátor **na sieťovom kábli**. Zigbee aj Z-Wave rieši SMLIGHT **SLZB-MRW10U**, napájaný cez **PoE** (napájanie po sieťovom kábli). Má to dve výhody, ktoré som opisoval aj v homelabe:
 
