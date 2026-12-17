@@ -190,7 +190,7 @@ Pravidlo: router má zmysel len tam, kde má prúd **vždy**. Žiarovku, ktorú 
 
 ## Ako postaviť Zigbee sieť krok za krokom
 
-1. **Vyber kanál** (15, 20 alebo 25) a Wi-Fi prispôsob jemu. Až potom páruj.
+1. **Vyber kanál** – ideálne 15, 20 alebo 25, alebo taký, nad ktorým nemáš žiadnu Wi-Fi – a Wi-Fi prispôsob jemu. Až potom páruj.
 2. **Koordinátor daj na dobré miesto** – mimo servera a AP, ideálne na kábel do stredu domu.
 3. **Najprv routery, potom batériové zariadenia.** Zásuvky, žiarovky so stálym prúdom a relé s nulákom spáruj ako prvé. Senzory až potom.
 4. **Páruj na mieste, kde zariadenie bude.** Batériový senzor si rodiča vyberie pri párovaní. Keď ho spáruješ pri koordinátore a odnesieš na poschodie, chvíľu sa bude držať starej cesty.
@@ -235,7 +235,7 @@ Aj most je Wi-Fi na 2,4 GHz, takže platia rovnaké pravidlá. Môj vysiela na k
 - **Nehodí sa:** pre batériové senzory – Wi-Fi batériu vyčerpá rýchlo.
 
 :::info Toto si ešte vyskúšam
-S možnosťami A a B nemám vlastnú skúsenosť. Mám SLZB-06M, ktoré dnes slúži ako Thread router pre Matter – na pokus ho viem prepnúť do režimu Zigbee routera alebo druhého koordinátora. Ak ťa to zaujíma, napíš do komentárov pod video alebo na ahoj@tinkermyhome.com – výsledok doplním sem.
+S možnosťami A a B nemám vlastnú skúsenosť. Mám SLZB-06M, ktoré dnes slúži ako Thread router pre Matter – na pokus ho viem prepnúť do režimu Zigbee routera alebo druhého koordinátora. Ak ťa to zaujíma, napíš mi na ahoj@tinkermyhome.com – výsledok doplním sem.
 :::
 
 ### A čo Z-Wave?

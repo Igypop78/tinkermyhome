@@ -48,6 +48,8 @@ If a smart bulb acts as a Zigbee router and you switch it off at the wall, it st
 
 **In one sentence:** Zigbee is the best value for sensors, but it needs an adapter and enough mains-powered devices.
 
+How to pick a Zigbee channel that doesn't fight with WiFi, and how to build a network with enough routers → [A robust Wi-Fi and Zigbee network](/en/my-home/robust-wifi-and-zigbee-network/).
+
 ## Z-Wave
 
 The principle is similar to Zigbee: a mesh network, its own adapter, pairing to one hub. The difference is the frequency. In Europe Z-Wave runs on **868 MHz**, so WiFi doesn't interfere and the range is bigger (for Z-Wave Long Range, manufacturers quote up to 2.4 km with line of sight).

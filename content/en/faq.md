@@ -54,6 +54,8 @@ Yes. I have a SmartEVSE wallbox, and in AI mode my AI Energy integration picks t
 WiFi is free, but with dozens of devices you need a good router. Zigbee and Z-Wave are built for smart homes and need an adapter. Matter is still young – I avoid it for now. Decide at the start. → [Zigbee, WiFi, Z-Wave or Matter](/en/start-here/zigbee-wifi-zwave-matter/)
 ? Which automations are really worth it?
 For us, the ones that **watch and warn**: an open freezer, running water, a power outage, a doorbell with a photo on the phone. Plus room-by-room heating, a cooker hood that turns on by itself and a gate that opens when we arrive. Automatic lights only where they make sense. → [7 automations that really work in our house](/en/my-home/best-automations/)
+? Which Zigbee channel should I pick so it doesn't clash with WiFi?
+Keep 2.4 GHz WiFi on channels **1, 6 or 11** at 20 MHz and put Zigbee where none of your WiFi is – on **15, 20 or 25**. Zigbee2MQTT starts on channel 11, right under WiFi 1 – then put WiFi on 6 and 11 and don't use channel 1 (that's my setup). Pick the Zigbee channel at the start, changing it means re-pairing. → [A robust Wi-Fi and Zigbee network](/en/my-home/robust-wifi-and-zigbee-network/#a-zigbee-channel-that-doesn-t-clash-with-wi-fi)
 ? Why does my smart bulb stop working when I flip the wall switch?
 It needs power all the time. Best is to keep it powered and turn the switch into a button – or use a smart relay with a detached input. → [Smart bulb and wall switch](/en/start-here/smart-bulb-and-wall-switch/)
 ? What is an ESP32 and do I need to code?
