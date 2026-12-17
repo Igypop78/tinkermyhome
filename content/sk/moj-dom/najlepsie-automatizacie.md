@@ -1,6 +1,6 @@
 ---
 id: best-automations
-cover: /img/clanky/titulky/automatizacie.jpg
+cover: /img/clanky/titulky/automatizacie-dom.jpg
 title: 7 automatizácií, ktoré u nás naozaj fungujú – a prečo medzi nimi nie sú svetlá
 description: Moje najlepšie automatizácie v Home Assistante po 13 rokoch smart domácnosti – príchod a odchod, chladnička, voda, kúrenie, výpadok elektriny, zvonček s kamerou, digestor a brána. Čo robia, ako ich mám zapojené a prečo medzi nimi nie sú svetlá.
 section: home

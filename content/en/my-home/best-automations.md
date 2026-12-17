@@ -1,6 +1,6 @@
 ---
 id: best-automations
-cover: /img/clanky/titulky/automatizacie.jpg
+cover: /img/clanky/titulky/automatizacie-dom.jpg
 title: 7 automations that really work in our house – and why lights aren't among them
 description: My best Home Assistant automations after 13 years of a smart home – arrivals and departures, the fridge, water, heating, power outages, a doorbell with a camera, the cooker hood and the gate. What they do, how they're wired and why lights aren't on the list.
 section: home
