@@ -48,6 +48,8 @@ Ak ti ako Zigbee router slúži smart žiarovka a vypneš ju klasickým vypína�
 
 **Jednou vetou:** Zigbee je najlepší pomer cena/výkon pre senzory, ale chce adaptér a dosť zariadení napájaných zo siete.
 
+Ako vybrať Zigbee kanál, aby sa nebil s WiFi, a ako postaviť sieť s dostatkom routerov → [Robustná Wi-Fi a Zigbee sieť](/moj-dom/robustna-wifi-a-zigbee-siet/).
+
 ## Z-Wave
 
 Princíp je podobný ako pri Zigbee: mesh sieť, vlastný adaptér, párovanie k jednej centrále. Rozdiel je vo frekvencii. Z-Wave v Európe beží na **868 MHz**, takže ho WiFi neruší a má väčší dosah (pri Z-Wave Long Range výrobcovia uvádzajú až 2,4 km pri priamej viditeľnosti).

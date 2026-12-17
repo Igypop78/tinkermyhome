@@ -56,6 +56,8 @@ U mňa ani raz. Bál som sa toho najviac a zbytočne. → [Život s elektromobil
 WiFi máš zadarmo, ale pri desiatkach zariadení potrebuješ dobrý router. Zigbee a Z-Wave sú stavané pre smart home a potrebujú adaptér. Matter je ešte mladý – ja sa mu zatiaľ vyhýbam. Rozhodni sa na začiatku. → [Zigbee, WiFi, Z-Wave alebo Matter](/zacni-tu/zigbee-wifi-zwave-matter/)
 ? Ktoré automatizácie sa naozaj oplatia?
 U nás tie, ktoré **strážia a upozornia**: otvorená mraznička, tečúca voda, výpadok elektriny, zvonček s fotkou na mobil. K tomu kúrenie izba po izbe, digestor, ktorý sa zapne sám, a brána, ktorá sa otvorí pri príchode. Automatické svetlá len tam, kde to dáva zmysel. → [7 automatizácií, ktoré u nás naozaj fungujú](/moj-dom/najlepsie-automatizacie/)
+? Ktorý Zigbee kanál zvoliť, aby nekolidoval s WiFi?
+Wi-Fi na 2,4 GHz drž na kanáloch **1, 6 alebo 11** so šírkou 20 MHz a Zigbee daj na **15, 20 alebo 25** – tam, kde žiadna tvoja Wi-Fi nie je. Zigbee2MQTT začína na kanáli 11, presne pod Wi-Fi 1 – vtedy daj Wi-Fi na 6 a 11 a kanál 1 nepoužívaj (tak to mám ja). Zigbee kanál vyber na začiatku, jeho zmena znamená párovanie. → [Robustná Wi-Fi a Zigbee sieť](/moj-dom/robustna-wifi-a-zigbee-siet/#zigbee-kanal-ktory-nekoliduje-s-wi-fi)
 ? Prečo smart žiarovka nefunguje, keď ju vypnem vypínačom?
 Potrebuje prúd stále. Najlepšie je nechať ju pod prúdom a z vypínača spraviť len tlačidlo – alebo použiť smart relé s odpojeným vstupom. → [Smart žiarovka a vypínač](/zacni-tu/smart-ziarovka-a-vypinac/)
 ? Čo je ESP32 a potrebujem vedieť programovať?
