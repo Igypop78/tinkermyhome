@@ -1,6 +1,6 @@
 ---
 id: ac-esp
-cover: /img/clanky/titulky/klima-esp.jpg
+cover: /img/clanky/titulky/klimatizacia.jpg
 title: Klimatizácia bez WiFi v Home Assistante – ako som oživil starý Samsung cez ESP32
 description: Klimatizácia nemá WiFi alebo ju výrobca prestal podporovať? Aké máš možnosti a návod, ako som klímu Samsung z roku 2015 pripojil do Home Assistanta lokálne cez ESP32 do 30 €.
 section: diy

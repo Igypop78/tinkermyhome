@@ -1,6 +1,6 @@
 ---
 id: ac-esp
-cover: /img/clanky/titulky/klima-esp.jpg
+cover: /img/clanky/titulky/klimatizacia.jpg
 title: An air conditioner without WiFi in Home Assistant – how I revived an old Samsung with an ESP32
 description: Your air conditioner has no WiFi, or the manufacturer dropped support? Your options, and a guide to how I connected a 2015 Samsung unit to Home Assistant locally with an ESP32 for under €30.
 section: diy
