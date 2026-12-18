@@ -6,6 +6,7 @@ description: Prečo každému odporúčam začať smart domácnosť centrálnym 
 section: energy
 level: 1
 date: 2026-11-16
+updated: 2026-12-18
 slug: zacni-meranim-spotreby
 tldr: 'Doma mám stovky smart zariadení a tisícky entít. Keby som však začínal odznova, prvé by bolo **centrálne meranie elektriny, vody a plynu**. Ukáže, kam energia ide, prezradí, čo práve beží (aj „hlúpe“ spotrebiče), postráži dom, keď nikto nie je doma, a nájde aj **únik vody**, ktorý inak nevidno. Na konci si **zahlasuj**, čo meriaš ty.'
 ---
@@ -13,6 +14,26 @@ tldr: 'Doma mám stovky smart zariadení a tisícky entít. Keby som však zač�
 Mám v dome tisícky entít a stovky smart zariadení. Často dostávam otázku: **ktoré z nich sú naozaj užitočné a čím by som začal, keby som to robil znova?**
 
 Odpoveď samozrejme závisí od toho, čo od inteligentnej domácnosti čakáš práve ty. Jedno však odporúčam každému: **začni centrálnym meraním spotreby elektriny, vody a plynu** (ak ho máš). Prečo?
+
+::youtube 8hIEPSzwsJU Meranie elektriny vo videu – Shelly 3EM-63 v rozvádzači, standby spotreba bytu a domu, hľadanie žrúta istič za ističom a čerpadlo, ktoré sa zasekávalo.
+:::chapters
+- 0:00 Dom v noci: 250 W nonstop
+- 0:23 Čo nemeriaš, nevieš zlepšiť
+- 0:41 Smart zásuvka vs. meranie v rozvádzači
+- 1:22 Shelly 3EM-63 #kolko-to-stoji
+- 1:53 Prečo mám 4 merania
+- 2:21 Máš fotovoltiku? Pozor, kde meriaš
+- 2:54 Na čo je meranie dobré
+- 3:05 Byt: chladnička a standby 15 W #2-uvidis-priebeh-nie-len-sucet
+- 3:49 Môj dom: 250 W, keď spíme
+- 4:15 Tisíc komárov umorí slona
+- 4:50 Nájdi žrúta: istič za ističom
+- 5:41 Notifikácia po odchode z domu #3-bezpecnost-spotreba-kopiruje-tvoje-spravanie
+- 6:27 Graf prezradí pokazený spotrebič #5-spoznas-aj-hlupe-spotrebice
+- 6:50 Čerpadlo, ktoré sa zasekávalo
+- 7:28 Fotovoltika: spotrebuj prebytky
+- 7:50 Meranie priamo z meniča
+:::
 
 ## 1. Uvidíš, či úspory naozaj fungujú
 

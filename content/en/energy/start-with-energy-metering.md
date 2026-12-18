@@ -6,6 +6,7 @@ description: Why I recommend starting any smart home with whole-house metering â
 section: energy
 level: 1
 date: 2026-11-16
+updated: 2026-12-18
 slug: start-with-energy-metering
 tldr: 'I have hundreds of smart devices and thousands of entities at home. But if I started again, the first thing would be **whole-house metering of electricity, water and gas**. It shows where the energy goes, tells you what is running (even "dumb" appliances), watches the house when nobody is home and even finds a **hidden water leak**. At the end, **vote** on what you measure.'
 ---
@@ -13,6 +14,26 @@ tldr: 'I have hundreds of smart devices and thousands of entities at home. But i
 I have thousands of entities and hundreds of smart devices at home. People often ask me: **which of them are really useful, and where would I start if I did it all again?**
 
 Of course, the answer depends on what *you* expect from a smart home. But there's one thing I recommend to everyone: **start with central metering of electricity, water and gas** (if you have gas). Why?
+
+::youtube 8hIEPSzwsJU Electricity metering on video (Slovak, with an English audio track) â€“ a Shelly 3EM-63 in the panel, standby usage of an apartment and a house, finding the energy hog breaker by breaker, and a pool pump that kept getting stuck.
+:::chapters
+- 0:00 My house at night: 250 W nonstop
+- 0:23 You can't improve what you don't measure
+- 0:41 Smart plug vs. metering in the panel
+- 1:22 Shelly 3EM-63 #what-it-costs
+- 1:53 Why I have 4 meters
+- 2:21 Got solar? Watch where you measure
+- 2:54 What metering is good for
+- 3:05 Apartment: fridge and 15 W standby #2-you-see-the-curve-not-just-the-total
+- 3:49 My house: 250 W while we sleep
+- 4:15 A thousand mosquitoes vs. an elephant
+- 4:50 Find the energy hog, breaker by breaker
+- 5:41 Notification after leaving home #3-security-consumption-mirrors-your-behaviour
+- 6:27 The chart reveals a broken appliance #5-you-ll-recognise-dumb-appliances-too
+- 6:50 The pool pump that kept getting stuck
+- 7:28 Solar: use your surplus
+- 7:50 Metering straight from the inverter
+:::
 
 ## 1. You'll see whether savings really work
 
