@@ -46,6 +46,24 @@ Toto je kategória, ktorá sa mi vrátila najviac.
 - **Dlho tečúca voda.** Vodu meriam priebežne, takže vidím okamžitý prietok. Keď voda tečie podozrivo dlho, príde správa – napríklad pri zaseknutom splachovači, ktorý by za deň vedel pustiť až 10 000 litrov. Viac v článku [Začni meraním spotreby](/energia/zacni-meranim-spotreby/), hotové automatizácie na skopírovanie sú v návode [Meranie vody a plynu](/diy/meranie-vody-a-plynu-esp32/#upozornenia-na-unik-vody).
 - **Voda na podlahe.** V kuchyni a kúpeľniach sú senzory zatopenia.
 
+Dverové senzory u nás nestrážia len chladničku. Sú na oknách a dverách, na šatníku, ktorý sa sám rozsvieti, na plynomere aj pri výpadku elektriny. Všetky využitia, ktoré mám vyskúšané, nápady od iných a ktorý senzor kúpiť, ukazujem v samostatnom videu:
+
+::youtube ntZ_epT4ONY Dverový senzor za 5 € vo videu – okno, ktoré vypne kúrenie, šatník, ktorý sa sám rozsvieti, mraznička, ktorú deti nezavreli, a ktorý senzor kúpiť (Aqara alebo IKEA).
+:::chapters
+- 0:00 Jeden senzor za pár eur
+- 0:36 Ako funguje: magnet a jazýček
+- 0:55 Otvorené okno vypne kúrenie #3-kurenie-ktore-naozaj-funguje
+- 1:26 Dvere: kto prišiel domov #1-prichod-a-odchod-kto-je-doma
+- 1:57 Šatník, ktorý sa sám rozsvieti
+- 2:45 Mraznička, ktorú deti nezavreli
+- 3:21 Plyn a výpadok prúdu #4-vypadok-elektriny-sprava-hned-aj-ked-nie-som-doma
+- 3:46 Nápady od iných: garáž, schránka, práčka
+- 4:38 Susedova korytnačka
+- 4:58 Ktorý senzor kúpiť: Aqara a IKEA
+- 5:49 Čomu sa vyhnúť: Wi‑Fi senzor
+- 6:05 Na čo ho použiješ ty?
+:::
+
 ## 3. Kúrenie, ktoré naozaj funguje
 
 V každej izbe je presne taká teplota, aká má byť. Znie to banálne, ale s jedným termostatom pre celý dom to nikdy nefungovalo.

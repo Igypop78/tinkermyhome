@@ -46,6 +46,24 @@ This is the category that has paid off the most.
 - **Water running for too long.** I meter water continuously, so I can see the current flow. When water runs suspiciously long, a message comes – for example with a stuck toilet flush that could let through up to 10,000 litres a day. More in [Start with energy metering](/en/energy/start-with-energy-metering/); ready-to-copy automations are in the [water and gas metering](/en/diy/water-and-gas-metering-esp32/#water-leak-alerts) guide.
 - **Water on the floor.** There are flood sensors in the kitchen and the bathrooms.
 
+Door sensors in our house don't just guard the fridge. They sit on windows and doors, on a wardrobe that lights itself up, on the gas meter and even watch for power outages. Everything I use them for, ideas from others and which sensor to buy are in a separate video:
+
+::youtube ntZ_epT4ONY The €5 door sensor on video (Slovak, with an English audio track) – a window that turns off the heating, a wardrobe that lights itself up, the freezer the kids left open, and which sensor to buy (Aqara or IKEA).
+:::chapters
+- 0:00 One sensor for a few euros
+- 0:36 How it works: magnet and reed switch
+- 0:55 An open window turns off the heating #3-heating-that-actually-works
+- 1:26 Doors: who just came home #1-arrivals-and-departures-who-s-home
+- 1:57 A wardrobe that lights itself up
+- 2:45 The freezer the kids left open
+- 3:21 Gas and power outages #4-power-outage-a-message-right-away-even-when-i-m-away
+- 3:46 Ideas from others: garage, mailbox, washer
+- 4:38 My neighbour's turtle
+- 4:58 Which sensor to buy: Aqara and IKEA
+- 5:49 What to avoid: Wi‑Fi sensors
+- 6:05 What would you use it for?
+:::
+
 ## 3. Heating that actually works
 
 Every room is exactly as warm as it should be. Sounds trivial, but it never worked with one thermostat for the whole house.
