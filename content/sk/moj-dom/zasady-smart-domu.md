@@ -19,7 +19,7 @@ Ak ťa zaujíma, ako som sa k nim dopracoval, prečítaj si [moju cestu smart do
 
 Každá vec sa raz pokazí. Pri smart domácnosti je možných porúch ešte viac: okrem samotného svetla či kúrenia môže vypadnúť aj riadiaca jednotka, sieť alebo internet. Predstav si, že máš všetky svetlá ovládané len cez centrálu a klasické vypínače si zrušil. Keď centrála vypadne, jednoducho si nezasvietiš.
 
-Preto vyberaj riešenia, pri ktorých koncové zariadenie ovládaš aj vtedy, keď je centrála nedostupná. Ideálne sú moduly, ktoré sa montujú za pôvodný vypínač (Shelly, Fibaro, Aqara, Sonoff a pod.). Vypínač funguje ďalej a smart ovládanie je len niečo navyše.
+Preto vyberaj riešenia, pri ktorých koncové zariadenie ovládaš aj vtedy, keď je centrála nedostupná. Ideálne sú moduly, ktoré sa montujú za pôvodný vypínač (Shelly, Fibaro, Aqara, Sonoff a pod.). Vypínač funguje ďalej a smart ovládanie je len niečo navyše. Ako na to, je v článku [Smart relé za vypínač](/moj-dom/smart-rele/).
 
 :::me Ako to mám ja
 Pri úpravách domu som chcel hlbšie inštalačné krabice, aby sa relé zmestilo za pôvodný vypínač. Servery, na ktorých beží Home Assistant, sú navyše zálohované batériou, takže krátky výpadok prúdu ich nevypne.

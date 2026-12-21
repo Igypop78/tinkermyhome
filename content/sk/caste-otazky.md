@@ -60,6 +60,10 @@ U nás tie, ktoré **strážia a upozornia**: otvorená mraznička, tečúca vod
 Wi-Fi na 2,4 GHz drž na kanáloch **1, 6 alebo 11** so šírkou 20 MHz a Zigbee daj na **15, 20 alebo 25** – tam, kde žiadna tvoja Wi-Fi nie je. Zigbee2MQTT začína na kanáli 11, presne pod Wi-Fi 1 – vtedy daj Wi-Fi na 6 a 11 a kanál 1 nepoužívaj (tak to mám ja). Zigbee kanál vyber na začiatku, jeho zmena znamená párovanie. → [Robustná Wi-Fi a Zigbee sieť](/moj-dom/robustna-wifi-a-zigbee-siet/#zigbee-kanal-ktory-nekoliduje-s-wi-fi)
 ? Prečo smart žiarovka nefunguje, keď ju vypnem vypínačom?
 Potrebuje prúd stále. Najlepšie je nechať ju pod prúdom a z vypínača spraviť len tlačidlo – alebo použiť smart relé s odpojeným vstupom. → [Smart žiarovka a vypínač](/zacni-tu/smart-ziarovka-a-vypinac/)
+? Potrebuje smart relé za vypínačom nulový vodič?
+Väčšina áno – relé musí byť stále napájané a s nulákom je to najspoľahlivejšie. Bez nuláku existujú moduly napájané cez svetlo (napr. Shelly 1L Gen3), pri LED však môže svetlo blikať a treba bypass. Ja som v byte bez nuláku dal relé do rozbočovacej krabice nad vypínačom, kde nulák bol. → [Smart relé za vypínač](/moj-dom/smart-rele/)
+? Čo je suché (bezpotenciálové) relé?
+Relé, ktorého kontakt je oddelený od napájania – len spojí dva vodiče, ako keby si stlačil tlačidlo. Používa sa na bránu, garáž alebo vstup termostatu na kotle, kam nesmie ísť 230 V. U mňa takto Shelly 1 Gen3 ovláda spoločnú bránu. → [Smart relé za vypínač](/moj-dom/smart-rele/#suche-bezpotencialove-rele)
 ? Čo je ESP32 a potrebujem vedieť programovať?
 Malá doska s WiFi a Bluetooth za pár eur. S ESPHome ju nahráš bez programovania a v Home Assistante sa objaví sama. → [ESP32 – moje projekty](/diy/esp32-moje-projekty/)
 ? Ako dostať spotrebu vody a plynu z fakturačných meračov do Home Assistanta?

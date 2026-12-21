@@ -19,7 +19,7 @@ If you want to know how I got to them, read [my smart home journey](/en/my-home/
 
 Everything breaks one day. A smart home has even more ways to fail: besides the light or the heating itself, the hub, the network or the internet can go down. Imagine all your lights are controlled only through the hub and you got rid of the normal switches. When the hub fails, you simply can't turn on the light.
 
-So choose solutions where you can still control the end device when the hub is unavailable. Modules that fit behind the original switch (Shelly, Fibaro, Aqara, Sonoff and similar) are ideal. The switch keeps working and smart control is just a bonus.
+So choose solutions where you can still control the end device when the hub is unavailable. Modules that fit behind the original switch (Shelly, Fibaro, Aqara, Sonoff and similar) are ideal. The switch keeps working and smart control is just a bonus. How to do it is in [Smart relay behind the wall switch](/en/my-home/smart-relay/).
 
 :::me How I do it
 When renovating the house I asked for deeper wall boxes so a relay fits behind the original switch. The servers running Home Assistant are also backed up by a battery, so a short power cut doesn't take them down.

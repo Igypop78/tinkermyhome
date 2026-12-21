@@ -62,7 +62,7 @@ Za pôvodný vypínač sa schová **smart relé** (napríklad Shelly 1 Mini Gen3
 
 Najrobustnejšie riešenie. Ak centrála vypadne, vypínač funguje ďalej, lebo relé ho počúva priamo. Nevýhoda: nemáš farbu ani teplotu svetla, stmievanie len so stmievacím modulom (napríklad Shelly Dimmer).
 
-**Kedy dáva zmysel:** pri väčšine svetiel v dome – chodba, kúpeľňa, komora, vonkajšie svetlá. Ak nepotrebuješ meniť farbu, smart žiarovku vôbec nepotrebuješ.
+**Kedy dáva zmysel:** pri väčšine svetiel v dome – chodba, kúpeľňa, komora, vonkajšie svetlá. Ak nepotrebuješ meniť farbu, smart žiarovku vôbec nepotrebuješ. Aké typy relé existujú a ktorý vybrať, rozoberám v článku [Smart relé za vypínač](/moj-dom/smart-rele/).
 
 ### 3. Smart relé + smart žiarovka („polovične smart“)
 

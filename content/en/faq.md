@@ -58,6 +58,10 @@ For us, the ones that **watch and warn**: an open freezer, running water, a powe
 Keep 2.4 GHz WiFi on channels **1, 6 or 11** at 20 MHz and put Zigbee where none of your WiFi is – on **15, 20 or 25**. Zigbee2MQTT starts on channel 11, right under WiFi 1 – then put WiFi on 6 and 11 and don't use channel 1 (that's my setup). Pick the Zigbee channel at the start, changing it means re-pairing. → [A robust Wi-Fi and Zigbee network](/en/my-home/robust-wifi-and-zigbee-network/#a-zigbee-channel-that-doesn-t-clash-with-wi-fi)
 ? Why does my smart bulb stop working when I flip the wall switch?
 It needs power all the time. Best is to keep it powered and turn the switch into a button – or use a smart relay with a detached input. → [Smart bulb and wall switch](/en/start-here/smart-bulb-and-wall-switch/)
+? Does a smart relay behind the switch need a neutral wire?
+Most do – the relay has to be powered all the time and a neutral is the most reliable way. There are no-neutral modules powered through the light (e.g. Shelly 1L Gen3), but LEDs may flicker and need a bypass. In my flat without a neutral I put the relay in the junction box above the switch, where the neutral was. → [Smart relay behind the wall switch](/en/my-home/smart-relay/)
+? What is a dry contact (potential-free) relay?
+A relay whose contact is isolated from its power supply – it just joins two wires, like pressing a button. It's used for gates, garage doors or a boiler's thermostat input, where 230 V must never go. My Shelly 1 Gen3 runs our shared gate this way. → [Smart relay behind the wall switch](/en/my-home/smart-relay/#dry-contact-potential-free-relay)
 ? What is an ESP32 and do I need to code?
 A small board with WiFi and Bluetooth for a few euros. With ESPHome you flash it without programming and it shows up in Home Assistant by itself. → [ESP32 – my projects](/en/diy/esp32-my-projects/)
 ? How do I get water and gas usage from the utility meters into Home Assistant?

@@ -62,7 +62,7 @@ A **smart relay** hides behind the original wall switch (for example Shelly 1 Mi
 
 The most robust option. If the hub goes down, the switch keeps working because the relay listens to it directly. The downside: no colour or colour temperature, and dimming only with a dimmer module (such as Shelly Dimmer).
 
-**When it makes sense:** for most lights in the house – hallway, bathroom, pantry, outdoor lights. If you don't need to change colour, you don't need a smart bulb at all.
+**When it makes sense:** for most lights in the house – hallway, bathroom, pantry, outdoor lights. If you don't need to change colour, you don't need a smart bulb at all. Which relay types exist and which to pick is in [Smart relay behind the wall switch](/en/my-home/smart-relay/).
 
 ### 3. Smart relay + smart bulb ("half smart")
 
