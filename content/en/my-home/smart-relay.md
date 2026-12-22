@@ -15,6 +15,27 @@ I switched off Home Assistant completely. Walked to the wall switch, click – a
 
 Just like the [door sensor](/en/my-home/best-automations/), it is one of the basic building blocks of a smart home for me. Its backbone, really. In this article: why I prefer it to smart bulbs, which types exist and which to pick, wiring diagrams, what you can use it for and what I struggled with when fitting them.
 
+::youtube zMybjCUtUZE Smart relays on video (Slovak, with an English audio track) – why the light works even without Home Assistant, which relay type to pick, what happened to my Shelly 2.5s and where I use about 30 relays at home.
+:::chapters
+- 0:00 I shut down Home Assistant, the light still works
+- 0:31 The problem with smart bulbs #smart-relay-or-smart-bulb
+- 0:51 What a smart relay behind the switch does #what-a-smart-relay-is
+- 1:42 Why I still have smart bulbs too
+- 2:43 Relays with and without a neutral wire #with-a-neutral-wire
+- 3:32 Power metering and double relays #with-power-metering-pm
+- 4:03 Dry contact relay: gate, garage, boiler #dry-contact-potential-free-relay
+- 4:48 Dimmers and LED strips #dimmer
+- 5:10 4 questions before you buy #how-to-choose-four-questions
+- 5:22 Wi-Fi, Zigbee or Z-Wave? #wifi-zigbee-or-z-wave
+- 7:08 30 relays in one house
+- 7:30 Shelly 2.5: 5 out of 7 ended up in the bin #not-only-the-good-parts-shelly-2-5
+- 7:55 The flat with no neutral wire #the-flat-no-neutral-at-the-switch
+- 8:21 Why I use push buttons instead of switches #push-buttons-instead-of-rocker-switches
+- 9:14 Blinds: what to plan ahead #shutters-plan-ahead
+- 9:48 Everywhere you can use a relay #where-you-can-use-a-smart-relay
+- 10:50 Summary and one warning #every-module-has-its-own-consumption
+:::
+
 ## What a smart relay is
 
 A **smart relay** is a small module that fits into the wall box behind a light switch. Inside it has a relay (an electrically operated switch), a radio (WiFi, Zigbee or Z-Wave) and an input for your existing switch. So the switch no longer switches the light directly – the relay does, and the relay listens to both the switch and Home Assistant.

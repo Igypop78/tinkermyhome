@@ -15,6 +15,27 @@ Vypol som celý Home Assistant. Prešiel som k vypínaču, cvak – a svetlo svi
 
 Podobne ako [dverový senzor](/moj-dom/najlepsie-automatizacie/) je to pre mňa jeden zo základných prvkov smart domu. Vlastne jeho kostra. V článku nájdeš, prečo ho mám radšej ako smart žiarovky, aké typy existujú a ktorý vybrať, schémy zapojenia, na čo všetko sa dá použiť a s čím som pri montáži bojoval.
 
+::youtube zMybjCUtUZE Smart relé vo videu – prečo svetlo svieti aj bez Home Assistanta, ktorý typ relé vybrať, čo sa stalo so Shelly 2.5 a kam všade som doma dal okolo 30 relé.
+:::chapters
+- 0:00 Vypol som Home Assistant, svetlo svieti
+- 0:31 Problém smart žiaroviek #smart-rele-alebo-smart-ziarovka
+- 0:51 Čo robí smart relé za vypínačom #co-je-smart-rele
+- 1:42 Prečo mám smart žiarovky aj ja
+- 2:43 Relé s nulákom a bez nuláku #s-nulovym-vodicom
+- 3:32 Meranie spotreby a dvojité relé #s-meranim-spotreby-pm
+- 4:03 Suché relé: brána, garáž, kotol #suche-bezpotencialove-rele
+- 4:48 Stmievač a LED pásy #stmievac
+- 5:10 4 otázky pri výbere #ako-vybrat-styri-otazky
+- 5:22 Wi-Fi, Zigbee alebo Z-Wave? #wifi-zigbee-alebo-z-wave
+- 7:08 30 relé v jednom dome
+- 7:30 Shelly 2.5: 5 zo 7 skončilo v koši #aby-to-nebolo-len-o-pozitivach-shelly-2-5
+- 7:55 Byt, kde chýbal nulák #byt-pri-vypinaci-chybal-nulak
+- 8:21 Prečo mám tlačidlá namiesto vypínačov #tlacidla-namiesto-koliskovych-vypinacov
+- 9:14 Žalúzie: na čo myslieť dopredu #zaluzie-mysliet-dopredu
+- 9:48 Kam všade sa dá relé dať #kam-vsade-sa-da-smart-rele-dat
+- 10:50 Zhrnutie a jedno upozornenie #kazdy-modul-ma-vlastnu-spotrebu
+:::
+
 ## Čo je smart relé
 
 **Smart relé** je malý modul, ktorý sa zmestí do inštalačnej krabice za vypínač. Vo vnútri má relé (elektricky ovládaný spínač), rádio (WiFi, Zigbee alebo Z-Wave) a vstup pre pôvodný vypínač. Svetlo teda nespína vypínač priamo, ale relé – a relé počúva vypínač aj Home Assistant.
