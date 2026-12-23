@@ -431,3 +431,54 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
     if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) { e.preventDefault(); open(); }
   });
 })();
+
+// Sviatočný režim: vypínač osvetlenia (platí na celom webe), tichý ohňostroj a „Náš rok“ z /api/live.
+(function () {
+  var root = document.documentElement, card = document.querySelector('.season');
+  if (!card || !root.dataset.season) return;
+  var btn = card.querySelector('[data-lights]'), state = card.querySelector('[data-lights-state]');
+  function show() {
+    var on = root.dataset.lights !== 'off';
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    state.textContent = on ? btn.dataset.on : btn.dataset.off;
+  }
+  show();
+  btn.addEventListener('click', function () {
+    if (root.dataset.lights === 'off') delete root.dataset.lights; else root.dataset.lights = 'off';
+    try { localStorage.setItem('lights', root.dataset.lights === 'off' ? 'off' : 'on'); } catch (e) {}
+    show();
+  });
+
+  if (root.dataset.season !== 'ny') return;
+  var now = new Date(), year = now.getFullYear() + (now.getMonth() > 5 ? 1 : 0), past = year - 1;
+  card.querySelector('[data-ny-year]').textContent = year + '!';
+  card.querySelector('[data-ny-prev]').textContent = past;
+
+  var sky = card.querySelector('[data-bursts]'), tpl = card.querySelector('.burst');
+  var cols = ['#FFD60A', '#FF9F0A', '#40C8E0', '#FF453A', '#30D158'];
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function boom() {
+    var g = tpl.cloneNode(true);
+    g.setAttribute('class', 'burst new');
+    g.style.setProperty('--c', cols[Math.floor(Math.random() * cols.length)]);
+    g.setAttribute('transform', 'translate(' + (660 + Math.random() * 420) + ' ' + (40 + Math.random() * 90) + ') scale(' + (0.8 + Math.random() * 0.9) + ')');
+    sky.appendChild(g);
+    setTimeout(function () { g.remove(); }, 1800);
+  }
+  card.querySelector('[data-fire]').addEventListener('click', function () {
+    for (var i = 0; i < (calm ? 2 : 9); i++) setTimeout(boom, i * 220);
+  });
+
+  liveData.then(function (d) {
+    var rows = ((d && d.months) || []).filter(function (r) { return r.m.slice(0, 4) === String(past); });
+    if (rows.length !== 12) return;   // súčet ukážeme, len keď máme celý rok
+    var f = new Intl.NumberFormat(root.lang === 'sk' ? 'sk-SK' : 'en-GB', { maximumFractionDigits: 0, useGrouping: 'always' });
+    var ok = true;
+    card.querySelectorAll('[data-ny]').forEach(function (el) {
+      var sum = 0;
+      rows.forEach(function (r) { if (typeof r[el.dataset.ny] !== 'number') ok = false; else sum += r[el.dataset.ny]; });
+      el.textContent = f.format(sum) + '\u00a0kWh';
+    });
+    card.querySelector('[data-ny-stats]').hidden = !ok;
+  });
+})();

@@ -9,6 +9,9 @@ Web **tinkermyhome.com** stavia a píše AI pre Igyho (GitHub Igypop78). Igy sch
 - `lib/markdown.mjs` – vlastný Markdown, `assets/` – CSS (iOS štýl), JS, favicon. `static/` sa kopíruje do koreňa (`_headers`).
 - Fotka autora: ak existuje `assets/igy.jpg` (štvorec, min. 200 px), použije sa namiesto krúžku „Ig“.
 
+## Sviatočný režim
+Vianoce a Nový rok (svetelná reťaz, sneh na logu, pozdrav na úvode) sa zapnú aj vypnú samy podľa dátumu v prehliadači – termíny `site.season`, texty `season` v `site.config.mjs`, kresba `lib/season.mjs`, štýly na konci `assets/style.css`. Ukážka mimo termínu: `/?sviatky=vianoce`, `/?sviatky=novyrok`, `/?sviatky=nie`.
+
 ## Jazyky a adresy
 - SK je hlavný jazyk v koreni (`/zacni-tu/<slug>/`), EN pod `/en/` (`/en/start-here/<slug>/`).
 - Každý článok má SK aj EN verziu s rovnakým `id` – tak sa prepojí prepínač jazyka. Slug sa prekladá.

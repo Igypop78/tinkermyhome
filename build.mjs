@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { markdown, frontMatter, esc, inline } from './lib/markdown.mjs';
+import { seasonCard, seasonHead } from './lib/season.mjs';
 import { site, sections, planned, projects, liveTiles, levels, t as T } from './site.config.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
@@ -177,16 +178,19 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;text=tinkermyhome&amp;display=swap">
 <link rel="stylesheet" href="/assets/style.css?v=${V}">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script>${seasonHead(site.season)}</script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">${lang === 'sk' ? 'Preskočiť na obsah' : 'Skip to content'}</a>
+<div class="garland" aria-hidden="true"></div>
 <header class="top wrap">
 <div class="bar">
 <div class="brand">
 <button class="switch" type="button" data-theme-toggle aria-label="${esc(L.theme)}">
 <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
 <path d="M8 28 L32 9 L56 28" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="snowcap" d="M6 25 Q5 21.500 8 19.500 L29 3.500 Q32 1.500 35 3.500 L56 19.500 Q59 21.500 58 25 Q55 26 53 22.500 Q48 23 46 17.500 Q41 18 38.500 12 Q32 6 25.500 12 Q23 18 18 17.500 Q16 23 11 22.500 Q9 26 6 25 Z"/>
 <rect class="track" x="12" y="35" width="40" height="22" rx="11"/><circle class="knob" cx="41" cy="46" r="8"/></svg>
 </button>
 <a class="wordmark" href="${L.home}">tinker<span>my</span>home</a>
@@ -372,6 +376,7 @@ function homePage(lang) {
   const fill = planned.filter((p) => p.section !== 'start' && !findById(p.id, lang)).slice(0, Math.max(0, 3 - latest.length)).map((p) => plannedCard(p, lang));
   const proRows = ['energy', 'diy', 'home', 'community'].map((k) => { const s = sec(k); return row({ href: secUrl(k, lang), title: s[lang].name, sub: s[lang].desc, color: s.color, iconName: s.icon }); });
   const body = `
+${seasonCard(L.season)}
 <section class="hero wrap">
 <div class="hero-text">
 <div class="hello">${avatar(52)}<span><b>${L.hello}</b><span>${L.helloSub}</span></span></div>
