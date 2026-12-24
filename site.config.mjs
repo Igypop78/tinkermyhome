@@ -38,7 +38,8 @@ export const site = {
   defaultLang: 'sk',
   langs: ['sk', 'en'],
   // Sviatočný režim (mesiac × 100 + deň): Vianoce od, Nový rok od, posledný deň. Každý rok sa zapne aj vypne sám.
-  season: { xmas: 1220, ny: 1231, end: 106 },
+  // video = video prianie v sviatočnom bloku (tlačidlo + prehrávač), zmizne spolu s blokom
+  season: { xmas: 1220, ny: 1231, end: 106, video: { id: 'UQ0qSFowgG4', len: '1:25' } },
   year: 2026,
 };
 
@@ -167,7 +168,7 @@ export const t = {
     ctaStart: 'Začni tu', ctaTour: 'Náš dom naživo',
     season: { aria: 'Sviatočný pozdrav', xmas: ['Veselé Vianoce!', 'Nech ti doma svieti všetko, čo má, a cez sviatky nič nespadne. A keby aj – my máme na chyby celý web.'],
       ny: ['Šťastný nový rok', 'Nech ti dom funguje, aj keď spadne internet. Ohňostroj máme tichý, nech sa nezľakne žiadny pes.'],
-      sign: 'Igy, Katka, Martin, Jakub a Megie', lights: 'Sviatočné osvetlenie', on: 'Zapnuté', off: 'Vypnuté', fire: 'Ohňostroj',
+      sign: 'Igy, Katka, Martin, Jakub a Megie', lights: 'Sviatočné osvetlenie', on: 'Zapnuté', off: 'Vypnuté', fire: 'Ohňostroj', video: 'Pozri naše video prianie',
       year: 'Náš rok', pv: 'vyrobila fotovoltika', home: 'spotreboval dom aj s autom', sell: 'predali sme do siete', buy: 'kúpili sme zo siete' },
     pulse: { title: 'Náš dom práve teraz', live: 'Naživo z Home Assistanta', pv: 'FVE práve teraz', soc: 'batéria', bal: 'bilancia domu dnes', auto: 'dnes dom išiel sám', today: 'dnes', month: 'tento mesiac', more: 'Mesiac po mesiaci a ďalšie čísla', how: 'Čísla posiela náš Home Assistant každých 5 minút. Nie sú to ukážkové hodnoty.' },
     vid: { badge: 'Nové video', watch: 'Pozrieť video', guide: 'Návod k videu', strip: 'Videá a návody k nim', stripSub: 'Ku každému videu je článok so schémou, kódom na skopírovanie a cenami.', both: 'video + návod', channel: 'Kanál na YouTube' },
@@ -205,7 +206,7 @@ export const t = {
     ctaStart: 'Start here', ctaTour: 'Our home, live',
     season: { aria: 'Season’s greetings', xmas: ['Merry Christmas!', 'May everything at home light up when it should and nothing crash over the holidays. And if it does – we have a whole website for mistakes.'],
       ny: ['Happy New Year', 'May your home keep working even when the internet goes down. Our fireworks are silent, so no dog gets scared.'],
-      sign: 'Igy, Katka, Martin, Jakub and Megie', lights: 'Holiday lights', on: 'On', off: 'Off', fire: 'Fireworks',
+      sign: 'Igy, Katka, Martin, Jakub and Megie', lights: 'Holiday lights', on: 'On', off: 'Off', fire: 'Fireworks', video: 'Watch our greeting',
       year: 'Our year', pv: 'produced by solar', home: 'used by the house and the car', sell: 'sold to the grid', buy: 'bought from the grid' },
     pulse: { title: 'Our house right now', live: 'Live from Home Assistant', pv: 'solar right now', soc: 'battery', bal: 'home balance today', auto: 'self-sufficient today', today: 'today', month: 'this month', more: 'Month by month and more numbers', how: 'Our Home Assistant sends these numbers every 5 minutes. They are not sample values.' },
     vid: { badge: 'New video', watch: 'Watch video', guide: 'Guide for the video', strip: 'Videos and their guides', stripSub: 'Every video has an article with the diagram, code to copy and prices (videos in Slovak, English audio track on YouTube).', both: 'video + guide', channel: 'YouTube channel' },

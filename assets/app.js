@@ -174,6 +174,17 @@ var liveData = (document.querySelector('[data-v], [data-year]') && window.fetch)
   document.querySelectorAll('a[data-yt]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); play(a.dataset.yt, 0); });
   });
+  // Sviatočný pozdrav: tlačidlo odkryje prehrávač pod pozdravom a spustí video.
+  document.querySelectorAll('[data-season-video]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      var fig = b.closest('.season').querySelector('.syt'), a = fig && fig.querySelector('[data-yt]');
+      if (!a) return;
+      e.preventDefault();
+      fig.hidden = false;
+      var f = play(a.dataset.yt, 0);
+      if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
   document.querySelectorAll('ol[data-ch]').forEach(function (ol) {
     var id = ol.dataset.ch;
     function jump(t) {

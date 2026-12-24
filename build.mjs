@@ -376,7 +376,7 @@ function homePage(lang) {
   const fill = planned.filter((p) => p.section !== 'start' && !findById(p.id, lang)).slice(0, Math.max(0, 3 - latest.length)).map((p) => plannedCard(p, lang));
   const proRows = ['energy', 'diy', 'home', 'community'].map((k) => { const s = sec(k); return row({ href: secUrl(k, lang), title: s[lang].name, sub: s[lang].desc, color: s.color, iconName: s.icon }); });
   const body = `
-${seasonCard(L.season)}
+${seasonCard(L.season, site.season.video)}
 <section class="hero wrap">
 <div class="hero-text">
 <div class="hello">${avatar(52)}<span><b>${L.hello}</b><span>${L.helloSub}</span></span></div>
