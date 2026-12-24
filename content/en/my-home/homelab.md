@@ -189,6 +189,8 @@ I don't measure the rack separately, but centrally at the breakers (Shelly 3EM).
 ![Power on the phase with the rack and the fridge – the dips are when the fridge isn't running](/img/clanky/homelab-meranie-graf.png)
 *Phase L2 power: about 145 W with the fridge, dips to ~90 W when the fridge stops. The rest is the rack and a few small things.*
 
+How I reach Home Assistant when I'm not home, and what a stranger sees, is in [Home Assistant remote access](/en/my-home/home-assistant-remote-access/).
+
 ## What I'd do differently today
 
 1. **I'd start on proper hardware right away.** Not on whatever was left in a drawer.

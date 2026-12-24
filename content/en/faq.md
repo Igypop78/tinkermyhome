@@ -74,6 +74,8 @@ From the water meter: an alert when water runs for 30 minutes non-stop (e.g. a s
 Either with an infrared transmitter that acts as the remote, or with an ESP32 connected to the communication wires inside. That is how my 2015 Samsung is connected, locally, for under €30, and the original remote still works. → [An air conditioner without WiFi in Home Assistant](/en/diy/air-conditioner-esp32-home-assistant/)
 ? Does a smart home need a dashboard or a wall tablet?
 It should run itself, but a dashboard shows you whether it really does – energy, heating, alarm. Instead of a tablet I have a Waveshare touch display for ~€80 connected to a mini PC, with an LED frame around it that shows the state of the house in colours. → [A wall dashboard at home](/en/my-home/wall-dashboard/)
+? How do I access Home Assistant away from home?
+The easiest way is the paid **Home Assistant Link** (€75 a year), the free one is a VPN such as **Tailscale** or **WireGuard**. I have a Cloudflare Tunnel with WireGuard next to it. A tunnel needs protection in front of the login, though. Don't open a router port straight to Home Assistant. → [Home Assistant remote access](/en/my-home/home-assistant-remote-access/)
 ? Should a smart home work without the internet?
 I think so – the house must work without the smart home, manual control stays, and I avoid the cloud. → [Smart home rules](/en/my-home/smart-home-rules/)
 :::

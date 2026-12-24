@@ -189,6 +189,8 @@ Rack nemeriam samostatne, ale centrálne pri ističoch (Shelly 3EM). Na tej iste
 ![Spotreba fázy s rackom a chladničkou – prepady sú chvíle, keď chladnička nebeží](/img/clanky/homelab-meranie-graf.png)
 *Spotreba fázy L2: okolo 145 W s chladničkou, prepady na ~90 W, keď chladnička stojí. Zvyšok sú rack a pár drobností.*
 
+Ako sa k Home Assistantu dostanem, keď nie som doma, a čo pri tom vidí cudzí človek, je v článku [Home Assistant mimo domu](/moj-dom/home-assistant-mimo-domu/).
+
 ## Čo by som dnes spravil inak
 
 1. **Začal by som rovno na poriadnom hardvéri.** Nie na tom, čo zostalo v šuplíku.

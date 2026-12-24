@@ -76,6 +76,8 @@ Z merania vodomeru: upozornenie, keď voda tečie 30 minút bez prestávky (napr
 Buď infračerveným vysielačom, ktorý sa tvári ako ovládač, alebo cez ESP32 pripojené na komunikačné vodiče vo vnútri. Ja mám takto lokálne pripojený Samsung z roku 2015, stálo to do 30 € a pôvodný ovládač funguje ďalej. → [Klimatizácia bez WiFi v Home Assistante](/diy/klimatizacia-esp32-home-assistant/)
 ? Potrebuje smart dom dashboard alebo tablet na stene?
 Má sa riadiť sám, ale dashboard ti ukáže, či to naozaj robí – energiu, kúrenie, stráženie. Ja mám namiesto tabletu dotykový displej Waveshare za ~80 € pripojený k mini PC a okolo neho LED rám, ktorý stav domu ukazuje farbami. → [Domáci dashboard na stene](/moj-dom/domaci-dashboard/)
+? Ako sa dostať k Home Assistantu mimo domu?
+Najjednoduchšie cez platený **Home Assistant Link** (75 € ročne), zadarmo cez VPN, napríklad **Tailscale** alebo **WireGuard**. Ja mám Cloudflare tunel a popri ňom WireGuard. Tunel však potrebuje ochranu ešte pred prihlásením. Port na routeri rovno do Home Assistanta neotváraj. → [Home Assistant mimo domu](/moj-dom/home-assistant-mimo-domu/)
 ? Musí smart dom fungovať aj bez internetu?
 Podľa mňa áno – dom musí fungovať aj bez smart home, ručné ovládanie zostáva a cloudu sa vyhýbam. → [6 zásad smart domu](/moj-dom/zasady-smart-domu/)
 :::
