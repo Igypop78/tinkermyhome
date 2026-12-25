@@ -235,7 +235,7 @@ openssl pkcs12 -export -inkey phone.key -in phone.pem -name "HA app" -keypbe PBE
 Once everything works, delete the key files from the computer and the phone. **If you lose the phone**, revoke the certificate in Client Certificates (Revoke) and log its session out in Home Assistant.
 
 :::me How I have it
-Tested on a **Google Pixel 10 Pro**. The app opens on mobile data too, without a VPN. I haven't tried it on an iPhone. According to the documentation, Wear OS won't use the installed certificate.
+Tested on a **Google Pixel 10 Pro**. The app opens on mobile data too, without a VPN. I haven't tried it on an iPhone. A viewer confirmed under the video that it works on their iPhone 16 too. According to the documentation, Wear OS won't use the installed certificate.
 :::
 
 ## A viewer's tip: Apple Home

@@ -235,7 +235,7 @@ openssl pkcs12 -export -inkey telefon.key -in telefon.pem -name "HA app" -keypbe
 Keď všetko funguje, súbory s kľúčom zmaž z počítača aj z telefónu. **Pri strate telefónu** zruš certifikát v Client Certificates (Revoke) a v Home Assistante odhlás jeho prihlásenie.
 
 :::me Ako to mám ja
-Vyskúšané na telefóne **Google Pixel 10 Pro**. Appka sa otvorí aj na mobilných dátach a bez VPN. Na iPhone som to neskúšal. Wear OS podľa dokumentácie nainštalovaný certifikát nepoužije.
+Vyskúšané na telefóne **Google Pixel 10 Pro**. Appka sa otvorí aj na mobilných dátach a bez VPN. Na iPhone som to neskúšal. Divák pod videom potvrdil, že mu to funguje aj na iPhone 16. Wear OS podľa dokumentácie nainštalovaný certifikát nepoužije.
 :::
 
 ## Tip od diváka: Apple Home
