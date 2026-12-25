@@ -215,6 +215,8 @@ template:
 The pulses are counted by **Home Assistant**. When you restart it or it’s unavailable for a while, turns in that time aren’t counted. The same goes for a flat battery in the sensor or a lost Zigbee signal. Method 2 solves that.
 :::
 
+Don’t want an ESP32 or code? Our reader Adam counts the pulses with a **Shelly Plus Uni** – [Gas meter in Shelly without programming](/en/from-your-homes/gas-meter-shelly-plus-uni/).
+
 ### Method 2: ESP32 and a reed module
 
 Same principle, but the **ESP itself** counts the pulses and sends finished numbers to Home Assistant. A Home Assistant restart doesn’t bother it – it keeps counting. And there is no battery, a USB charger powers the ESP. You do need a **cable** though: my gas meter is outside and the ESP is indoors, about **8 metres** of ordinary **three-core cable** between them, and it works without problems.

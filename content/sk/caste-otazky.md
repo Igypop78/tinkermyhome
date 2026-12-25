@@ -67,7 +67,7 @@ Relé, ktorého kontakt je oddelený od napájania – len spojí dva vodiče, a
 ? Čo je ESP32 a potrebujem vedieť programovať?
 Malá doska s WiFi a Bluetooth za pár eur. S ESPHome ju nahráš bez programovania a v Home Assistante sa objaví sama. → [ESP32 – moje projekty](/diy/esp32-moje-projekty/)
 ? Ako dostať spotrebu vody a plynu z fakturačných meračov do Home Assistanta?
-Impulzmi: na vodomer indukčný snímač (koliesko s kovom, u mňa 1 otáčka = 1 l), na plynomer reed snímač (magnet v poslednom koliesku, 0,01 m³). Impulzy počíta ESP32 a posiela spotrebu, prietok aj výkon plynu do Energy panela. Na plyn stačí aj dverový Zigbee senzor s reed trubičkou na kábliku – vtedy impulzy počíta Home Assistant. Do merača sa nezasahuje. → [Meranie vody a plynu cez ESP32](/diy/meranie-vody-a-plynu-esp32/)
+Impulzmi: na vodomer indukčný snímač (koliesko s kovom, u mňa 1 otáčka = 1 l), na plynomer reed snímač (magnet v poslednom koliesku, 0,01 m³). Impulzy počíta ESP32 a posiela spotrebu, prietok aj výkon plynu do Energy panela. Na plyn stačí aj dverový Zigbee senzor s reed trubičkou na kábliku – vtedy impulzy počíta Home Assistant. Do merača sa nezasahuje. → [Meranie vody a plynu cez ESP32](/diy/meranie-vody-a-plynu-esp32/) · bez ESP32 a kódu: [Plynomer v Shelly](/z-vasich-domov/plynomer-shelly-plus-uni/)
 ? Je legálne dať snímač k plynomeru alebo vodomeru?
 Predpis, ktorý by zakazoval pasívny snímač pri merači, som na Slovensku ani v Česku nenašiel. Zákon trestá zásah do merača a porušenú plombu – tú preto nechaj na pokoji, pri merači nepoužívaj magnet a pri montáži plombu odfoť. → [Je meranie plynomera legálne?](/diy/meranie-vody-a-plynu-esp32/#je-meranie-plynomera-a-vodomera-legalne)
 ? Ako ma Home Assistant upozorní na únik vody?

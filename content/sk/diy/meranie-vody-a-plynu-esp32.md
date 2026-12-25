@@ -215,6 +215,8 @@ template:
 Impulzy počíta **Home Assistant**. Keď ho reštartuješ alebo je chvíľu nedostupný, otáčky v tom čase sa nezapočítajú. Rovnako keď sa vybije batéria v senzore alebo vypadne Zigbee signál. To rieši spôsob 2.
 :::
 
+Nechceš ESP32 ani kód? Čitateľ Adam počíta impulzy cez **Shelly Plus Uni** – [Plynomer v Shelly bez programovania](/z-vasich-domov/plynomer-shelly-plus-uni/).
+
 ### Spôsob 2: ESP32 a reed modul
 
 Princíp je rovnaký, ale impulzy počíta **samotné ESP** a do Home Assistanta posiela hotové čísla. Reštart Home Assistanta mu nevadí – počíta ďalej. A batériu neriešiš, ESP napája USB nabíjačka. Musíš však dotiahnuť **kábel**: ja mám plynomer vonku a ESP doma, medzi nimi asi **8 metrov** obyčajného **trojžilového kábla** a funguje to bez problémov.

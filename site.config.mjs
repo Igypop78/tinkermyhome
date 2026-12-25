@@ -35,6 +35,11 @@ export const site = {
       sk: { place: 'západné Slovensko', bio: 'Konzultant v oblasti informačnej a kybernetickej bezpečnosti s dlhoročnou praxou. Automatizácii domácnosti sa venuje od roku 2015, keď sa mu do rúk dostali prvé zariadenia Sonoff a Aqara. Dnes sa zameriava na Home Assistant, vlastné IoT zariadenia, elektroniku, automatizáciu kúrenia a energetický manažment – s dôrazom na bezpečnosť, spoľahlivosť, lokálnu autonómiu a nezávislosť od cloudu.' },
       en: { place: 'western Slovakia', bio: 'Information and cyber security consultant with many years of practice. He has been automating his home since 2015, when his first Sonoff and Aqara devices arrived. Today he focuses on Home Assistant, his own IoT devices, electronics, heating automation and energy management – with an emphasis on security, reliability, local autonomy and independence from the cloud.' },
     },
+    adam: {
+      name: 'Adam', photo: '/img/autori/adam.jpg',
+      sk: { place: 'čitateľ', bio: 'Domácnosť má postavenú na zariadeniach Shelly a Shelly Cloude. Plyn meria cez Shelly Plus Uni a chystá si prehľad celej spotreby domácnosti v Grafane.' },
+      en: { place: 'reader', bio: 'His home runs on Shelly devices and Shelly Cloud. He tracks gas with a Shelly Plus Uni and is planning a Grafana overview of the whole household’s usage.' },
+    },
   },
   defaultLang: 'sk',
   langs: ['sk', 'en'],
