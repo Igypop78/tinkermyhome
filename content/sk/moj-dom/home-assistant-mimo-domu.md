@@ -46,6 +46,23 @@ Nie som bezpečnostný expert. Doma používam **Cloudflare tunel** a **WireGuar
 Mám **Cloudflare tunel** a popri ňom **WireGuard**. Tunel preto, že nemusím mať stále zapnutú VPN a dostanem sa domov aj z počítača, kde VPN rozbehať neviem.
 :::
 
+## Čo hrozí, keď sa niekto dostane dnu
+
+Nejde len o to, že ti bude blikať svetlami:
+
+1. **Pozerá sa.** Vidí, kedy si doma a kedy nie, kedy chodíš spať, a ak tam máš kamery, tak aj obraz z nich. Pre zlodeja je to hotový rozvrh.
+2. **Ovláda.** Svetlá, kúrenie, zásuvky, a ak ich tam máš pripojené, tak aj alarm alebo zámky.
+3. **Spravuje.** So správcovským účtom si vie doinštalovať vlastný program, dostať sa k uloženým prístupom do iných služieb a odtiaľ skúšať ďalšie zariadenia v tvojej sieti.
+
+Preto maj správcovský účet len ty a ostatným daj bežný. Aj ten síce zariadenia ovláda, ale nastavenia nezmení.
+
+:::warn Máš podozrenie, že je niekto dnu?
+1. Vypni prístup zvonku.
+2. V profile v časti **Zabezpečenie** odhlás všetky zariadenia a zmaž dlhodobé tokeny, ktoré nepoznáš.
+3. Zmeň heslá všetkým účtom a zmaž účty, ktoré nepoznáš.
+4. Ak mal správcovský účet, obnov zálohu spred útoku a zmeň aj heslá k službám, ktoré máš v Home Assistante pripojené.
+:::
+
 ## Prečo nestačí dobré heslo
 
 V roku 2023 našli v Home Assistante chybu, ktorá umožnila **obísť prihlásenie**. Bola tam od roku 2017 a týkala sa inštalácií so Supervisorom. Oprava prišla dotknutým automaticky a tvorcovia nepočuli o nikom, koho by cez ňu hackli. Heslo ani dvojfaktor by však nepomohli.

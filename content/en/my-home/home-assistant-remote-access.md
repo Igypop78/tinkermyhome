@@ -46,6 +46,23 @@ A **public IP address** is one that can be reached directly from the internet. S
 I have a **Cloudflare Tunnel** and **WireGuard** next to it. The tunnel, because I don't have to keep a VPN on all the time and I can also get home from a computer where I can't get a VPN running.
 :::
 
+## What happens if someone gets in
+
+It's not just about them flashing your lights:
+
+1. **They watch.** They see when you're home and when you're not, when you go to sleep, and if you have cameras there, their picture too. For a burglar that's a ready-made schedule.
+2. **They control.** Lights, heating, sockets, and if you've connected them, the alarm or locks too.
+3. **They administer.** With an administrator account they can install their own program, get to the saved access to your other services and try other devices on your network from there.
+
+So keep the administrator account to yourself and give everyone else a regular one. That one still controls devices, but it can't change the settings.
+
+:::warn Do you suspect someone is in?
+1. Turn off outside access.
+2. In your profile, under **Security**, log out all devices and delete any long-lived tokens you don't recognise.
+3. Change the passwords of all accounts and delete accounts you don't recognise.
+4. If they had an administrator account, restore a backup from before the attack and change the passwords of the services connected to Home Assistant too.
+:::
+
 ## Why a good password isn't enough
 
 In 2023 a bug was found in Home Assistant that made it possible to **bypass the login**. It had been there since 2017 and affected installations with the Supervisor. Affected users got the fix automatically, and the developers hadn't heard of anyone being hacked through it. But neither a password nor two-factor authentication would have helped.
