@@ -15,6 +15,22 @@ You install Home Assistant, put it on your phone and everything works. Then you 
 
 That's not a bug, it's an advantage. Automations keep running without you. So the first question is whether you need access from outside at all. If you do, here are five ways, each with the same check: **what does a stranger see when they come to your door?**
 
+::youtube FXkc8zbLF6E Home Assistant remote access on video (Slovak, with an English audio track) – five ways, what a stranger sees with each one, what they cost over 5 years and the mistake I made with my tunnel.
+:::chapters
+- 0:00 What a stranger sees
+- 0:27 Why you can’t see Home Assistant from outside
+- 1:11 What can happen if someone gets in #what-happens-if-someone-gets-in
+- 2:02 Way 1: open port #way-1-an-open-port
+- 2:36 Why a strong password isn’t enough #why-a-good-password-isn-t-enough
+- 3:20 Way 2: Home Assistant Link #way-2-home-assistant-link
+- 4:18 Ways 3 and 4: Tailscale and WireGuard #way-3-tailscale
+- 5:28 Way 5: Cloudflare Tunnel, and my mistake #way-5-a-cloudflare-tunnel
+- 6:15 The fix: another door before the login #protection-an-e-mail-code-before-the-login
+- 7:08 Comparison and 5-year cost #five-ways-side-by-side
+- 7:56 Which one to choose #which-one-i-d-pick
+- 8:51 Check what a stranger sees at your home #a-one-minute-test-what-a-stranger-sees
+:::
+
 :::info Where this comes from
 I'm not a security expert. At home I use a **Cloudflare Tunnel** and **WireGuard**. I describe Home Assistant Link, Tailscale and the open port based on the official documentation. Prices are from 24 December 2026.
 :::

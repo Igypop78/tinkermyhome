@@ -15,6 +15,22 @@ Nainštaluješ Home Assistant, dáš si ho do mobilu a všetko funguje. Potom od
 
 Nie je to chyba, ale výhoda. Automatizácie bežia aj bez teba. Prvá otázka preto znie, či prístup zvonku vôbec potrebuješ. Ak áno, tu je päť ciest a pri každej tá istá kontrola: **čo uvidí cudzí človek, keď príde k tvojim dverám?**
 
+::youtube FXkc8zbLF6E Home Assistant mimo domu vo videu – päť ciest, čo pri každej uvidí cudzí človek, koľko stoja za 5 rokov a akú chybu som spravil s tunelom ja.
+:::chapters
+- 0:00 Toto uvidí cudzí človek
+- 0:27 Prečo Home Assistant zvonku nevidíš
+- 1:11 Čo hrozí, keď sa niekto dostane dnu #co-hrozi-ked-sa-niekto-dostane-dnu
+- 2:02 Cesta 1: otvorený port #cesta-1-otvoreny-port
+- 2:36 Prečo nestačí silné heslo #preco-nestaci-dobre-heslo
+- 3:20 Cesta 2: Home Assistant Link #cesta-2-home-assistant-link
+- 4:18 Cesta 3 a 4: Tailscale a WireGuard #cesta-3-tailscale
+- 5:28 Cesta 5: Cloudflare tunel a moja chyba #cesta-5-cloudflare-tunel
+- 6:15 Oprava: ďalšie dvere pred prihlásením #ochrana-kod-z-e-mailu-pred-prihlasenim
+- 7:08 Porovnanie a ceny za 5 rokov #pat-ciest-vedla-seba
+- 7:56 Ktorú cestu si vybrať #ktoru-by-som-vybral
+- 8:51 Vyskúšaj, čo uvidí cudzí človek u teba #skuska-na-minutu-co-vidi-cudzi
+:::
+
 :::info Odkiaľ to viem
 Nie som bezpečnostný expert. Doma používam **Cloudflare tunel** a **WireGuard**. Home Assistant Link, Tailscale a otvorený port opisujem podľa oficiálnej dokumentácie. Ceny sú z 24. 12. 2026.
 :::

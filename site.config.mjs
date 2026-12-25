@@ -8,7 +8,7 @@ export const site = {
   github: 'https://github.com/Igypop78',
   youtube: 'https://www.youtube.com/@TinkerMyHome',
   // najnovšie video na úvode (sekcia Videá)
-  latestVideo: { id: 'zMybjCUtUZE', sk: 'Smart relé za pár eur: 30 kusov, 10 rokov, a toto by som kúpil dnes', en: 'Smart relays for a few euros: 30 units, 10 years, and what I would buy today', len: '11:26' },
+  latestVideo: { id: 'FXkc8zbLF6E', sk: 'Kto vidí tvoj Home Assistant? 5 ciest domov, riziká a ceny', en: 'Who can see your Home Assistant? 5 ways to access it remotely, risks and costs', len: '9:32' },
   // údaje o videách pre Google (VideoObject). date = deň zverejnenia na YouTube; bez neho sa použije dátum článku.
   videos: {
     'BzZWU2o-ohQ': { date: '2026-11-10', len: '8:45' },
@@ -20,6 +20,7 @@ export const site = {
     '8hIEPSzwsJU': { date: '2026-12-18', len: '8:35' },
     'ntZ_epT4ONY': { date: '2026-12-19', len: '6:42' },
     'zMybjCUtUZE': { date: '2026-12-22', len: '11:26' },
+    'FXkc8zbLF6E': { date: '2026-12-25', len: '9:32' },
   },
   // Cloudflare Web Analytics (bez cookies): token z Cloudflare → Analytics & Logs → Web Analytics → Add a site.
   // Prázdne = skript sa nevkladá (dá sa zapnúť aj automaticky v Cloudflare bez zmeny kódu).
