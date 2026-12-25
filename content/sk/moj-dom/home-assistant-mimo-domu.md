@@ -238,6 +238,16 @@ Keď všetko funguje, súbory s kľúčom zmaž z počítača aj z telefónu. **
 Vyskúšané na telefóne **Google Pixel 10 Pro**. Appka sa otvorí aj na mobilných dátach a bez VPN. Na iPhone som to neskúšal. Wear OS podľa dokumentácie nainštalovaný certifikát nepoužije.
 :::
 
+## Tip od diváka: Apple Home
+
+Pod videom sa ozvala ešte jedna cesta. Ak máš doma iPhone a **HomePod alebo Apple TV**, Home Assistant vie cez integráciu [HomeKit Bridge](https://www.home-assistant.io/integrations/homekit/) poslať vybrané zariadenia do aplikácie Apple Domácnosť. Mimo domu ich potom ovládaš cez ňu, HomePod alebo Apple TV funguje ako [domáca centrála](https://support.apple.com/en-us/102557). Na routeri nič neotváraš a Home Assistant ostane zavretý doma.
+
+- **Uvidíš len to, čo si vyberieš.** Nie celý Home Assistant s dashboardmi a nastaveniami.
+- **Bez HomePodu alebo Apple TV to mimo domu nejde** a Android aplikáciu Domácnosť nemá.
+- **Dvere sú tu tvoj účet Apple.** Maj na ňom silné heslo a dvojfaktorové overenie. Zámky a alarm pridaj, len ak ich zvonku naozaj potrebuješ.
+
+Doma to nemám, píšem to podľa dokumentácie Home Assistanta a Apple.
+
 ## Skúška na minútu: čo vidí cudzí
 
 1. Vypni na mobile WiFi aj VPN.

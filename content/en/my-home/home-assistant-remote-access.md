@@ -238,6 +238,16 @@ Once everything works, delete the key files from the computer and the phone. **I
 Tested on a **Google Pixel 10 Pro**. The app opens on mobile data too, without a VPN. I haven't tried it on an iPhone. According to the documentation, Wear OS won't use the installed certificate.
 :::
 
+## A viewer's tip: Apple Home
+
+One more way came up in the comments under the video. If you have an iPhone and a **HomePod or an Apple TV** at home, Home Assistant can pass selected devices to the Apple Home app through the [HomeKit Bridge](https://www.home-assistant.io/integrations/homekit/) integration. Away from home you then control them from that app, with the HomePod or Apple TV acting as a [home hub](https://support.apple.com/en-us/102557). You open nothing on the router and Home Assistant stays closed at home.
+
+- **You only see what you pick.** Not the whole Home Assistant with its dashboards and settings.
+- **Without a HomePod or an Apple TV it doesn't work away from home**, and there is no Home app for Android.
+- **The door here is your Apple Account.** Give it a strong password and two-factor authentication. Add locks and the alarm only if you really need them from outside.
+
+I don't have this at home, so this is based on the Home Assistant and Apple documentation.
+
 ## A one-minute test: what a stranger sees
 
 1. Turn off WiFi and the VPN on your phone.
