@@ -35,10 +35,11 @@ export const site = {
       sk: { place: 'západné Slovensko', bio: 'Konzultant v oblasti informačnej a kybernetickej bezpečnosti s dlhoročnou praxou. Automatizácii domácnosti sa venuje od roku 2015, keď sa mu do rúk dostali prvé zariadenia Sonoff a Aqara. Dnes sa zameriava na Home Assistant, vlastné IoT zariadenia, elektroniku, automatizáciu kúrenia a energetický manažment – s dôrazom na bezpečnosť, spoľahlivosť, lokálnu autonómiu a nezávislosť od cloudu.' },
       en: { place: 'western Slovakia', bio: 'Information and cyber security consultant with many years of practice. He has been automating his home since 2015, when his first Sonoff and Aqara devices arrived. Today he focuses on Home Assistant, his own IoT devices, electronics, heating automation and energy management – with an emphasis on security, reliability, local autonomy and independence from the cloud.' },
     },
-    adam: {
-      name: 'Adam', photo: '/img/autori/adam.jpg',
-      sk: { place: 'čitateľ', bio: 'Domácnosť má postavenú na zariadeniach Shelly a Shelly Cloude. Plyn meria cez Shelly Plus Uni a chystá si prehľad celej spotreby domácnosti v Grafane.' },
-      en: { place: 'reader', bio: 'His home runs on Shelly devices and Shelly Cloud. He tracks gas with a Shelly Plus Uni and is planning a Grafana overview of the whole household’s usage.' },
+    'adam-holka': {
+      name: 'Adam Holka', photo: '/img/autori/adam-holka.jpg',
+      linkedin: 'https://www.linkedin.com/in/adam-holka-350482283/',
+      sk: { place: 'čitateľ', bio: 'Sieťový technik so zameraním na návrh, budovanie a správu IT infraštruktúry. Venuje sa sieťovým technológiám, bezdrôtovým sieťam, systémovej administrácii a monitoringu. Vo voľnom čase sa zaujíma o elektrotechniku, automatizáciu, IoT a smart home riešenia. Vo vlastných projektoch sa venuje aj vzdialenému monitoringu, zberu a analýze dát, energetickej efektivite a prepájaniu rôznych technológií do funkčných celkov.' },
+      en: { place: 'reader', bio: 'Network technician focused on designing, building and managing IT infrastructure. He works with network technologies, wireless networks, system administration and monitoring. In his free time he is into electrical engineering, automation, IoT and smart home solutions. His own projects also cover remote monitoring, data collection and analysis, energy efficiency and connecting different technologies into working systems.' },
     },
   },
   defaultLang: 'sk',

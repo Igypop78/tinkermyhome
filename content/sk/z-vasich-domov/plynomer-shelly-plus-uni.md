@@ -1,6 +1,6 @@
 ---
 id: plynomer-shelly
-author: adam
+author: adam-holka
 cover: /img/clanky/titulky/plynomer-shelly.jpg
 title: Plynomer v Shelly bez programovania – snímač za 1 € a dva vzorce
 description: Ako Adam meria spotrebu plynu cez Shelly Plus Uni a magnetický kontakt za 1 €. Zapojenie, vzorce pre m³ a m³/h, bez ESP32 a bez kódu.
@@ -14,10 +14,10 @@ tldr: 'Na plynomer som zospodu nalepil **magnetický kontakt za 1 €** a dvoma 
 ---
 
 :::info Z vašich domov
-Tento článok som nepísal ja, ale čitateľ **Adam**. Vyšiel z môjho návodu na [meranie vody a plynu](/diy/meranie-vody-a-plynu-esp32/) a spravil si jednoduchšiu verziu so Shelly. Riešenie aj čísla sú Adamove, ja som text spracoval z jeho správ do štýlu webu.
+Tento článok som nepísal ja, ale čitateľ **Adam Holka**. Vyšiel z môjho návodu na [meranie vody a plynu](/diy/meranie-vody-a-plynu-esp32/) a spravil si jednoduchšiu verziu so Shelly. Riešenie aj čísla sú Adamove, ja som text spracoval z jeho správ do štýlu webu.
 :::
 
-Igyho nápad snímať **plynomer** magnetickým kontaktom sa mi zapáčil. Namiesto ESP32 som použil **Shelly Plus Uni**, ktorá má vlastný vstup na počítanie impulzov. Snímač som nalepil od oka a počíta bez ďalšieho ladenia.
+Igyho nápad snímať **plynomer** magnetickým kontaktom sa mi zapáčil. Namiesto ESP32 som použil **Shelly Plus Uni**, ktorá má vlastný vstup na počítanie impulzov. Doma mi už roky beží na iné veci a tento vstup mala voľný. Snímač som nalepil od oka a počíta bez ďalšieho ladenia.
 
 :::warn Pozor – do plynomera nezasahuj
 Plynomer je fakturačné meradlo a nie je tvoj. Snímač sa lepí len zvonka. **Nevŕtaj, nesiahaj na plomby a nikdy k plynomeru neprikladaj magnet**, ani na skúšku.
@@ -29,7 +29,7 @@ Plynomer je fakturačné meradlo a nie je tvoj. Snímač sa lepí len zvonka. **
 |---|---|---|
 | Plynomer | Elster BK-G4MT, na štítku „1 imp = 0,01 m³“ | – |
 | Snímač | magnetický (jazýčkový) kontakt MC-38 na okná a dvere | 1 € |
-| Modul | Shelly Plus Uni | – |
+| Modul | Shelly Plus Uni | už som ju mal |
 | Napájanie | 24 V DC adaptér zo zariadenia MikroTik | mal som doma |
 | Kábel | telefónny kábel, 10 m | asi 11 € za 100 m |
 | Ochrana kábla vonku | chránička odolná voči UV | – |
@@ -60,7 +60,11 @@ Pri každej otáčke kolieska sa kontakt raz spojí. Podľa štítku je to **0,0
 Na poradí vodičov snímača nezáleží, je to obyčajný spínač. Shelly má aj ďalšie čierne vodiče, tie patria k výstupom.
 
 ![Inštalačná krabica so Shelly Plus Uni, svorkami a káblami](/img/clanky/plynomer-shelly-zapojenie.jpg)
-*Shelly Plus Uni a svorky v krabici.*
+*Shelly Plus Uni v krabici. Väčšina svoriek patrí iným snímačom, nie plynomeru.*
+
+Neľakaj sa množstva káblov na fotke. Tá istá Shelly číta aj **teplomery 1-Wire** (vonkajšia teplota a voda v nádržiach), podľa ktorých mi bežia scény, a **plaváky** na digitálnych vstupoch. Samotný plynomer potrebuje len zapojenie z tabuľky vyššie.
+
+Nový modul som kvôli plynu kupovať nechcel. Sieť, IoT a kamery mi už berú vyše 200 W nepretržite, preto spájam všetko, čo sa dá a dáva zmysel.
 
 :::tip Lacný kábel na impulzy
 Na jednoduché signály, ako je tento, používam **telefónny kábel**. Je výrazne lacnejší než FTP. Žily som spojil po dvoch: dve na GND, dve na COUNT IN. Odskúšaný ho mám aj na 40 metroch v prostredí bez elektromagnetického rušenia. Na snímače 1-Wire by som si ho však netrúfol použiť.
@@ -90,6 +94,24 @@ V aplikácii mám graf spotreby po hodinách. Od obeda 24. do obeda 25. decembra
 ![Graf spotreby plynu za 24 hodín v aplikácii Shelly, spolu 10,7 m³](/img/clanky/plynomer-shelly-graf.jpg)
 *Spotreba plynu za 24 hodín v aplikácii Shelly.*
 
+## Ako presne to počíta
+
+Na začiatku som si odfotil počítadlo v Shelly aj stav plynomera a o niekoľko hodín znova. Porovnanie som dal prepočítať AI a vyšla **zhoda 100 %**. Je to zatiaľ len niekoľko hodín, po mesiaci to zopakujem a uvidím, ako to sedí dlhodobo.
+
+:::tip Skontroluj si to aj ty
+Odfoť naraz plynomer a obrazovku Shelly a o niekoľko hodín to zopakuj. **O koľko pribudlo na plynomere, o toľko má pribudnúť aj v Shelly.** Ak v Shelly pribudlo menej, snímač niektoré otáčky nezachytil a treba ho posunúť.
+:::
+
+## Kde sú uložené dáta
+
+Namerané dáta sa ukladajú **v Shelly Cloude**, nie v zariadení. Reštart ich nevymaže, to som vyskúšal. Podľa dokumentácie tam zostávajú tri roky. Raz za čas si ich aj tak exportujem do **CSV**, aby som mal vlastný archív.
+
+S CSV potom pracujem ďalej: dávam ho analyzovať AI. Vďaka mesačnému auditu z údajov Shelly Pro 3EM a pár zásuvkám a relé som presunul napríklad ohrev teplej vody do nízkej tarify. **Šetrím tak stovky eur ročne** a už len tým sa mi investícia do smart domu vyplatila.
+
+:::warn Kupuješ alebo predávaš použitú Shelly?
+Dáta v cloude sú viazané na zariadenie. Keď som kúpil Pro 3EM z druhej ruky, aj po prevode na nového majiteľa v ňom boli údaje spred dvoch rokov. Musel som ich vymazať. **Pred predajom si preto dáta vymaž.**
+:::
+
 ## Čo mi chýba
 
 - **Plyn na dashboarde.** Neprišiel som na to, ako pridať počítadlo do dashboardu v aplikácii Shelly.
@@ -98,7 +120,7 @@ V aplikácii mám graf spotreby po hodinách. Od obeda 24. do obeda 25. decembra
 
 ## Čo plánujem ďalej
 
-Chcem mať celú spotrebu domácnosti na jednom mieste, v **Grafane**. Mám Shelly 3EM, plyn už tiež počítam a na vodomer je na ceste kapacitný snímač, ktorý pripojím na ďalšiu Shelly Uni.
+Chcem mať celú spotrebu domácnosti na jednom mieste, v **Grafane**. Mám Shelly Pro 3EM, plyn už tiež počítam a na vodomer je na ceste kapacitný snímač, ktorý pripojím na ďalšiu Shelly Uni.
 
 Home Assistant zatiaľ nepoužívam. Veľký potenciál v ňom vidím pre toho, kto má smart home väčší než ja.
 

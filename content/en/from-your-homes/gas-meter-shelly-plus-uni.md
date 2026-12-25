@@ -1,6 +1,6 @@
 ---
 id: plynomer-shelly
-author: adam
+author: adam-holka
 cover: /img/clanky/titulky/plynomer-shelly.jpg
 title: Gas meter in Shelly without programming – a €1 sensor and two formulas
 description: How Adam tracks gas usage with a Shelly Plus Uni and a €1 magnetic contact. Wiring, formulas for m³ and m³/h, no ESP32 and no code.
@@ -14,10 +14,10 @@ tldr: 'I stuck a **€1 magnetic contact** to the underside of my gas meter and 
 ---
 
 :::info From your homes
-I didn't write this article – a reader did: **Adam**. He started from my guide to [water and gas metering](/en/diy/water-and-gas-metering-esp32/) and built a simpler version with a Shelly. The setup and the numbers are Adam's; I put the text together from his messages in the style of the site.
+I didn't write this article – a reader did: **Adam Holka**. He started from my guide to [water and gas metering](/en/diy/water-and-gas-metering-esp32/) and built a simpler version with a Shelly. The setup and the numbers are Adam's; I put the text together from his messages in the style of the site.
 :::
 
-I liked Igy's idea of reading the **gas meter** with a magnetic contact. Instead of an ESP32 I used a **Shelly Plus Uni**, which has its own pulse counter input. I placed the sensor by eye and it counts without any further tuning.
+I liked Igy's idea of reading the **gas meter** with a magnetic contact. Instead of an ESP32 I used a **Shelly Plus Uni**, which has its own pulse counter input. Mine has been running other things at home for years and that input was free. I placed the sensor by eye and it counts without any further tuning.
 
 :::warn Careful – don't tamper with the gas meter
 The gas meter is a billing meter and it isn't yours. The sensor is only stuck on from the outside. **Don't drill, don't touch the seals and never hold a magnet to the meter**, not even as a test.
@@ -29,7 +29,7 @@ The gas meter is a billing meter and it isn't yours. The sensor is only stuck on
 |---|---|---|
 | Gas meter | Elster BK-G4MT, label says “1 imp = 0.01 m³” | – |
 | Sensor | MC-38 magnetic (reed) contact for windows and doors | €1 |
-| Module | Shelly Plus Uni | – |
+| Module | Shelly Plus Uni | already had it |
 | Power | 24 V DC adapter from a MikroTik device | already had it |
 | Cable | telephone cable, 10 m | about €11 per 100 m |
 | Outdoor cable protection | UV-resistant conduit | – |
@@ -60,7 +60,11 @@ The contact closes once per turn of the wheel. According to the label, that is *
 The order of the sensor wires doesn't matter, it's a plain switch. The Shelly has more black wires; those belong to the outputs.
 
 ![Junction box with the Shelly Plus Uni, connectors and cables](/img/clanky/plynomer-shelly-zapojenie.jpg)
-*The Shelly Plus Uni and connectors in the box.*
+*The Shelly Plus Uni in its box. Most of the connectors belong to other sensors, not the gas meter.*
+
+Don't be put off by all the cables in the photo. The same Shelly also reads **1-Wire thermometers** (outdoor temperature and water in the tanks), which drive my scenes, and **float switches** on the digital inputs. The gas meter alone only needs the wiring from the table above.
+
+I didn't want to add a new module just for gas. My network, IoT and cameras already draw over 200 W around the clock, so I consolidate whatever I can when it makes sense.
 
 :::tip A cheap cable for pulses
 For simple signals like this one I use **telephone cable**. It's much cheaper than FTP. I paired up the cores: two for GND, two for COUNT IN. I've also tested it over 40 metres in a place without electromagnetic interference. I wouldn't dare use it for 1-Wire sensors, though.
@@ -90,6 +94,24 @@ The app gives me an hourly usage graph. From noon on 24 December to noon on 25 D
 ![24-hour gas usage graph in the Shelly app, 10.7 m³ in total](/img/clanky/plynomer-shelly-graf.jpg)
 *Gas usage over 24 hours in the Shelly app.*
 
+## How accurate it is
+
+At the start I took a photo of the Shelly counter and of the gas meter, and did the same a few hours later. I had AI compare them and the result was a **100% match**. That's only a few hours so far; I'll repeat it after a month and see how it holds up in the long run.
+
+:::tip Check yours too
+Take photos of the gas meter and the Shelly screen at the same time and repeat it a few hours later. **Whatever the gas meter added, the Shelly should have added too.** If the Shelly added less, the sensor missed some turns and needs to be moved.
+:::
+
+## Where the data is stored
+
+The readings are stored **in Shelly Cloud**, not in the device. A restart doesn't erase them, I tried it. According to the documentation they stay there for three years. I still export them to **CSV** from time to time to have my own archive.
+
+I then work with the CSV further and have AI analyse it. Thanks to a monthly audit of the Shelly Pro 3EM data and a few smart plugs and relays, I moved water heating, for example, to the low tariff. **It saves me hundreds of euros a year**, and that alone has paid back my investment in the smart home.
+
+:::warn Buying or selling a used Shelly?
+The cloud data is tied to the device. When I bought a second-hand Pro 3EM, it still had data from two years ago, even after the transfer to a new owner. I had to erase it. **So erase your data before you sell.**
+:::
+
 ## What I'm missing
 
 - **Gas on the dashboard.** I haven't found a way to add the counter to the dashboard in the Shelly app.
@@ -98,7 +120,7 @@ The app gives me an hourly usage graph. From noon on 24 December to noon on 25 D
 
 ## What's next
 
-I want all of the household's usage in one place, in **Grafana**. I have a Shelly 3EM, gas is now counted too, and a capacitive sensor for the water meter is on its way. It will go to another Shelly Uni.
+I want all of the household's usage in one place, in **Grafana**. I have a Shelly Pro 3EM, gas is now counted too, and a capacitive sensor for the water meter is on its way. It will go to another Shelly Uni.
 
 I don't use Home Assistant yet. I see great potential in it for anyone whose smart home is bigger than mine.
 

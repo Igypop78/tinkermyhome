@@ -78,7 +78,7 @@ const isoDur = (len) => { const p = String(len || '').split(':').map(Number); if
 const person = { '@type': 'Person', name: site.author, url: site.url + '/o-mne/', sameAs: [site.youtube, site.github] };
 // autor článku: Igy, alebo čitateľ zo `site.authors` (front matter `author:`)
 const authorOf = (d) => d.author ? site.authors[d.author] : null;
-const authorPerson = (d) => { const a = authorOf(d); return a ? { '@type': 'Person', name: a.name, ...(a.github ? { url: a.github, sameAs: [a.github] } : {}) } : person; };
+const authorPerson = (d) => { const a = authorOf(d); return a ? { '@type': 'Person', name: a.name, ...(a.github || a.linkedin ? { url: a.github || a.linkedin, sameAs: [a.github, a.linkedin].filter(Boolean) } : {}) } : person; };
 const authorAvatar = (a, size) => `<img class="avatar" src="${a.photo}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
 const levelChip = (lvl, lang) => levels[lvl] ? `<span class="lvl ${levels[lvl].cls}">${levels[lvl][lang]}</span>` : '';
 
@@ -470,7 +470,7 @@ ${vid ? `<a class="sub-vid" href="https://www.youtube.com/watch?v=${vid}" target
   const sideSub = `<a class="side-box side-yt" href="${SUB_URL}" target="_blank" rel="noopener"><span class="ico" style="background:#FF0000">${icon('play')}</span><span><b>${L.subSide}</b><span>${L.subSideText}</span></span></a>`;
   const au = authorOf(d);
   const aboutBox = au ? `<aside class="author-box">${authorAvatar(au, 64)}<div><span class="cap">${L.aboutAuthor}</span><h2 class="ab-name">${esc(au.name)}</h2><p class="ab-place">${esc(au[d.lang].place)}</p><p>${esc(au[d.lang].bio)}</p>
-<p class="ab-links">${au.github ? `<a href="${au.github}" rel="noopener">GitHub</a>` : ''}${au.email ? `<a href="mailto:${au.email}">${esc(au.email)}</a>` : ''}</p></div></aside>` : '';
+<p class="ab-links">${au.github ? `<a href="${au.github}" rel="noopener">GitHub</a>` : ''}${au.linkedin ? `<a href="${au.linkedin}" rel="noopener">LinkedIn</a>` : ''}${au.email ? `<a href="mailto:${au.email}">${esc(au.email)}</a>` : ''}</p></div></aside>` : '';
   const dateLine = d.updated && d.updated !== d.date ? `${L.updated} ${fmtDate(d.updated, d.lang)}` : fmtDate(d.date, d.lang);
   const body = `<article class="wrap article">
 <header class="art-head">
