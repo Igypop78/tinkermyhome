@@ -232,6 +232,10 @@ openssl pkcs12 -export -inkey phone.key -in phone.pem -name "HA app" -keypbe PBE
 
 **7. The test.** Turn off WiFi and the VPN and open the app. Then open the same address on a phone without the certificate; it should be blocked.
 
+:::warn Does the app show a 403 or fail to connect?
+Turn off **HTTP/3** in Cloudflare: open **Speed → Settings → Protocol Optimization** for your domain. Over HTTP/3 the app [may not send the certificate](https://github.com/home-assistant/android/issues/8211), and Cloudflare then blocks it. Mine stopped working even over WireGuard, and this is what fixed it. A website on the same domain keeps working over HTTP/2. Then force stop the app, clear its cache (not its data) and open it again.
+:::
+
 Once everything works, delete the key files from the computer and the phone. **If you lose the phone**, revoke the certificate in Client Certificates (Revoke) and log its session out in Home Assistant.
 
 :::me How I have it

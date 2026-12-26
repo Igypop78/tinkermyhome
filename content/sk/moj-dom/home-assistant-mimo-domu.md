@@ -232,6 +232,10 @@ openssl pkcs12 -export -inkey telefon.key -in telefon.pem -name "HA app" -keypbe
 
 **7. Skúška.** Vypni WiFi aj VPN a otvor appku. Potom tú istú adresu otvor na telefóne bez certifikátu, má byť zablokovaná.
 
+:::warn Appka hlási 403 alebo sa nevie pripojiť?
+Vypni v Cloudflare **HTTP/3**: pri svojej doméne otvor **Speed → Settings → Protocol Optimization**. Appka cez HTTP/3 [nemusí certifikát poslať](https://github.com/home-assistant/android/issues/8211) a Cloudflare ju potom zablokuje. Mne prestala fungovať aj cez WireGuard a pomohlo práve toto. Web na tej istej doméne pôjde ďalej cez HTTP/2. Potom appku vynútene zastav, vymaž jej vyrovnávaciu pamäť (nie údaje) a otvor ju znova.
+:::
+
 Keď všetko funguje, súbory s kľúčom zmaž z počítača aj z telefónu. **Pri strate telefónu** zruš certifikát v Client Certificates (Revoke) a v Home Assistante odhlás jeho prihlásenie.
 
 :::me Ako to mám ja
